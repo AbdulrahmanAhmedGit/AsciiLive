@@ -79,6 +79,8 @@ for f in sorted(os.listdir(os.path.join(ROOT, "community", "layouts"))):
                     "query": "p=" + urllib.parse.quote(json.dumps(p, ensure_ascii=False, separators=(",", ":")))})
 json.dump([{"id": x["slug"], "query": x["query"]} for x in layouts], open(os.path.join(OUT, "community", "layouts.json"), "w"))
 
+CSP = ('<meta http-equiv="Content-Security-Policy" content="default-src \'self\' blob: data:; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; '
+       'connect-src \'self\' blob: data:; worker-src \'self\' blob:; frame-src \'none\'; object-src \'none\'; form-action \'none\'; base-uri \'none\'">')
 cwall = []
 src = os.path.join(ROOT, "community", "wallpapers")
 for d in sorted(os.listdir(src)) if os.path.isdir(src) else []:
@@ -90,6 +92,12 @@ for d in sorted(os.listdir(src)) if os.path.isdir(src) else []:
     dest = os.path.join(OUT, "community", "wallpapers", d)
     shutil.copytree(os.path.join(src, d), dest)
     shutil.make_archive(dest, "zip", src, d)
+    for r, _, fs in os.walk(dest):  # fremder Code: auf der Website genauso ohne Internet wie in der App
+        for f in fs:
+            if f.lower().endswith((".html", ".htm")):
+                h = open(os.path.join(r, f), encoding="utf-8").read()
+                h, n = re.subn(r"<head(\s[^>]*)?>", lambda x: x[0] + CSP, h, count=1, flags=re.I)
+                open(os.path.join(r, f), "w", encoding="utf-8", newline="").write(h if n else "<!doctype html>" + CSP + h)
     ml = lambda k: {l: ((m.get("i18n") or {}).get(l) or {}).get(k) or m.get(k, "") for l in LANGS}
     files = sorted(os.path.relpath(os.path.join(r, f), dest).replace(os.sep, "/") for r, _, fs in os.walk(dest) for f in fs)
     entry = lambda f: (lambda b: {"path": f, "size": len(b), "sha256": hashlib.sha256(b).hexdigest()})(open(os.path.join(dest, f), "rb").read())

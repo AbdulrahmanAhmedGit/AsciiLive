@@ -6,7 +6,7 @@ How AsciiLive is built and how it works inside. For making wallpapers, see [Cust
 
 ## Build
 
-Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0). Visual Studio 2022, VS Code or Rider work too.
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0). Visual Studio 2026, VS Code or Rider work too.
 
 ```powershell
 git clone https://github.com/samet04/AsciiLive.git
@@ -54,7 +54,7 @@ python tools/devserver.py
 
 ```
 AsciiLive/
-├─ src/AsciiLive/            C# app (.NET 8, WinForms + WebView2)
+├─ src/AsciiLive/            C# app (.NET 10, WinForms + WebView2)
 │  ├─ Program.cs             entry point, single instance, error handling
 │  ├─ TrayApp.cs             tray icon, control flow, monitors, re-embedding after Explorer restarts
 │  ├─ Audio/                 system audio → frequency bands for the music visualizer

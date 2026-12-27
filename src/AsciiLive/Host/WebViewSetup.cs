@@ -76,6 +76,7 @@ public static class WebViewSetup
                     "--disable-background-timer-throttling " +
                     "--disable-renderer-backgrounding " +
                     "--disable-backgrounding-occluded-windows " +
+                    "--force-webrtc-ip-handling-policy=disable_non_proxied_udp " +
                     "--autoplay-policy=no-user-gesture-required",
             });
     }
@@ -84,10 +85,12 @@ public static class WebViewSetup
     public static void Configure(CoreWebView2 core, bool isWallpaper)
     {
         core.SetVirtualHostNameToFolderMapping(WallpaperLibrary.BuiltinHost, WallpaperLibrary.BuiltinDir, CoreWebView2HostResourceAccessKind.Allow);
-        core.SetVirtualHostNameToFolderMapping(WallpaperLibrary.UserHost, WallpaperLibrary.UserDir, CoreWebView2HostResourceAccessKind.Allow);
+        // nur für große Videos aus dem Ordner des Nutzers (schneller als über WebResourceRequested); Seiten laufen darüber nicht
+        core.SetVirtualHostNameToFolderMapping(WallpaperLibrary.MediaHost, WallpaperLibrary.UserDir, CoreWebView2HostResourceAccessKind.Allow);
         core.SetVirtualHostNameToFolderMapping(WallpaperLibrary.UiHost, WallpaperLibrary.UiDir, CoreWebView2HostResourceAccessKind.Allow);
 
-        ServeCommunity(core);
+        ServeForeign(core);
+        Restrict(core);
 
         var s = core.Settings;
         s.AreDefaultContextMenusEnabled = false;
@@ -97,69 +100,87 @@ public static class WebViewSetup
         s.IsSwipeNavigationEnabled = false;
         s.IsGeneralAutofillEnabled = false;
         s.IsPasswordAutosaveEnabled = false;
+        s.AreHostObjectsAllowed = false;
+        s.AreDefaultScriptDialogsEnabled = false; // keine alert()-Fenster aus Wallpapern
         s.AreBrowserAcceleratorKeysEnabled = isWallpaper ? false : Program.DevMode;
         s.AreDevToolsEnabled = Program.DevMode;
         s.IsWebMessageEnabled = true; // Wallpaper empfangen darüber z. B. Audio-Bänder
 
         // Links und Popups nie im Wallpaper/Galerie-Fenster öffnen
         core.NewWindowRequested += (_, e) => e.Handled = true;
-        // Keine Seite darf zu einer fremden Adresse weiterleiten
-        core.NavigationStarting += (_, e) => { if (!IsOurs(e.Uri)) e.Cancel = true; };
-        core.FrameNavigationStarting += (_, e) => { if (!IsOurs(e.Uri)) e.Cancel = true; };
+        // Keine Seite darf zu einer fremden Adresse weiterleiten. Das Galerie-Fenster selbst zeigt nur die Galerie, denn sie darf die App steuern.
+        core.NavigationStarting += (_, e) => { if (!IsPage(e.Uri, isWallpaper ? null : WallpaperLibrary.UiHost)) e.Cancel = true; };
+        core.FrameNavigationStarting += (_, e) => { if (!IsPage(e.Uri, null)) e.Cancel = true; };
     }
 
-    private static bool IsOurs(string uri) =>
-        !Uri.TryCreate(uri, UriKind.Absolute, out var u) || u.Scheme is "about" or "data" or "blob" || u.Host.EndsWith(".asciilive.example", StringComparison.OrdinalIgnoreCase);
+    private static bool IsPage(string uri, string? only)
+    {
+        if (!Uri.TryCreate(uri, UriKind.Absolute, out var u)) return false;
+        if (u.Scheme is "about" or "blob" or "data") return only == null || u.Scheme == "about";
+        if (u.Scheme != "https") return false;
+        if (only != null) return u.Host.Equals(only, StringComparison.OrdinalIgnoreCase);
+        return u.Host.EndsWith(".asciilive.example", StringComparison.OrdinalIgnoreCase) && !u.Host.Equals(WallpaperLibrary.MediaHost, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Kommt eine Nachricht wirklich von der Galerie?</summary>
+    public static bool IsGallery(string? source) => Uri.TryCreate(source, UriKind.Absolute, out var u) && u.Scheme == "https" && u.Host.Equals(WallpaperLibrary.UiHost, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Dürfen Wallpaper aus dem Ordner des Nutzers ins Internet? Aus, solange er es nicht einschaltet (Einstellungen → Erweitert).</summary>
+    public static bool UserNetwork { get; set; }
 
     /// <summary>
-    /// Wallpaper aus der Community sind fremder Code. Sie werden nicht als Ordner freigegeben, sondern Datei für Datei mit einer
-    /// strengen Content-Security-Policy ausgeliefert: kein Zugriff aufs Internet, keine fremden Skripte, keine Formulare.
-    /// Die Engine (_shared) kommt immer aus dem Programmordner.
+    /// Eigene und Community-Wallpaper werden nicht als Ordner freigegeben, sondern Datei für Datei mit einer strengen
+    /// Content-Security-Policy ausgeliefert (WallpaperServer).
     /// </summary>
-    private static void ServeCommunity(CoreWebView2 core)
+    private static void ServeForeign(CoreWebView2 core)
     {
-        const string prefix = "https://" + WallpaperLibrary.CommunityHost + "/";
-        core.AddWebResourceRequestedFilter(prefix + "*", CoreWebView2WebResourceContext.All, CoreWebView2WebResourceRequestSourceKinds.All);
+        foreach (var h in new[] { WallpaperLibrary.UserHost, WallpaperLibrary.CommunityHost })
+            core.AddWebResourceRequestedFilter("https://" + h + "/*", CoreWebView2WebResourceContext.All, CoreWebView2WebResourceRequestSourceKinds.All);
         core.WebResourceRequested += (_, e) =>
         {
-            if (!e.Request.Uri.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return;
+            if (!Uri.TryCreate(e.Request.Uri, UriKind.Absolute, out var u)) return;
+            bool user = u.Host.Equals(WallpaperLibrary.UserHost, StringComparison.OrdinalIgnoreCase);
+            if (!user && !u.Host.Equals(WallpaperLibrary.CommunityHost, StringComparison.OrdinalIgnoreCase)) return;
+            ServedFile r;
             try
             {
-                var path = Uri.UnescapeDataString(new Uri(e.Request.Uri).AbsolutePath).TrimStart('/').Replace('/', Path.DirectorySeparatorChar);
-                var root = path.StartsWith("_shared" + Path.DirectorySeparatorChar, StringComparison.Ordinal) ? WallpaperLibrary.BuiltinDir : WallpaperLibrary.CommunityDir;
-                var file = Path.GetFullPath(Path.Combine(root, path));
-                if (!file.StartsWith(Path.GetFullPath(root) + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || !File.Exists(file))
-                {
-                    e.Response = core.Environment.CreateWebResourceResponse(null, 404, "Not Found", "");
-                    return;
-                }
-                var headers = "Content-Type: " + MimeType(file) + "\r\nCache-Control: no-store\r\nX-Content-Type-Options: nosniff\r\nReferrer-Policy: no-referrer\r\n" +
-                    "Content-Security-Policy: default-src 'self' blob: data:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data:; " +
-                    "worker-src 'self' blob:; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'";
-                e.Response = core.Environment.CreateWebResourceResponse(new MemoryStream(File.ReadAllBytes(file)), 200, "OK", headers);
+                var range = e.Request.Headers.Contains("Range") ? e.Request.Headers.GetHeader("Range") : null;
+                r = user
+                    ? WallpaperServer.Serve(e.Request.Uri, range, WallpaperLibrary.UserHost, WallpaperLibrary.UserDir, WallpaperLibrary.BuiltinDir, UserNetwork, WallpaperLibrary.MediaHost)
+                    : WallpaperServer.Serve(e.Request.Uri, range, WallpaperLibrary.CommunityHost, WallpaperLibrary.CommunityDir, WallpaperLibrary.BuiltinDir, network: false);
             }
             catch (Exception ex)
             {
-                Log("Community: " + ex.Message);
-                e.Response = core.Environment.CreateWebResourceResponse(null, 500, "Error", "");
+                Log("Wallpaper-Datei: " + ex.Message);
+                r = new ServedFile(null, 500, "Error", "");
             }
+            e.Response = core.Environment.CreateWebResourceResponse(r.Body, r.Status, r.Reason, r.Headers);
         };
     }
 
-    private static string MimeType(string file) => Path.GetExtension(file).ToLowerInvariant() switch
+    /// <summary>
+    /// Seiten bekommen keine Rechte (Kamera, Mikrofon, Standort, Zwischenablage …), keine Downloads und starten keine anderen Programme.
+    /// Den Standort ermittelt bei Bedarf die App selbst.
+    /// </summary>
+    private static void Restrict(CoreWebView2 core)
     {
-        ".html" => "text/html; charset=utf-8",
-        ".js" => "text/javascript; charset=utf-8",
-        ".json" => "application/json; charset=utf-8",
-        ".css" => "text/css; charset=utf-8",
-        ".png" => "image/png",
-        ".jpg" or ".jpeg" => "image/jpeg",
-        ".webp" => "image/webp",
-        ".gif" => "image/gif",
-        ".svg" => "image/svg+xml",
-        ".mp4" => "video/mp4",
-        ".webm" => "video/webm",
-        ".woff2" => "font/woff2",
-        _ => "text/plain; charset=utf-8",
-    };
+        core.PermissionRequested += (_, e) =>
+        {
+            e.State = e.PermissionKind == CoreWebView2PermissionKind.Autoplay ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
+            e.Handled = true;
+        };
+        core.FrameCreated += (_, f) => f.Frame.PermissionRequested += (_, e) =>
+        {
+            e.State = e.PermissionKind == CoreWebView2PermissionKind.Autoplay ? CoreWebView2PermissionState.Allow : CoreWebView2PermissionState.Deny;
+            e.Handled = true;
+        };
+        core.DownloadStarting += (_, e) => { e.Cancel = true; e.Handled = true; };
+        core.LaunchingExternalUriScheme += (_, e) => e.Cancel = true;
+        // WebRTC fällt nicht unter die Content-Security-Policy und könnte die Internetsperre umgehen. AsciiLive braucht es nirgends.
+        _ = core.AddScriptToExecuteOnDocumentCreatedAsync(NoWebRtc);
+    }
+
+    private const string NoWebRtc =
+        "(()=>{for(const k of ['RTCPeerConnection','webkitRTCPeerConnection','RTCDataChannel','RTCIceTransport','RTCDtlsTransport','WebTransport'])" +
+        "try{delete window[k];Object.defineProperty(window,k,{value:undefined,writable:false,configurable:false})}catch(e){}})()";
 }

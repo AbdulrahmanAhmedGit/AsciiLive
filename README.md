@@ -196,6 +196,8 @@ The **Community** page in the gallery shows wallpapers and layouts made by other
 
 To limit what such a wallpaper can do, AsciiLive checks size and SHA-256 checksum of every file, keeps community wallpapers in their own folder and on their own origin, and blocks internet access for them. The list is only fetched when you open the page. [Submit yours](https://github.com/samet04/AsciiLive/issues/new?template=wallpaper.yml)
 
+Wallpapers you copy into your own folder are treated the same way: no internet, and no access to your other wallpapers, photos or videos. If one of your own wallpapers needs the internet, turn it on under **Settings → Advanced**, but only if you trust everything in that folder. No wallpaper gets access to camera, microphone, clipboard or downloads.
+
 ## Mouse interaction
 
 Wallpapers sit behind the desktop icons, so Windows never sends them mouse events. Like Wallpaper Engine and Lively, AsciiLive reads the cursor position about 30 times per second (`GetCursorPos`, no global hook) and passes it on – but only
@@ -222,9 +224,9 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.7.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
+After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.7.1`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
 
-**winget:** after publishing, `python tools/make_winget.py 1.7.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
+**winget:** after publishing, `python tools/make_winget.py 1.7.1 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -251,7 +253,7 @@ Minimized windows, windows on other virtual desktops, transparent overlays and t
 
 ## Building from source
 
-Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0) (Visual Studio 2022, VS Code or Rider work too).
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) (Visual Studio 2026, VS Code or Rider work too).
 
 ```powershell
 git clone https://github.com/samet04/AsciiLive.git
@@ -272,8 +274,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.7.0 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.7.0 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.7.1 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.7.1 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
@@ -293,7 +295,7 @@ python tools/devserver.py
 
 ```
 AsciiLive/
-├─ src/AsciiLive/            C# app (.NET 8, WinForms + WebView2)
+├─ src/AsciiLive/            C# app (.NET 10, WinForms + WebView2)
 │  ├─ Program.cs             entry point, single instance, error handling
 │  ├─ TrayApp.cs             tray icon, control flow, monitors, re-embedding after Explorer restarts
 │  ├─ Audio/                 system audio → frequency bands for the music visualizer

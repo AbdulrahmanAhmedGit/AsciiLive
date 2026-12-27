@@ -68,6 +68,8 @@ public sealed class WallpaperLibrary
 {
     public const string BuiltinHost = "builtin.asciilive.example";
     public const string UserHost = "user.asciilive.example";
+    /// <summary>Nur Videodateien aus dem Ordner des Nutzers (siehe WebViewSetup).</summary>
+    public const string MediaHost = "media.asciilive.example";
     public const string CommunityHost = "community.asciilive.example";
     public const string UiHost = "ui.asciilive.example";
 

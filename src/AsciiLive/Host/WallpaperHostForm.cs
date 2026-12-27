@@ -27,6 +27,7 @@ public sealed class WallpaperHostForm : Form
     public bool Ready { get; private set; }
 
     /// <summary>Welches Wallpaper dieses Fenster gerade zeigt.</summary>
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
     public string? WallpaperId { get; set; }
 
     /// <summary>Zuletzt angeforderte Adresse (inkl. Eigenschaften).</summary>

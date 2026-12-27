@@ -99,6 +99,7 @@ public static class ScreenSaver
         Program.LoadIcon();
         WebViewSetup.ForSaver = true;
         var settings = AppSettings.Load();
+        WebViewSetup.UserNetwork = settings.UserNetwork;
         Loc.Set(settings.Language);
         var library = new WallpaperLibrary();
         library.Scan();

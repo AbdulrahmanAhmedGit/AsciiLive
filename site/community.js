@@ -7,6 +7,7 @@
       if (f) return;
       f = document.createElement("iframe");
       f.tabIndex = -1; f.title = "";
+      if (/community\/wallpapers\//.test(thumb.dataset.live)) f.setAttribute("sandbox", "allow-scripts"); // fremder Code: kein Zugriff auf diese Seite
       const me = f;
       f.addEventListener("load", () => setTimeout(() => me.classList.add("on"), 150), { once: true });
       f.src = thumb.dataset.live;

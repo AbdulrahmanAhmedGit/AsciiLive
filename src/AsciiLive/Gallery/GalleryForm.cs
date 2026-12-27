@@ -77,6 +77,7 @@ public sealed class GalleryForm : Form
 
     private void OnWebMessage(object? sender, CoreWebView2WebMessageReceivedEventArgs e)
     {
+        if (!WebViewSetup.IsGallery(e.Source)) return; // Befehle nimmt die App nur von der Galerie an
         JsonObject? msg;
         try { msg = JsonNode.Parse(e.WebMessageAsJson) as JsonObject; }
         catch { return; }

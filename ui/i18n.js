@@ -3,6 +3,8 @@
   "use strict";
   const STRINGS = {
  "de": {
+  "userNet": "Eigene Wallpaper: Internet erlauben",
+  "userNetSub": "Gilt für Wallpaper in deinem Ordner. Nur einschalten, wenn du allen dort vertraust: Sie könnten Daten senden, auch deine importierten Fotos.",
   "community": "Community",
   "cmShare": "Eigenes teilen",
   "cmNote": "Diese Wallpaper und Layouts stammen von anderen Nutzern. AsciiLive versucht, alles in der Galerie zu überprüfen, kann aber für nichts garantieren. Community-Wallpaper laufen ohne Internetzugriff.",
@@ -268,6 +270,8 @@
   "devServer": "Bitte über tools/devserver.py starten."
  },
  "en": {
+  "userNet": "Your own wallpapers: allow internet",
+  "userNetSub": "Applies to wallpapers in your folder. Only turn this on if you trust all of them: they could send data, including your imported photos.",
   "community": "Community",
   "cmShare": "Share yours",
   "cmNote": "These wallpapers and layouts were made by other people. AsciiLive tries to check everything in the gallery but cannot guarantee anything. Community wallpapers run without internet access.",
@@ -533,6 +537,8 @@
   "devServer": "Please start via tools/devserver.py."
  },
  "tr": {
+  "userNet": "Kendi duvar kâğıtların: internete izin ver",
+  "userNetSub": "Klasöründeki duvar kâğıtları için geçerlidir. Yalnızca hepsine güveniyorsan aç: içe aktardığın fotoğraflar dahil veri gönderebilirler.",
   "community": "Topluluk",
   "cmShare": "Kendininkini paylaş",
   "cmNote": "Bu duvar kâğıtları ve düzenler başka kişilerden geliyor. AsciiLive galerideki her şeyi kontrol etmeye çalışır ama garanti veremez. Topluluk duvar kâğıtları internet erişimi olmadan çalışır.",
@@ -798,6 +804,8 @@
   "devServer": "Lütfen tools/devserver.py ile başlatın."
  },
  "es": {
+  "userNet": "Tus propios fondos: permitir internet",
+  "userNetSub": "Se aplica a los fondos de tu carpeta. Actívalo solo si confías en todos: podrían enviar datos, incluidas tus fotos importadas.",
   "community": "Comunidad",
   "cmShare": "Comparte el tuyo",
   "cmNote": "Estos fondos y diseños son de otras personas. AsciiLive intenta revisar todo lo que hay en la galería, pero no puede garantizar nada. Los fondos de la comunidad funcionan sin acceso a internet.",
@@ -1063,6 +1071,8 @@
   "devServer": "Inícialo con tools/devserver.py."
  },
  "fr": {
+  "userNet": "Vos propres fonds : autoriser Internet",
+  "userNetSub": "S'applique aux fonds de votre dossier. À activer seulement si vous leur faites tous confiance : ils pourraient envoyer des données, y compris vos photos importées.",
   "community": "Communauté",
   "cmShare": "Partager le vôtre",
   "cmNote": "Ces fonds et dispositions viennent d'autres personnes. AsciiLive essaie de vérifier tout le contenu de la galerie, mais ne peut rien garantir. Les fonds de la communauté fonctionnent sans accès à Internet.",
@@ -1328,6 +1338,8 @@
   "devServer": "Lance-la via tools/devserver.py."
  },
  "it": {
+  "userNet": "I tuoi sfondi: consenti Internet",
+  "userNetSub": "Vale per gli sfondi nella tua cartella. Attivalo solo se ti fidi di tutti: potrebbero inviare dati, comprese le foto importate.",
   "community": "Community",
   "cmShare": "Condividi il tuo",
   "cmNote": "Questi sfondi e layout sono stati creati da altre persone. AsciiLive cerca di controllare tutto ciò che è nella galleria, ma non può garantire nulla. Gli sfondi della community funzionano senza accesso a Internet.",
@@ -1593,6 +1605,8 @@
   "devServer": "Avvia tramite tools/devserver.py."
  },
  "pt": {
+  "userNet": "Seus papéis de parede: permitir internet",
+  "userNetSub": "Vale para os papéis de parede da sua pasta. Ative só se confiar em todos: eles poderiam enviar dados, inclusive suas fotos importadas.",
   "community": "Comunidade",
   "cmShare": "Compartilhe o seu",
   "cmNote": "Estes papéis de parede e layouts foram feitos por outras pessoas. O AsciiLive tenta verificar tudo na galeria, mas não pode garantir nada. Os papéis de parede da comunidade rodam sem acesso à internet.",
@@ -1858,6 +1872,8 @@
   "devServer": "Inicie por tools/devserver.py."
  },
  "nl": {
+  "userNet": "Eigen achtergronden: internet toestaan",
+  "userNetSub": "Geldt voor achtergronden in je map. Zet dit alleen aan als je ze allemaal vertrouwt: ze kunnen gegevens versturen, ook je geïmporteerde foto's.",
   "community": "Community",
   "cmShare": "Deel die van jou",
   "cmNote": "Deze achtergronden en indelingen zijn door anderen gemaakt. AsciiLive probeert alles in de galerij te controleren, maar kan niets garanderen. Community-achtergronden werken zonder internettoegang.",
@@ -2123,6 +2139,8 @@
   "devServer": "Start via tools/devserver.py."
  },
  "pl": {
+  "userNet": "Własne tapety: zezwól na internet",
+  "userNetSub": "Dotyczy tapet w Twoim folderze. Włącz tylko, jeśli ufasz wszystkim: mogą wysyłać dane, także zaimportowane zdjęcia.",
   "community": "Społeczność",
   "cmShare": "Udostępnij swoje",
   "cmNote": "Te tapety i układy stworzyły inne osoby. AsciiLive stara się sprawdzać wszystko w galerii, ale niczego nie gwarantuje. Tapety społeczności działają bez dostępu do internetu.",
@@ -2388,6 +2406,8 @@
   "devServer": "Uruchom przez tools/devserver.py."
  },
  "ru": {
+  "userNet": "Собственные обои: разрешить интернет",
+  "userNetSub": "Относится к обоям в вашей папке. Включайте, только если доверяете им всем: они могут отправлять данные, включая импортированные фото.",
   "community": "Сообщество",
   "cmShare": "Поделиться своим",
   "cmNote": "Эти обои и макеты созданы другими людьми. AsciiLive старается проверять всё в галерее, но ничего не гарантирует. Обои сообщества работают без доступа к интернету.",
@@ -2653,6 +2673,8 @@
   "devServer": "Запускайте через tools/devserver.py."
  },
  "ja": {
+  "userNet": "自分の壁紙:インターネットを許可",
+  "userNetSub": "自分のフォルダー内の壁紙に適用されます。すべて信頼できる場合のみオンにしてください。取り込んだ写真を含むデータを送信する可能性があります。",
   "community": "コミュニティ",
   "cmShare": "自分の作品を共有",
   "cmNote": "これらの壁紙とレイアウトは他のユーザーが作成したものです。AsciiLiveはギャラリーの内容をできる限り確認していますが、保証はできません。コミュニティの壁紙はインターネットに接続せずに動作します。",
@@ -2918,6 +2940,8 @@
   "devServer": "tools/devserver.py から起動してください。"
  },
  "ko": {
+  "userNet": "내 배경화면: 인터넷 허용",
+  "userNetSub": "내 폴더의 배경화면에 적용됩니다. 모두 신뢰할 때만 켜세요. 가져온 사진을 포함한 데이터를 전송할 수 있습니다.",
   "community": "커뮤니티",
   "cmShare": "내 작품 공유",
   "cmNote": "이 배경화면과 레이아웃은 다른 사람들이 만든 것입니다. AsciiLive는 갤러리의 모든 항목을 확인하려고 노력하지만 보장할 수는 없습니다. 커뮤니티 배경화면은 인터넷 접속 없이 실행됩니다.",
@@ -3183,6 +3207,8 @@
   "devServer": "tools/devserver.py로 시작하세요."
  },
  "zh": {
+  "userNet": "自己的壁纸:允许访问互联网",
+  "userNetSub": "适用于你文件夹中的壁纸。请仅在全部信任时开启:它们可能发送数据,包括你导入的照片。",
   "community": "社区",
   "cmShare": "分享你的作品",
   "cmNote": "这些壁纸和布局由其他人制作。AsciiLive 会尽力检查库中的所有内容,但无法作出任何保证。社区壁纸运行时无法访问互联网。",

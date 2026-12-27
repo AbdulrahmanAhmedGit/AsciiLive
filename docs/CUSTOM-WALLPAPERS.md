@@ -115,6 +115,10 @@ Good examples to learn from: `polarlicht`, `bergsee`, `torii`.
 
 `AsciiSketch` turns a scene into a drawing that appears stroke by stroke, stays for a while, fades and starts again. Every pixel remembers when it is painted, so the running cost is small. Include `ascii.js`, `cells.js` and `sketch.js`, and look at `zeichnung-kirschzweig` or `zeichnung-rose` for complete examples.
 
+## Internet access and other files
+
+Since version 1.7.1, the app serves wallpapers from your own folder with a strict Content-Security-Policy. They can load their own files, `../_shared/…`, `data:` and `blob:` addresses, but nothing from the internet and nothing from neighboring wallpaper folders. If your wallpaper needs live data, turn on **Settings → Advanced → Your own wallpapers: allow internet** (applies to all wallpapers in the folder, `https:` and `wss:` only). Frames, pop-ups, downloads, WebRTC and permission requests are always blocked.
+
 ## Sharing your wallpaper
 
 Put the folder into `community/wallpapers/<name>/` in a pull request, or [send it as a ZIP](https://github.com/samet04/AsciiLive/issues/new?template=wallpaper.yml). Accepted wallpapers appear on the website and on the **Community** page of the app. Rules:
@@ -165,10 +169,6 @@ A wallpaper can be designed in the gallery's editor (like `kacheln`, "My desktop
 - Opened with `?edit=1`, the wallpaper posts `{asciilive: "schema", schema}` to the gallery (available tiles, their fields and a default layout), receives `{asciilive: "layout", layout}` on every change and reports `{asciilive: "boxes", boxes: [{id, x0, y0, x1, y1}]}` (fractions 0..1) so the editor can draw selection frames.
 - `"audioTile": "spectrum"` / `"systemTile": "system"`: the app only captures audio or sends system data (`{type: "system", cpu, ram, ramUsed, ramTotal, disk, battery, charging}`) while the layout contains a tile of that type.
 - `"mediaTile": "nowplaying"`: the app sends `{type: "media", title, artist, album, playing, pos, dur, art}` for the current song (`art` is a 24 × 24 RGB image, base64, only sent when the song changes). `"pomodoroTile": "pomodoro"`: the app sends `{type: "pomodoro", running, elapsed}` (milliseconds).
-
-## Sharing your wallpaper
-
-Send it with the [wallpaper form](https://github.com/samet04/AsciiLive/issues/new?template=wallpaper.yml) or as a pull request that adds a folder to `community/wallpapers/`. It then appears in the [community gallery](https://samet04.github.io/AsciiLive/community/). Everything it needs must be inside the folder; nothing may be loaded from the internet.
 
 `kacheln/tiles.js` shows how a tile is built: it draws relative to (0, 0), the wallpaper measures and centres it.
 

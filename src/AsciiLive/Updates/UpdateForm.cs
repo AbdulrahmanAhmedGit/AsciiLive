@@ -176,7 +176,7 @@ public sealed class UpdateForm : Form
             return s.Replace("**", "").Replace("`", "");
         });
         var text = string.Join("\r\n", lines).Trim();
-        return text.Length > 2000 ? text[..2000] + " …" : text;
+        return text.Length > 30000 ? text[..30000] + " …" : text;
     }
 
     /// <summary>Dunkles Design? "system" folgt der Windows-Einstellung für Apps.</summary>

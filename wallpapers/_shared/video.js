@@ -50,7 +50,7 @@
   // ---------------------------------------------------------------- Quellen
   /** Zwei Player im Wechsel: Der zweite steht schon am Anfang bereit, dadurch läuft die Schleife ohne Ruckler. */
   function videoSource(url, onFrame, onError) {
-    const make = () => { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true; v.src = url; v.addEventListener("seeked", onFrame); return v; };
+    const make = () => { const v = document.createElement("video"); v.muted = true; v.playsInline = true; v.preload = "auto"; v.disablePictureInPicture = true; if (/^https:\/\/media\./.test(url)) v.crossOrigin = "anonymous"; v.src = url; v.addEventListener("seeked", onFrame); return v; };
     let a = make(), b = null, ready = false, want = false, rate = 1, vol = 0, from = 0, to = 0, fade = 0, blending = false;
     a.addEventListener("error", () => { if (!ready) onError(); }, { once: true });
     const go = (v) => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
@@ -124,7 +124,7 @@
     const poke = () => { dirty = true; if (AW.paused && AW._ready && S) AW._step(1, 0); };
 
     // Adresse: im Browser-Modus der Galerie darf eine blob:-Adresse übergeben werden
-    const own = query.get("src"), url = own && own.startsWith("blob:") ? own : cfg.src;
+    const own = query.get("src"); let url = own && own.startsWith("blob:") ? own : cfg.src;
     const isImage = /\.(gif|webp)$/i.test(cfg.src || "") || query.get("kind") === "image";
 
     AW.realtime = true; // die Clip-Aufnahme lässt das Video mitlaufen
@@ -255,6 +255,11 @@
     const oldPause = AW.setPaused; AW.setPaused = (v) => { oldPause(v); sync(); };
     const tell = (o) => { if (EDIT && parent !== window) parent.postMessage(Object.assign({ asciilive: "video" }, o), "*"); };
     try {
+      // In der App liegt der Ordner des Nutzers zusätzlich unter einer eigenen Adresse, über die große Dateien schneller laden
+      if (url === cfg.src && location.hostname === "user.asciilive.example") {
+        const m = new URL(url, location.href); m.hostname = "media.asciilive.example";
+        try { const r = await fetch(m.href, { headers: { Range: "bytes=0-0" } }); if (r.ok) url = m.href; if (r.body) r.body.cancel(); } catch (e) { /* dann eben direkt */ }
+      }
       if (isImage || !STILL) {
         // Als Blob laden: So klappt das Springen im Video immer, auch über den Dateizugriff der App
         const res = await fetch(url), big = +(res.headers.get("content-length") || 0) > 9e8;

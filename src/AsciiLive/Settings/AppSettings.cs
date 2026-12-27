@@ -68,6 +68,9 @@ public sealed class AppSettings
     /// <summary>Wallpaper für den Bildschirmschoner: "" = das aktuelle, "random" = jedes Mal ein anderes, sonst eine Id.</summary>
     public string SaverWallpaper { get; set; } = "";
 
+    /// <summary>Wallpaper aus dem eigenen Ordner dürfen ins Internet. Standard: aus.</summary>
+    public bool UserNetwork { get; set; }
+
     /// <summary>Tag/Nacht-Wechsel.</summary>
     public DayNightSettings DayNight { get; set; } = new();
 

@@ -70,6 +70,7 @@ public sealed class TrayApp : ApplicationContext
         _ui = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
         bool firstRun = !File.Exists(Path.Combine(AppSettings.AppDataDir, "settings.json"));
         Settings = AppSettings.Load();
+        WebViewSetup.UserNetwork = Settings.UserNetwork;
         if (!Features.StoreApp.IsPackaged) _ = Task.Run(Updates.UpdateChecker.CleanUp);
         Loc.Set(Settings.Language);
         WebViewSetup.BrowserProcessExited += () => _ui.Post(_ => RecoverFromBrowserCrash(), null);
@@ -724,6 +725,12 @@ public sealed class TrayApp : ApplicationContext
                 Settings.LockScreenAuto = value?.GetValue<bool>() ?? false;
                 if (Settings.LockScreenAuto) ScheduleLockScreen();
                 break;
+            case "userNetwork":
+                Settings.UserNetwork = WebViewSetup.UserNetwork = value?.GetValue<bool>() ?? false;
+                Settings.Save();
+                foreach (var h in _hosts.Values)
+                    if (Library.Find(h.WallpaperId)?.Source == "user") h.Reload(); // gilt erst nach dem Neuladen
+                return;
             case "pet":
                 Settings.Pet = value?.GetValue<string>() ?? "";
                 Settings.Save();
@@ -1246,6 +1253,7 @@ public sealed class TrayApp : ApplicationContext
                 ["lockScreenAuto"] = Settings.LockScreenAuto,
                 ["colorTheme"] = Settings.ColorTheme,
                 ["pet"] = Settings.Pet,
+                ["userNetwork"] = Settings.UserNetwork,
                 ["saverOn"] = SafeSaver(),
                 ["saverMinutes"] = Features.ScreenSaver.Minutes.ToString(),
                 ["saverWallpaper"] = Settings.SaverWallpaper,
