@@ -9,7 +9,7 @@ and you can extend everything yourself.
 [![Downloads](https://img.shields.io/github/downloads/samet04/AsciiLive/total?label=Downloads&logo=github&color=2c5282)](https://github.com/samet04/AsciiLive/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/samet04/AsciiLive/build.yml?branch=main&label=Build&logo=githubactions&logoColor=white)](https://github.com/samet04/AsciiLive/actions/workflows/build.yml)
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-2ea043?logo=windows&logoColor=white)](#quick-start)
-[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
+[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
 <br>
 [![Wallpapers](https://img.shields.io/badge/Wallpapers-99-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL%20%2B%20WebView2-0e7490?logo=webgl&logoColor=white)](#performance)
