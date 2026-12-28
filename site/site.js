@@ -229,6 +229,29 @@
   promo.addEventListener("ended", () => { promo.controls = false; $("player").classList.remove("playing"); promo.load(); });
   }
 
+  // Handy-Rahmen: lädt erst in Sichtweite, ruht außerhalb und reagiert auf Finger und Maus
+  if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("is-android");
+  const phone = $("phone");
+  if (phone) {
+    let f = null;
+    const say = (m) => { if (f && f.contentWindow) f.contentWindow.postMessage(m, "*"); };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !f) {
+        f = document.createElement("iframe"); f.tabIndex = -1; f.title = "";
+        f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 400), { once: true });
+        f.src = wpUrl("skorpion", false, { mobile: "1", dpr: "1.5", fpsMax: "30" });
+        $("phoneStage").append(f);
+      }
+      say({ asciilive: "pause", paused: !e.isIntersecting });
+    }, { rootMargin: "120px" }).observe(phone);
+    const at = (e, down, inside) => { const r = phone.getBoundingClientRect(); say({ asciilive: "mouse", inside, down, fx: (e.clientX - r.left) / r.width, fy: (e.clientY - r.top) / r.height }); };
+    phone.addEventListener("pointerdown", (e) => at(e, true, true));
+    phone.addEventListener("pointermove", (e) => at(e, e.buttons > 0, true));
+    phone.addEventListener("pointerup", (e) => at(e, false, true));
+    phone.addEventListener("pointerleave", (e) => at(e, false, false));
+  }
+  if (SITE.page === "faq/" && location.hash === "#android" && $("android")) $("android").open = true;
+
   // Alte Links auf Abschnitte der früheren Ein-Seiten-Version
   const MOVED = { "#features": "features/", "#editor": "features/#editor", "#faq": "faq/" };
   if (SITE.page === "" && MOVED[location.hash]) { location.replace(MOVED[location.hash]); return; }

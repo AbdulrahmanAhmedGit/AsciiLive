@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>ascii live</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="wait">
+  <main id="library">
+    <header>
+      <div class="bar">
+        <h1 class="wordmark">ascii<em>//</em>live</h1>
+        <button class="icon" id="openSettings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+      </div>
+      <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false"></label>
+      <nav id="chips"></nav>
+    </header>
+    <div id="grid"></div>
+    <p id="empty" hidden></p>
+  </main>
+
+  <section id="view" hidden>
+    <div id="shade"></div>
+    <div id="card">
+    <img id="still" alt="">
+    <div id="stage"></div>
+    <div class="top ui">
+      <button class="icon solid" id="back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <span></span>
+      <button class="icon solid" id="hide"><svg viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg></button>
+      <button class="icon solid" id="fav"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg></button>
+    </div>
+    <div class="info ui">
+      <h2 id="name"></h2>
+      <p id="hint" class="hint"></p>
+      <p id="desc"></p>
+      <div class="actions">
+        <button id="apply" class="primary"></button>
+        <button id="adjust" class="second"></button>
+      </div>
+    </div>
+    <div id="sheet" hidden>
+      <div class="sheethead"><strong id="sheetTitle"></strong><button id="reset" class="link"></button><button id="sheetClose" class="icon"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button></div>
+      <div id="props"></div>
+    </div>
+    </div>
+  </section>
+
+  <section id="settings" hidden>
+    <div class="bar"><button class="icon" id="setBack"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="setTitle"></h2></div>
+    <div id="setBody"></div>
+  </section>
+
+  <div id="toast" role="status"></div>
+  <script src="i18n.js"></script>
+  <script src="lang.js"></script>
+  <script src="layouts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

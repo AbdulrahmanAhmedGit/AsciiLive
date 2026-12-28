@@ -22,6 +22,17 @@ jobs:
         with:
           dotnet-version: '10.0.x'
 
+      - name: Pakete auf bekannte Sicherheitslücken prüfen
+        shell: pwsh
+        run: |
+          foreach ($p in 'src/AsciiLive/AsciiLive.csproj', 'installer/Setup/AsciiLiveSetup.csproj') {
+            dotnet restore $p; if ($LASTEXITCODE) { exit 1 }
+            $o = dotnet list $p package --vulnerable --include-transitive | Out-String
+            if ($LASTEXITCODE) { exit 1 }
+            $o
+            if ($o -match 'following vulnerable packages') { Write-Error "Sicherheitslücke in einem Paket von $p"; exit 1 }
+          }
+
       - name: Publish (win-x64, eigenständig, eine .exe)
         run: >
           dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-contained true

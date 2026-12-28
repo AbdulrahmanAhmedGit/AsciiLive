@@ -19,17 +19,17 @@ public static partial class CommunityStore
     private static readonly HashSet<string> Allowed = new(StringComparer.OrdinalIgnoreCase)
         { ".html", ".js", ".json", ".css", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".txt", ".md", ".woff2", ".mp4", ".webm" };
 
-    [GeneratedRegex("^[a-z0-9][a-z0-9-]{0,50}$")]
+    [GeneratedRegex("^[a-z0-9][a-z0-9-]{0,50}\\z")]
     private static partial Regex Slug();
 
-    [GeneratedRegex("^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*){0,4}$")]
+    [GeneratedRegex("^[A-Za-z0-9_-][A-Za-z0-9._-]*(/[A-Za-z0-9_-][A-Za-z0-9._-]*){0,4}\\z")]
     private static partial Regex FilePath();
 
     /// <summary>Lädt ein Wallpaper und liefert seine Id ("community/name").</summary>
     public static async Task<string> InstallAsync(string slug, IProgress<int> progress, CancellationToken ct)
     {
         if (!Slug().IsMatch(slug)) throw new InvalidDataException("id");
-        using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(60) };
+        using var http = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false }) { Timeout = TimeSpan.FromSeconds(60), MaxResponseContentBufferSize = 4 * 1024 * 1024 };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("AsciiLive");
 
         var index = JsonNode.Parse(await http.GetStringAsync(Base + "index.json", ct)) as JsonObject;

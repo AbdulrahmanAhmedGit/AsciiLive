@@ -732,10 +732,10 @@ public sealed class TrayApp : ApplicationContext
                 if (Settings.LockScreenAuto) ScheduleLockScreen();
                 break;
             case "userNetwork":
-                Settings.UserNetwork = WebViewSetup.UserNetwork = value?.GetValue<bool>() ?? false;
+                Settings.UserNetwork = value?.GetValue<bool>() ?? false;
                 Settings.Save();
-                foreach (var h in _hosts.Values)
-                    if (Library.Find(h.WallpaperId)?.Source == "user") h.Reload(); // gilt erst nach dem Neuladen
+                Program.RestartOnExit = true; // die Netzsperre ist eine Startoption des Browsers und lässt sich nicht im Betrieb ändern
+                _ui.Post(_ => ExitApp(), null);
                 return;
             case "pet":
                 Settings.Pet = value?.GetValue<string>() ?? "";
@@ -776,7 +776,7 @@ public sealed class TrayApp : ApplicationContext
             _ => Library.Find(target)?.Folder,
         };
         if (path == null || !Directory.Exists(path)) return;
-        Process.Start(new ProcessStartInfo("explorer.exe", $"\"{path}\"") { UseShellExecute = true });
+        Process.Start(new ProcessStartInfo(Program.Explorer, $"\"{path}\"") { UseShellExecute = true });
     }
 
     public void Rescan(string? select = null)
@@ -959,7 +959,7 @@ public sealed class TrayApp : ApplicationContext
                         if (dlg.ShowDialog(_gallery) == DialogResult.OK)
                         {
                             using (var target = File.Create(dlg.FileName)) { _clip.Position = 0; _clip.CopyTo(target); }
-                            Process.Start(new ProcessStartInfo("explorer.exe", $"/select,\"{dlg.FileName}\"") { UseShellExecute = true });
+                            Process.Start(new ProcessStartInfo(Program.Explorer, $"/select,\"{dlg.FileName}\"") { UseShellExecute = true });
                         }
                     }
                     _clip.Dispose();
@@ -1349,7 +1349,7 @@ public sealed class TrayApp : ApplicationContext
                         try { Updates.UpdateChecker.StartSelfUpdate(rel); break; }
                         catch (Exception ex) { WebViewSetup.Log("Update starten: " + ex.Message); } // dann eben über den Browser
                     }
-                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(rel.DownloadUrl ?? rel.PageUrl) { UseShellExecute = true }); }
+                    try { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(Updates.UpdateChecker.SafeUrl(rel.DownloadUrl ?? rel.PageUrl)) { UseShellExecute = true }); }
                     catch (Exception ex) { WebViewSetup.Log("Download öffnen: " + ex.Message); }
                     break;
                 case Updates.UpdateChoice.Skip:

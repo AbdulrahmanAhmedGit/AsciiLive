@@ -60,9 +60,48 @@ public static class WebViewSetup
     /// <summary>Der Bildschirmschoner ist ein eigener Prozess (oft auf einem eigenen Desktop) und braucht deshalb einen eigenen Browser-Ordner.</summary>
     public static bool ForSaver { get; set; }
 
-    public static Task<CoreWebView2Environment> GetEnvironmentAsync()
+    /// <summary>
+    /// Sperre unterhalb der Seiten: Der Browser löst nur diese Namen auf, alles andere führt ins Leere. Die Content-Security-Policy
+    /// allein genügt nicht, denn vorausschauendes Laden (Speculation Rules) und Weiterleitungen beachten sie nicht.
+    /// </summary>
+    private const string NetworkLock =
+        "--host-resolver-rules=\"MAP * ~NOTFOUND , EXCLUDE *.asciilive.example , EXCLUDE *.open-meteo.com , EXCLUDE samet04.github.io\" ";
+
+    /// <summary>
+    /// Die Sperre entfällt, wenn der Nutzer eigenen Wallpapern das Internet erlaubt hat, und hinter einem Proxy:
+    /// Dort löst der Proxy die Namen auf, und der Browser müsste erst ihn finden. Dann schützt weiter die Content-Security-Policy.
+    /// </summary>
+    private static async Task<bool> LockNetworkAsync()
     {
-        return _env ??= CoreWebView2Environment.CreateAsync(
+        if (UserNetwork) return false;
+        try
+        {
+            var target = new Uri("https://api.open-meteo.com/");
+            var find = Task.Run(() => HttpClient.DefaultProxy.GetProxy(target));
+            return await Task.WhenAny(find, Task.Delay(3000)) != find || await find is not { } proxy || proxy == target;
+        }
+        catch (Exception ex) { Log("Proxy: " + ex.Message); return true; }
+    }
+
+    /// <summary>
+    /// Bereitet ein WebView vor. Läuft noch ein Browser-Prozess mit anderen Startoptionen (kurz nach einem Update oder Neustart),
+    /// lehnt WebView2 ab: dann warten, bis er beendet ist.
+    /// </summary>
+    public static async Task InitAsync(Microsoft.Web.WebView2.WinForms.WebView2 web)
+    {
+        for (int i = 0; ; i++)
+        {
+            try { await web.EnsureCoreWebView2Async(await GetEnvironmentAsync()); return; }
+            catch (System.Runtime.InteropServices.COMException ex) when (ex.HResult == unchecked((int)0x8007139F) && i < 20 && !web.IsDisposed) { await Task.Delay(500); }
+        }
+    }
+
+    public static Task<CoreWebView2Environment> GetEnvironmentAsync() => _env ??= CreateEnvironmentAsync();
+
+    private static async Task<CoreWebView2Environment> CreateEnvironmentAsync()
+    {
+        bool locked = await LockNetworkAsync();
+        return await CoreWebView2Environment.CreateAsync(
             browserExecutableFolder: null,
             userDataFolder: Features.StoreApp.IsPackaged
                 ? Path.Combine(Features.StoreApp.CacheDir, "WebView2")
@@ -72,6 +111,7 @@ public static class WebViewSetup
                 // Chromium soll nicht glauben, das Fenster sei verdeckt (es liegt ja hinter den Symbolen)
                 // und darf Timer/Rendering im Hintergrund nicht drosseln.
                 AdditionalBrowserArguments =
+                    (locked ? NetworkLock : "") +
                     "--disable-features=CalculateNativeWinOcclusion " +
                     "--disable-background-timer-throttling " +
                     "--disable-renderer-backgrounding " +

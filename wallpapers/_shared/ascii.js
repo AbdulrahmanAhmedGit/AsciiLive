@@ -21,14 +21,21 @@
 (function () {
   "use strict";
 
+  // ältere Android-WebViews kennen Array.at noch nicht
+  if (!Array.prototype.at) Object.defineProperty(Array.prototype, "at", { value: function (i) { i = Math.trunc(i) || 0; return this[i < 0 ? this.length + i : i]; }, writable: true, configurable: true });
   const query = new URLSearchParams(location.search);
   const PREVIEW = query.get("preview") === "1";
+  // Handy-App: kleinere Zeichen, eigene Startwerte ("mobile" im Manifest), begrenzte Auflösung (?dpr=2)
+  const MOBILE = query.get("mobile") === "1";
+  const dprMax = parseFloat(query.get("dpr"));
+  if (dprMax > 0 && window.devicePixelRatio > dprMax) Object.defineProperty(window, "devicePixelRatio", { value: dprMax, configurable: true });
   /** Standbild: kurz vorrechnen, dann anhalten, bis setPaused(false) kommt (Galerie: erst beim Darüberfahren abspielen). */
   const STILL = query.get("still") === "1";
 
   const AW = (window.AsciiLive = {
     paused: false,
     preview: PREVIEW,
+    mobile: MOBILE,
     version: "1.0.0",
     /** Sprache der App (de/en/tr/es/fr), kommt als ?lang= von der App. */
     lang: (query.get("lang") || (navigator.language || "de").slice(0, 2)).toLowerCase(),
@@ -100,8 +107,12 @@
   });
   const domPos = (e) => () => { const r = PREVIEW ? 1 : (window.devicePixelRatio || 1); M.useF = false; M.px = e.clientX * r; M.py = e.clientY * r; };
   window.addEventListener("pointermove", (e) => mouseInput(true, M.down, domPos(e)));
-  window.addEventListener("pointerdown", (e) => mouseInput(true, true, domPos(e)));
-  window.addEventListener("pointerup", (e) => mouseInput(true, false, domPos(e)));
+  window.addEventListener("pointerdown", (e) => { clearTimeout(lift); mouseInput(true, true, domPos(e)); });
+  // Ein Finger hat keinen Schwebezustand: kurz nach dem Loslassen ist er "weg"
+  let lift = 0;
+  const lifted = (e) => { clearTimeout(lift); if (e.pointerType === "touch") lift = setTimeout(() => mouseInput(false, false), 2500); };
+  window.addEventListener("pointerup", (e) => { mouseInput(true, false, domPos(e)); lifted(e); });
+  window.addEventListener("pointercancel", (e) => { M.down = false; lifted(e); });
   document.addEventListener("mouseout", (e) => { if (!e.relatedTarget) mouseInput(false, false); });
   window.addEventListener("blur", () => { M.down = false; });
 
@@ -230,6 +241,7 @@
         const manifest = await res.json();
         const defs = manifest.properties || {};
         for (const k in defs) if ("default" in defs[k]) props[k] = defs[k].default;
+        if (MOBILE) Object.assign(props, manifest.mobile);
       }
     } catch (_) { /* file:// oder offline – dann nur JS-Defaults */ }
     const p = query.get("p");
@@ -376,6 +388,7 @@ void main(){
     const props = await loadProps(def.props);
     const fpsMax = parseFloat(query.get("fpsMax"));
     if (fpsMax > 0) props.fps = Math.min(+props.fps || 30, fpsMax); // Leistungsprofil der App
+    if (MOBILE) props.fontSize = Math.max(4, (+props.fontSize || 14) * 0.55); // Handy: schmaler Bildschirm, also kleinere Zeichen
     if (PREVIEW) {
       props.fontSize = window.AsciiCells || window.AsciiPlay ? Math.max(3, Math.round(props.fontSize * 0.36)) : Math.max(5, Math.round(props.fontSize * 0.45));
       props.fps = Math.min(props.fps, 12);
@@ -383,7 +396,7 @@ void main(){
 
     const bgHex = props.background || "#000000";
     let bgRGB = themed(hexToRgb(bgHex)), bgCss = rgbToHex(...bgRGB);
-    const paintPage = () => { for (const el of [document.documentElement, document.body]) el.style.cssText = "margin:0;height:100%;overflow:hidden;background:" + bgCss; };
+    const paintPage = () => { for (const el of [document.documentElement, document.body]) el.style.cssText = "margin:0;height:100%;overflow:hidden;" + (MOBILE ? "touch-action:none;user-select:none;-webkit-user-select:none;" : "") + "background:" + bgCss; };
     paintPage();
 
     let main = document.createElement("canvas");
@@ -398,7 +411,7 @@ void main(){
     const gctx = glowCanvas.getContext("2d");
     const scratch = document.createElement("canvas").getContext("2d"); // nur zum Messen der Schrift
 
-    const fontStack = '"Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", "Courier New", monospace';
+    const fontStack = MOBILE ? "monospace" : '"Cascadia Mono", "Cascadia Code", Consolas, "DejaVu Sans Mono", "Courier New", monospace';
 
     // Farbregister: Wallpaper holen sich einen Index pro Farbe.
     const colors = [];    // angezeigte Farbe (nach Farbthema)

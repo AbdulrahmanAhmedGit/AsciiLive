@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Startanimation: Das A steht, die beiden Schrägstriche zeichnen sich von unten nach oben. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <aapt:attr name="android:drawable">
+        <vector android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+            <group android:translateX="-2">
+                <path android:fillColor="#ECECEE" android:fillType="evenOdd" android:pathData="M31,67.5 L38.3,40.5 H45.9 L53.2,67.5 H47 L45.6,61.6 H38.5 L37.1,67.5 Z M39.7,56.6 H44.4 L42.05,46.6 Z" />
+                <path android:name="s1" android:fillColor="#E9BE43" android:pathData="M52.6,67.5 L52.6,67.5 L56.2,67.5 L56.2,67.5 Z" />
+                <path android:name="s2" android:fillColor="#E9BE43" android:pathData="M68,67.5 L68,67.5 L71.6,67.5 L71.6,67.5 Z" />
+            </group>
+        </vector>
+    </aapt:attr>
+    <target android:name="s1">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="pathData" android:startOffset="140" android:duration="300" android:valueFrom="M52.6,67.5 L52.6,67.5 L56.2,67.5 L56.2,67.5 Z" android:valueTo="M52.6,67.5 L62.0,40.5 L65.6,40.5 L56.2,67.5 Z" android:valueType="pathType" android:interpolator="@interpolator/ease" />
+        </aapt:attr>
+    </target>
+    <target android:name="s2">
+        <aapt:attr name="android:animation">
+            <objectAnimator android:propertyName="pathData" android:startOffset="270" android:duration="300" android:valueFrom="M68,67.5 L68,67.5 L71.6,67.5 L71.6,67.5 Z" android:valueTo="M68,67.5 L77.4,40.5 L81.0,40.5 L71.6,67.5 Z" android:valueType="pathType" android:interpolator="@interpolator/ease" />
+        </aapt:attr>
+    </target>
+</animated-vector>

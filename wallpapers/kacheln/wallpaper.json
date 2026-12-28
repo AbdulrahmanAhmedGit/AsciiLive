@@ -16,6 +16,9 @@
   "systemTile": "system",
   "mediaTile": "nowplaying",
   "pomodoroTile": "pomodoro",
+  "mobile": {
+    "fontSize": 20
+  },
   "properties": {
     "layout": {
       "type": "layout",

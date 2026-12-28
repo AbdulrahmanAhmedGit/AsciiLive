@@ -13,6 +13,12 @@ internal static class Program
     /// <summary>Signal des Installers: AsciiLive sauber beenden (vor Update oder Deinstallation).</summary>
     public const string ExitEventName = "AsciiLive.Exit";
 
+    /// <summary>Nach dem Beenden gleich wieder starten (für Einstellungen, die der Browser nur beim Start übernimmt).</summary>
+    public static bool RestartOnExit { get; set; }
+
+    /// <summary>Voller Pfad, damit nie ein gleichnamiges Programm aus einem anderen Ordner startet.</summary>
+    public static string Explorer => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), "explorer.exe");
+
     [STAThread]
     private static void Main(string[] args)
     {
@@ -20,11 +26,12 @@ internal static class Program
         DevMode = args.Contains("--dev", StringComparer.OrdinalIgnoreCase);
         bool startInTray = args.Contains("--tray", StringComparer.OrdinalIgnoreCase) || Features.StoreApp.StartedAtLogin;
 
-        using var mutex = new Mutex(initiallyOwned: true, MutexName, out bool isFirst);
+        var mutex = new Mutex(initiallyOwned: true, MutexName, out bool isFirst);
         if (!isFirst)
         {
             // Läuft schon: die laufende Instanz bitten, die Galerie zu zeigen.
             try { using var ev = EventWaitHandle.OpenExisting(ShowEventName); ev.Set(); } catch { /* egal */ }
+            mutex.Dispose();
             return;
         }
 
@@ -35,8 +42,10 @@ internal static class Program
         AppDomain.CurrentDomain.UnhandledException += (_, e) => { if (e.ExceptionObject is Exception ex) ShowError(ex); };
 
         Settings.Migration.Run();
-        using var app = new TrayApp(showGallery: !startInTray);
-        Application.Run(app);
+        using (var app = new TrayApp(showGallery: !startInTray)) Application.Run(app);
+        mutex.ReleaseMutex();
+        mutex.Dispose();
+        if (RestartOnExit && Environment.ProcessPath is { } exe) System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(exe) { UseShellExecute = false })?.Dispose();
     }
 
     public static void ShowWebView2Missing()

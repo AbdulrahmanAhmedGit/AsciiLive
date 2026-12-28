@@ -10,6 +10,9 @@
     "minimal"
   ],
   "entry": "index.html",
+  "mobile": {
+    "fontSize": 28
+  },
   "properties": {
     "text": {
       "type": "text",

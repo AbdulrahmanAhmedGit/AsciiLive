@@ -413,12 +413,12 @@
         if (tile.cpu) rows.push([tr(WORDS.cpu), d.cpu, Math.round(d.cpu * 100) + "%"]);
         if (tile.ram) rows.push([tr(WORDS.ram), d.ram, d.ramUsed != null ? d.ramUsed.toFixed(1) + "/" + Math.round(d.ramTotal) + " GB" : Math.round(d.ram * 100) + "%"]);
         if (tile.disk && d.disk != null) rows.push([tr(WORDS.disk), d.disk, Math.round(d.disk * 100) + "%"]);
-        if (tile.battery && d.battery != null) rows.push([tr(WORDS.battery), d.battery, Math.round(d.battery * 100) + "%" + (d.charging ? " " + tr(WORDS.charging) : "")]);
+        if (tile.battery && d.battery != null) rows.push([tr(WORDS.battery), d.battery, Math.round(d.battery * 100) + "%" + (d.charging ? " " + tr(WORDS.charging) : ""), "battery"]);
         const lw = Math.max(...rows.map((r) => r[0].length), 3) + 2, bw = Math.round(20 * tile.size);
-        rows.forEach(([name, f, val], k) => {
+        rows.forEach(([name, f, val, k0], k) => { // Akku: niedrig ist kritisch, bei allem anderen hoch
           const yy = k * (tile.size >= 1.5 ? 2 : 1);
           out.text(0, yy, name, c.pal(0.6), 1);
-          bar(out, lw, yy, bw, f, tile.bar, (v) => (f > 0.85 ? c.warn : c.accPal(v)), c.dim);
+          bar(out, lw, yy, bw, f, tile.bar, (v) => ((k0 === "battery" ? f < 0.15 : f > 0.85) ? c.warn : c.accPal(v)), c.dim);
           out.text(lw + bw + 2, yy, val, c.pal(0.9), 1);
         });
         if (demo) out.text(0, rows.length * (tile.size >= 1.5 ? 2 : 1) + 1, "(" + tr(WORDS.preview) + ")", c.dim, 0.6);

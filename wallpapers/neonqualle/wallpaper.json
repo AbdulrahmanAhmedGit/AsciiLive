@@ -14,6 +14,9 @@
   "heavy": true,
   "mouse": true,
   "free": true,
+  "mobile": {
+    "size": 0.8
+  },
   "properties": {
     "color": {
       "type": "select",

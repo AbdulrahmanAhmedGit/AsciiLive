@@ -1,22 +1,26 @@
 <div align="center">
 
-![ascii//live – live wallpapers for Windows, made entirely of ASCII characters](docs/title.jpg)
+![ascii//live – live wallpapers for Windows and Android, made entirely of ASCII characters](docs/title.jpg)
 
-Like Wallpaper Engine, except every background is built from animated characters –<br>
+118 live wallpapers for your desktop and your phone, built entirely from animated characters –<br>
 and you can extend everything yourself.
 
+[![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTMgM2g4LjV2OC41SDN6TTEyLjUgM0gyMXY4LjVoLTguNXpNMyAxMi41aDguNVYyMUgzek0xMi41IDEyLjVIMjFWMjFoLTguNXoiLz48L3N2Zz4%3D)](#windows)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](#android)
+<br>
 [![Release](https://img.shields.io/github/v/release/samet04/AsciiLive?label=Release&color=2c5282)](https://github.com/samet04/AsciiLive/releases/latest)
 [![Downloads](https://img.shields.io/github/downloads/samet04/AsciiLive/total?label=Downloads&logo=github&color=2c5282)](https://github.com/samet04/AsciiLive/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/samet04/AsciiLive/build.yml?branch=main&label=Build&logo=githubactions&logoColor=white)](https://github.com/samet04/AsciiLive/actions/workflows/build.yml)
-[![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-2ea043?logo=windows&logoColor=white)](#quick-start)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)](docs/ANDROID.md)
 <br>
 [![Wallpapers](https://img.shields.io/badge/Wallpapers-118-1f6feb)](#wallpapers)
-[![Renderer](https://img.shields.io/badge/Renderer-WebGL%20%2B%20WebView2-0e7490?logo=webgl&logoColor=white)](#performance)
+[![Renderer](https://img.shields.io/badge/Renderer-WebGL-0e7490?logo=webgl&logoColor=white)](#performance)
 [![Languages](https://img.shields.io/badge/Languages-13-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
 
-**[Download](https://github.com/samet04/AsciiLive/releases/latest)** ·
+**[Download for Windows](https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-Setup-win-x64.exe)** ·
+**[Download for Android](https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-android.apk)** ·
 **[Website & live demo](https://samet04.github.io/AsciiLive/)** ·
 [Community](https://samet04.github.io/AsciiLive/community/) ·
 [Features](#features) ·
@@ -33,7 +37,7 @@ and you can extend everything yourself.
 
 - [Wallpapers](#wallpapers)
 - [Features](#features)
-- [Quick start](#quick-start)
+- [Quick start](#quick-start) ([Windows](#windows), [Android](#android))
 - [My desktop – the tile editor](#my-desktop--the-tile-editor)
 - [Color themes](#color-themes)
 - [Playlist](#playlist)
@@ -79,6 +83,8 @@ and you can extend everything yourself.
 
 ## Features
 
+Everything here describes the Windows app. What the Android app can do is in [docs/ANDROID.md](docs/ANDROID.md).
+
 - **Tile editor** – build your own wallpaper from a clock, calendar, weather, world clock, notes, pomodoro timer, now playing, system monitor and more – in pure ASCII or with Unicode blocks
 - **Share layouts** – save your desktop as a small `.asciilive` file, import others, browse the [community gallery](https://samet04.github.io/AsciiLive/community/)
 - **Pets** – an ASCII cat or goldfish lives on your desktop, on top of any wallpaper: it follows the mouse, enjoys clicks and sleeps at night
@@ -106,9 +112,11 @@ and you can extend everything yourself.
 - **Behind the desktop icons** – icons and the right-click menu keep working, including the new desktop layout of **Windows 11 24H2**
 - **Custom wallpapers** in HTML/JavaScript with a small ASCII engine – see [docs/CUSTOM-WALLPAPERS.md](docs/CUSTOM-WALLPAPERS.md)
 
-![Gallery in dark and light mode](docs/gallery.jpg)
+![The gallery on Windows and on Android](docs/gallery.jpg)
 
 ## Quick start
+
+### Windows
 
 1. Download **`AsciiLive-Setup-win-x64.exe`** from the [latest release](https://github.com/samet04/AsciiLive/releases/latest) and run it – no admin rights needed.
    *Portable instead:* download `AsciiLive-win-x64.zip`, unzip it anywhere and run `AsciiLive.exe`.
@@ -119,7 +127,15 @@ and you can extend everything yourself.
 > [!NOTE]
 > AsciiLive needs the **Microsoft Edge WebView2 Runtime**. It is already installed on Windows 11 and up-to-date Windows 10; if not, the app tells you.
 
-The app keeps running in the system tray. Left-click the icon to open the gallery, right-click for a menu (pause, change wallpaper per monitor, check for updates, exit).
+AsciiLive keeps running in the system tray. Left-click the icon to open the gallery, right-click for a menu (pause, change wallpaper per monitor, check for updates, exit).
+
+### Android
+
+1. Download **`AsciiLive-android.apk`** from the [latest release](https://github.com/samet04/AsciiLive/releases/latest) on your phone and open it.
+2. Allow your browser to install the app when Android asks. The app is not in the Play Store, so Google Play Protect may show a warning.
+3. Open **ascii live**, pick a wallpaper, tap **"Set as wallpaper"** and choose the home screen, or home and lock screen.
+
+Requires Android 8.0 or later. All wallpapers are included and react to taps and swipes on the home screen. The tile editor, pets, clips, photo and video import and the community gallery are only in the Windows app. Details: [docs/ANDROID.md](docs/ANDROID.md).
 
 ## My desktop – the tile editor
 
@@ -225,9 +241,9 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.8.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
+After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.8.1`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
 
-**winget:** after publishing, `python tools/make_winget.py 1.8.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
+**winget:** after publishing, `python tools/make_winget.py 1.8.1 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -275,8 +291,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.8.0 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.8.0 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.8.1 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.8.1 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
@@ -390,6 +406,7 @@ Wallpapers receive the language as `?lang=` and can read it from `AsciiLive.lang
 - [x] Color themes, day and night switching
 - [x] Pets, clips, screen saver, one image across all monitors
 - [x] Community gallery in the app
+- [x] Android app
 - [ ] `winget install`
 
 ## Contributing

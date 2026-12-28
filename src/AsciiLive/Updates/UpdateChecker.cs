@@ -25,7 +25,7 @@ public static class UpdateChecker
 
     private static HttpClient CreateClient()
     {
-        var c = new HttpClient { Timeout = TimeSpan.FromSeconds(15) };
+        var c = new HttpClient { Timeout = TimeSpan.FromSeconds(15), MaxResponseContentBufferSize = 4 * 1024 * 1024 };
         c.DefaultRequestHeaders.UserAgent.ParseAdd("AsciiLive-UpdateCheck/" + Current.ToString(3));
         c.DefaultRequestHeaders.Accept.ParseAdd("application/vnd.github+json");
         return c;
@@ -75,10 +75,14 @@ public static class UpdateChecker
             download) { SetupUrl = setup, SetupSha256 = sha, SetupSize = size };
     }
 
+    /// <summary>Im Browser öffnen wir nur Seiten des eigenen Projekts, egal was in der Antwort steht.</summary>
+    public static string SafeUrl(string url) =>
+        url.StartsWith($"https://github.com/{Repo}/", StringComparison.OrdinalIgnoreCase) ? url : $"https://github.com/{Repo}/releases/latest";
+
     private static string UpdateDir => Path.Combine(Path.GetTempPath(), "AsciiLive-Update");
 
     /// <summary>Kann die App sich selbst aktualisieren? Nur mit Installer installiert und wenn GitHub eine Prüfsumme nennt.</summary>
-    public static bool CanSelfUpdate(ReleaseInfo r) => IsInstalled && r.SetupUrl != null && r.SetupSha256 != null;
+    public static bool CanSelfUpdate(ReleaseInfo r) => IsInstalled && r.SetupUrl != null && r.SetupSha256 != null && r.SetupSize > 0;
 
     /// <summary>
     /// Startet den Updater: eine Kopie von Uninstall.exe (dasselbe Programm wie der Installer). Eine Kopie, weil die Datei

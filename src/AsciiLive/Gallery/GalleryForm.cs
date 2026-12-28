@@ -49,8 +49,7 @@ public sealed class GalleryForm : Form
         base.OnLoad(e);
         try
         {
-            var env = await WebViewSetup.GetEnvironmentAsync();
-            await _web.EnsureCoreWebView2Async(env);
+            await WebViewSetup.InitAsync(_web);
             WebViewSetup.Configure(_web.CoreWebView2, isWallpaper: false);
             WebViewSetup.WatchCrashes(_web.CoreWebView2, "Galerie", () => { if (!IsDisposed) _web.CoreWebView2.Reload(); });
             _web.CoreWebView2.WebMessageReceived += OnWebMessage;

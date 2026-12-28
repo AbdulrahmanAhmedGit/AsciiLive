@@ -188,7 +188,7 @@ internal sealed class SaverForm : Form
         base.OnLoad(e);
         try
         {
-            await _web.EnsureCoreWebView2Async(await WebViewSetup.GetEnvironmentAsync());
+            await WebViewSetup.InitAsync(_web);
             WebViewSetup.Configure(_web.CoreWebView2, isWallpaper: true);
             await _web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='*{cursor:none!important}';document.head.appendChild(s)})");
             _web.CoreWebView2.Navigate(_url);

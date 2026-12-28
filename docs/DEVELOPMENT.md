@@ -73,6 +73,7 @@ AsciiLive/
 │  ├─ _shared/photo.js       photo → animated ASCII art
 │  ├─ _vorlage/              template for your own wallpapers
 │  └─ kirschbluete/, teich/, matrix/, …   built-in scenes and animations
+├─ android/                  Android app, see ANDROID.md
 ├─ installer/Setup/          own installer and uninstaller (.NET Framework 4.8)
 ├─ site/                     project website (GitHub Pages)
 ├─ tools/                    dev server, translation scripts, installer and website builds

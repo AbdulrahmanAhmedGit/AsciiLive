@@ -15,6 +15,8 @@
   const AW = window.AsciiLive, { sin, cos, tan, min, max, abs, sqrt, atan2, round, hypot } = Math;
   // Wörter für Spiele: Punkte, Bester, Klick zum Starten, Vorbei
   const WORDS = { de: ["PUNKTE", "BESTE", "KLICKEN ZUM SPIELEN", "VORBEI"], en: ["SCORE", "BEST", "CLICK TO PLAY", "GAME OVER"], tr: ["PUAN", "REKOR", "OYNAMAK İÇİN TIKLA", "BİTTİ"], es: ["PUNTOS", "RÉCORD", "HAZ CLIC PARA JUGAR", "FIN"], fr: ["SCORE", "RECORD", "CLIQUEZ POUR JOUER", "PERDU"], it: ["PUNTI", "RECORD", "CLICCA PER GIOCARE", "FINE"], pt: ["PONTOS", "RECORDE", "CLIQUE PARA JOGAR", "FIM"], nl: ["PUNTEN", "RECORD", "KLIK OM TE SPELEN", "AFGELOPEN"], pl: ["PUNKTY", "REKORD", "KLIKNIJ, ABY GRAĆ", "KONIEC"], ru: ["СЧЁТ", "РЕКОРД", "НАЖМИТЕ, ЧТОБЫ ИГРАТЬ", "КОНЕЦ"] };
+  // Handy: tippen statt klicken
+  const TAP = { de: "TIPPEN ZUM SPIELEN", en: "TAP TO PLAY", tr: "OYNAMAK İÇİN DOKUN", es: "TOCA PARA JUGAR", fr: "TOUCHEZ POUR JOUER", it: "TOCCA PER GIOCARE", pt: "TOQUE PARA JOGAR", nl: "TIK OM TE SPELEN", pl: "DOTKNIJ, ABY GRAĆ" };
   const norm = (v) => { const l = hypot(...v) || 1; return v.map((x) => x / l); };
 
   window.AsciiPlay = function (s, opt) {
@@ -46,7 +48,7 @@
       mark(x, y, z, ch, size, c, al) { const p = R.proj([x, y, z]); if (p[3] > 0.2 && al > 0.01) R.glow(p[0], p[1], 0, R.idx[ch], size, 0, c[0], c[1], c[2], al); },
       clear() { seed = 0; }, begin(t) { R.begin(t); },
       quat(ax, ay, az, a) { const l = hypot(ax, ay, az) || 1, q = sin(a / 2) / l; return [ax * q, ay * q, az * q, cos(a / 2)]; },
-      words: WORDS[AW.lang] || WORDS.en,
+      words: ((w) => (AW.mobile ? [w[0], w[1], TAP[AW.lang] || (w === WORDS.en ? TAP.en : w[2]), w[3]] : w))(WORDS[AW.lang] || WORDS.en),
       /** Bestwert merken (nur auf diesem PC) */
       best(id, v) { try { const k = "asciilive-best-" + id, o = +localStorage.getItem(k) || 0; if (v > o) { localStorage.setItem(k, v); return v; } return o; } catch (e) { return v || 0; } },
       /** true, solange jemand die Maus benutzt; sonst spielt das Wallpaper von allein */

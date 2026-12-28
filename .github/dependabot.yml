@@ -1,0 +1,17 @@
+# Meldet neue Versionen und bekannte Sicherheitslücken (CVE) der verwendeten Bausteine als Pull Request
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories: [ "/src/AsciiLive", "/installer/Setup" ]
+    schedule: { interval: weekly }
+    ignore:
+      - dependency-name: "NAudio.Wasapi"   # große Versionssprünge erst nach einem Test auf Windows
+        update-types: [ "version-update:semver-major" ]
+  - package-ecosystem: gradle
+    directory: "/android"
+    schedule: { interval: weekly }
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: [ "*" ] }

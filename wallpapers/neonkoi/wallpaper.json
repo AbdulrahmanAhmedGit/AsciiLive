@@ -13,6 +13,9 @@
   "entry": "index.html",
   "heavy": true,
   "mouse": true,
+  "mobile": {
+    "size": 0.8
+  },
   "properties": {
     "color": {
       "type": "select",

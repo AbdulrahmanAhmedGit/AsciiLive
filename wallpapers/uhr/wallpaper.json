@@ -10,6 +10,9 @@
     "live"
   ],
   "entry": "index.html",
+  "mobile": {
+    "fontSize": 16
+  },
   "properties": {
     "color": {
       "type": "color",

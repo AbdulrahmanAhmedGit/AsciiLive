@@ -94,8 +94,7 @@ public sealed class WallpaperHostForm : Form
 
     public async Task InitializeAsync()
     {
-        var env = await WebViewSetup.GetEnvironmentAsync();
-        await _web.EnsureCoreWebView2Async(env);
+        await WebViewSetup.InitAsync(_web);
         WebViewSetup.Configure(_web.CoreWebView2, isWallpaper: true);
         WebViewSetup.WatchCrashes(_web.CoreWebView2, "Wallpaper " + Screen.DeviceName, () =>
         {

@@ -13,9 +13,14 @@ namespace AsciiLiveSetup
         /// Mit angehängten App-Dateien: Installer. Ohne Anhang (als Uninstall.exe im Programmordner): Deinstaller.
         /// /update … = Update aus der App (siehe UpdateJob), /S = ohne Fenster, /uninstall = Deinstallation erzwingen, --preview &lt;Ordner&gt; = Seiten als PNG ausgeben.
         /// </summary>
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+        private static extern bool SetDefaultDllDirectories(uint flags);
+
         [STAThread]
         private static int Main(string[] args)
         {
+            // Der Installer liegt meist im Download-Ordner: Systembibliotheken nur aus System32 laden, nie eine untergeschobene DLL von dort
+            try { SetDefaultDllDirectories(0x00000800 /* LOAD_LIBRARY_SEARCH_SYSTEM32 */); } catch { }
             S.Init();
             var exe = Assembly.GetEntryAssembly().Location;
             bool silent = args.Any(a => a.Equals("/S", StringComparison.OrdinalIgnoreCase) || a == "--silent");

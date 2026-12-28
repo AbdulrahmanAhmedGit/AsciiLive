@@ -1,11 +1,11 @@
 """Datenschutzerklärung der App und der Website (Englisch, Deutsch). Bei neuen Verbindungen der App hier ergänzen."""
-UPDATED = ("December 26, 2026", "26. Dezember 2026")
+UPDATED = ("December 29, 2026", "29. Dezember 2026")
 _L = lambda u, t=None: f'<a class="link" href="{u}">{t or u}</a>'
 # (Überschrift en, Überschrift de, Text en, Text de)
 PRIVACY = [
  ('In short', 'Kurz gesagt',
-  'AsciiLive has no account, no ads and no analytics. The developer receives no data from the app. Your settings, photos, videos and notes stay on your PC.',
-  'AsciiLive hat kein Konto, keine Werbung und keine Analyse-Dienste. Der Entwickler erhält keine Daten aus der App. Deine Einstellungen, Fotos, Videos und Notizen bleiben auf deinem PC.'),
+  'AsciiLive has no account, no ads and no analytics. The developer receives no data from the app. Your settings, photos, videos and notes stay on your device.',
+  'AsciiLive hat kein Konto, keine Werbung und keine Analyse-Dienste. Der Entwickler erhält keine Daten aus der App. Deine Einstellungen, Fotos, Videos und Notizen bleiben auf deinem Gerät.'),
  ('What stays on your PC', 'Was auf deinem PC bleibt',
   'Settings, layouts and notes, imported photos and videos, and an error log. The app reads the sound that is playing (for wallpapers that move to music), the title of the current song, system load and the mouse position only to draw the wallpaper. None of this is recorded or sent anywhere. The microphone is not used.',
   'Einstellungen, Layouts und Notizen, importierte Fotos und Videos sowie ein Fehlerprotokoll. Den gerade laufenden Ton (für Hintergründe, die sich zur Musik bewegen), den Titel des aktuellen Songs, die Auslastung und die Mausposition liest die App nur, um den Hintergrund zu zeichnen. Nichts davon wird aufgezeichnet oder verschickt. Das Mikrofon wird nicht benutzt.'),
@@ -21,6 +21,9 @@ PRIVACY = [
  ('Microsoft components', 'Bestandteile von Microsoft',
   'Wallpapers are drawn with Microsoft Edge WebView2, a part of Windows. Microsoft may collect diagnostic data for it, depending on your Windows settings. ' + _L('https://privacy.microsoft.com/privacystatement', 'Microsoft privacy statement'),
   'Die Hintergründe zeichnet Microsoft Edge WebView2, ein Bestandteil von Windows. Je nach deinen Windows-Einstellungen kann Microsoft dazu Diagnosedaten erheben. ' + _L('https://privacy.microsoft.com/de-de/privacystatement', 'Datenschutzerklärung von Microsoft')),
+ ('Android app', 'Android-App',
+  'The Android app contains all wallpapers, so it needs the internet only for the weather: if you use a wallpaper or arrangement with weather, Open-Meteo receives your IP address and the place you typed in. The app blocks every other address. It does not ask for your location, the microphone or your photos. Battery level, memory and storage are read only to show them in “My desktop”. Settings and favorites stay on the phone. If the backup of your Google account is switched on, Android includes them there. The app does not check for updates by itself.',
+  'Die Android-App enthält alle Hintergründe und braucht das Internet deshalb nur fürs Wetter: Nutzt du einen Hintergrund oder eine Anordnung mit Wetter, erhält Open-Meteo deine IP-Adresse und den eingegebenen Ort. Alle anderen Adressen sperrt die App. Sie fragt weder nach deinem Standort noch nach Mikrofon oder Fotos. Akkustand, Arbeitsspeicher und Speicherplatz liest sie nur, um sie in „Mein Desktop“ anzuzeigen. Einstellungen und Favoriten bleiben auf dem Handy. Ist die Sicherung deines Google-Kontos eingeschaltet, nimmt Android sie dort mit auf. Nach Updates sucht die App nicht von selbst.'),
  ('Your own wallpapers', 'Eigene Hintergründe',
   'Wallpapers made by other people that you copy into the folder yourself can open their own connections. Only use ones you trust.',
   'Hintergründe von anderen, die du selbst in den Ordner kopierst, können eigene Verbindungen aufbauen. Benutze nur solche, denen du vertraust.'),

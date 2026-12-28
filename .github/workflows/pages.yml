@@ -30,7 +30,7 @@ jobs:
         run: python3 tools/build_site.py _site
       - name: Vorschaubilder rendern
         run: |
-          pip install --quiet playwright pillow
+          pip install --quiet playwright==1.66.1 pillow==13.0.0
           python3 tools/build_thumbs.py _site
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

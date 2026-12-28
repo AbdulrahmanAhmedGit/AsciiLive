@@ -257,10 +257,10 @@ namespace AsciiLiveSetup
         {
             var dir = Path.GetDirectoryName(ExePath);
             if (!LooksLikeAppDir(dir)) return;
-            var cmd = "/c ping 127.0.0.1 -n 3 > nul & del /f /q \"" + ExePath + "\" & rmdir /s /q \"" + dir + "\"";
+            var cmd = "/d /c ping 127.0.0.1 -n 3 > nul & del /f /q \"" + ExePath + "\" & rmdir /s /q \"" + dir + "\"";
             try
             {
-                Process.Start(new ProcessStartInfo("cmd.exe", cmd)
+                Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "cmd.exe"), cmd)
                 {
                     CreateNoWindow = true,
                     UseShellExecute = false,

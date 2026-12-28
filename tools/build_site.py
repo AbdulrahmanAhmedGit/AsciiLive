@@ -13,7 +13,7 @@ import datetime, hashlib, html, json, os, re, shutil, sys, urllib.parse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from site_texts import CATS, ED_TILES, FAQ, FEATURED, FEATURES, STATS, SYNONYMS, T  # noqa: E402
+from site_texts import ANDROID, CATS, ED_TILES, FAQ, FEATURED, FEATURES, STATS, SYNONYMS, T  # noqa: E402
 from privacy_texts import PRIVACY, UPDATED
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "_site"))
@@ -35,6 +35,8 @@ for f in ("title.jpg", "gallery.jpg", "wallpapers.jpg"):
     src = os.path.join(ROOT, "docs", f)
     if os.path.exists(src):
         shutil.copy(src, os.path.join(OUT, "img", f))
+
+shutil.copy(os.path.join(ROOT, "android", "app", "src", "main", "assets", "thumbs", "skorpion.webp"), os.path.join(OUT, "img", "phone.webp"))
 
 # ---------------------------------------------------------------- Wallpaper
 items = []
@@ -175,7 +177,7 @@ for lang, i in LANGS.items():
     tx = {k: v.replace("{N}", N) for k, v in T[lang].items()}
     root = "../" if lang == "de" else ""
     mine = sorted(({**w, "name": w["name"][lang], "desc": w["desc"][lang]} for w in items), key=lambda w: (order.index(w["category"]) if w["category"] in order else 99, w["name"].lower()))
-    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AsciiLive", "alternateName": "ascii//live", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11",
+    app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AsciiLive", "alternateName": "ascii//live", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11, Android 8.0+",
            "description": tx["description"], "url": BASE + ("de/" if lang == "de" else ""), "downloadUrl": REPO + "/releases/latest", "image": BASE + f"img/social-{lang}.jpg", "inLanguage": ["de", "en", "tr", "es", "fr", "it", "pt", "nl", "pl", "ru", "ja", "ko", "zh"],
            "license": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "samet04", "url": "https://github.com/samet04"}}
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q[i], "acceptedAnswer": {"@type": "Answer", "text": strip(q[2 + i])}} for q in FAQ]}
@@ -189,7 +191,7 @@ for lang, i in LANGS.items():
     best = [by_id[x] for x in FEATURED]
     groups = [(c, [w for w in mine if w["category"] == c]) for c in dict.fromkeys(w["category"] for w in mine)]
     page(index, lang, "", head(lang, tx["title"], tx["description"], "", tx["ogTitle"], tx["ogDesc"], (app,), redirect=lang == "en"), {
-        "GRID": grid(best, root), "FEATURES": feats(FEATURES[:3]),
+        "GRID": grid(best, root), "FEATURES": feats(FEATURES[:3]), "ANDROIDLIST": "".join(f"<li>{esc(x[i])}</li>" for x in ANDROID),
         "STATS": "".join(f'<div class="stat reveal"><div class="v">{s[0].replace("{N}", N)}</div><div class="l">{esc(s[1 + i])}</div></div>' for s in STATS),
         "WINGET": f'<p class="winget">{esc(tx["wingetLabel"])} <code>{esc(WINGET)}</code></p>' if WINGET else "",
         "DATA": data("", root, wallpapers=best, keepOrder=True, hero={w["id"]: w["name"] for w in mine}),
@@ -199,7 +201,7 @@ for lang, i in LANGS.items():
     page(features, lang, "features/", head(lang, tx["ftTitleTag"], tx["ftDescription"], "features/", tx["ftTitleTag"], tx["ftDescription"]), {
         "FEATURES": feats(FEATURES), "EDLIST": "".join(f"<li>{esc(x[i])}</li>" for x in ED_TILES), "DATA": data("features/", root2)})
     page(faqpage, lang, "faq/", head(lang, tx["fqTitleTag"], tx["fqDescription"], "faq/", tx["fqTitleTag"], tx["fqDescription"], (faq,)), {
-        "FAQ": "".join(f'<details><summary>{esc(q[i])}</summary><div class="a">{q[2 + i]}</div></details>' for q in FAQ), "DATA": data("faq/", root2)})
+        "FAQ": "".join(f'<details{" id=android" if "Android app?" in q[0] and "install" in q[0] else ""}><summary>{esc(q[i])}</summary><div class="a">{q[2 + i]}</div></details>' for q in FAQ), "DATA": data("faq/", root2)})
     page(privacy, lang, "privacy/", head(lang, tx["pvTitleTag"], tx["pvDescription"], "privacy/", tx["pvTitleTag"], tx["pvDescription"]), {
         "PRIVACY": "".join(f"<h2>{esc(p[i])}</h2><p>{p[2 + i]}</p>" for p in PRIVACY), "UPDATED": tx["pvUpdated"] + " " + UPDATED[i], "DATA": data("privacy/", root2)})
     card = lambda name, author, desc, thumb, live, dl, fname: (
@@ -221,6 +223,6 @@ for path in ("", "library/", "features/", "community/", "faq/", "privacy/"):
         urls += f"  <url><loc>{BASE}{p}{path}</loc><lastmod>{today}</lastmod>{alt}</url>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n")
 # Texte für das Vorschaubild (build_thumbs.py)
-json.dump({l: {"title": T[l]["ogTitle"].split("–")[1].strip(), "sub": f"{N} " + ("Wallpaper · Windows 10 / 11 · kostenlos" if l == "de" else "wallpapers · Windows 10 / 11 · free")} for l in LANGS}, open(os.path.join(OUT, "social.json"), "w", encoding="utf-8"), ensure_ascii=False)
+json.dump({l: {"title": T[l]["ogTitle"].split("–")[1].strip(), "sub": f"{N} " + ("Wallpaper · Windows & Android · kostenlos" if l == "de" else "wallpapers · Windows & Android · free")} for l in LANGS}, open(os.path.join(OUT, "social.json"), "w", encoding="utf-8"), ensure_ascii=False)
 open(os.path.join(OUT, ".nojekyll"), "w").close()
 print(f"{OUT}: {N} Wallpaper, {len(layouts)} Community-Layouts, {len(cwall)} Community-Wallpaper")

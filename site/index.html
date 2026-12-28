@@ -25,7 +25,10 @@
           <svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-t="dlSetup"></span>
         </a>
-        <a class="btn ghost" href="{{LIBRARY}}" data-t="toLibrary"></a>
+        <a class="btn ghost" id="dlHeroAndroid" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-android.apk">
+          <svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span data-t="dlAndroid"></span>
+        </a>
       </div>
       <p class="fine"><span class="ver" data-ver></span> <span data-t="heroFine"></span></p>
     </div>
@@ -60,8 +63,26 @@
     </div>
   </section>
 
+  <!-- Android: ein echtes Wallpaper im Handy-Rahmen -->
+  <section class="section alt" id="android">
+    <div class="wrap split phone-split">
+      <div>
+        <p class="kicker" data-t="anKicker"></p>
+        <h2 data-t="anTitle"></h2>
+        <p class="sub" data-t="anSub"></p>
+        <ul class="ticks one"><!--ANDROIDLIST--></ul>
+        <div class="cta"><a class="btn primary" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-android.apk"><svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="dlAndroid"></span></a></div>
+        <p class="fine" data-t="anFine"></p>
+      </div>
+      <div class="phone" id="phone">
+        <div class="phone-view"><img src="{{ROOT}}img/phone.webp" width="360" height="640" alt="" loading="lazy"><div id="phoneStage"></div></div>
+        <div class="phone-ui" aria-hidden="true"><b>10:24</b></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Kurzer Blick auf die Funktionen -->
-  <section class="section alt" id="more">
+  <section class="section" id="more">
     <div class="wrap">
       <div class="head">
         <p class="kicker" data-t="ftKicker"></p>
@@ -83,12 +104,21 @@
       <p class="kicker" data-t="dlKicker"></p>
       <h2 data-t="dlTitle"></h2>
       <p class="sub" data-t="dlSub"></p>
-      <div class="cta center">
-        <a class="btn primary big" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-Setup-win-x64.exe">
-          <svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-t="dlSetup"></span>
-        </a>
-        <a class="btn ghost big" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-win-x64.zip" data-t="dlZip"></a>
+      <div class="platforms">
+        <div class="platform" data-os="windows">
+          <h3>Windows</h3>
+          <p data-t="dlWinText"></p>
+          <a class="btn primary" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-Setup-win-x64.exe"><svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="dlInstaller"></span></a>
+          <a class="link" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-win-x64.zip" data-t="dlZip"></a>
+          <small data-t="dlWinNeeds"></small>
+        </div>
+        <div class="platform" data-os="android">
+          <h3>Android</h3>
+          <p data-t="dlAndroidText"></p>
+          <a class="btn primary" href="https://github.com/samet04/AsciiLive/releases/latest/download/AsciiLive-android.apk"><svg viewBox="0 0 16 16"><path d="M8 2v8.5M4.5 7 8 10.5 11.5 7M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-t="dlApk"></span></a>
+          <a class="link" href="{{FAQPAGE}}#android" data-t="dlApkHow"></a>
+          <small data-t="dlAndroidNeeds"></small>
+        </div>
       </div>
       <!--WINGET-->
       <p class="fine"><span class="ver" data-ver></span> <span data-t="dlFine"></span></p>
