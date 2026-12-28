@@ -234,9 +234,10 @@
   const phone = $("phone");
   if (phone) {
     let f = null;
+    const gl = !!document.createElement("canvas").getContext("webgl2"); // ohne WebGL 2 bleibt das Standbild stehen
     const say = (m) => { if (f && f.contentWindow) f.contentWindow.postMessage(m, "*"); };
     new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !f) {
+      if (e.isIntersecting && !f && gl) {
         f = document.createElement("iframe"); f.tabIndex = -1; f.title = "";
         f.addEventListener("load", () => setTimeout(() => f.classList.add("on"), 400), { once: true });
         f.src = wpUrl("skorpion", false, { mobile: "1", dpr: "1.5", fpsMax: "30" });
