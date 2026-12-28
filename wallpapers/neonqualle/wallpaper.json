@@ -1,0 +1,361 @@
+{
+  "name": "Neon-Quallen",
+  "description": "Leuchtende Quallen pumpen sich durch die dunkle Tiefe, die größte folgt deiner Maus. Ein Klick löst einen Stromstoß aus, der aus den Tentakeln genau dorthin springt.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "quallen",
+    "meer",
+    "strom",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "ozean",
+      "options": [
+        {
+          "value": "ozean",
+          "label": "Ozean"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "glut",
+          "label": "Feuer"
+        },
+        {
+          "value": "gift",
+          "label": "Grün"
+        }
+      ]
+    },
+    "count": {
+      "type": "slider",
+      "label": "Quallen",
+      "min": 1,
+      "max": 7,
+      "step": 1,
+      "default": 4
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon Jellyfish",
+      "description": "Glowing jellyfish pulse through the dark deep, and the largest follows your mouse. A click sends an electric shock from the tentacles to that very spot.",
+      "labels": {
+        "color": "Color",
+        "count": "Jellyfish",
+        "size": "Size",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "ozean": "Ocean",
+          "violett": "Violet",
+          "glut": "Fire",
+          "gift": "Green"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Denizanaları",
+      "description": "Parlayan denizanaları karanlık derinlikte süzülür, en büyüğü fareni takip eder. Tıkladığında dokunaçlardan tam oraya bir elektrik şoku sıçrar.",
+      "labels": {
+        "color": "Renk",
+        "count": "Denizanaları",
+        "size": "Boyut",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "ozean": "Okyanus",
+          "violett": "Mor",
+          "glut": "Ateş",
+          "gift": "Yeşil"
+        }
+      }
+    },
+    "es": {
+      "name": "Medusas de neón",
+      "description": "Medusas luminosas laten en la oscuridad del mar y la más grande sigue tu ratón. Un clic lanza una descarga eléctrica desde los tentáculos justo ahí.",
+      "labels": {
+        "color": "Color",
+        "count": "Medusas",
+        "size": "Tamaño",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "ozean": "Océano",
+          "violett": "Violeta",
+          "glut": "Fuego",
+          "gift": "Verde"
+        }
+      }
+    },
+    "fr": {
+      "name": "Méduses néon",
+      "description": "Des méduses lumineuses palpitent dans les profondeurs, la plus grande suit votre souris. Un clic envoie une décharge électrique des tentacules à cet endroit.",
+      "labels": {
+        "color": "Couleur",
+        "count": "Méduses",
+        "size": "Taille",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "ozean": "Océan",
+          "violett": "Violet",
+          "glut": "Feu",
+          "gift": "Vert"
+        }
+      }
+    },
+    "it": {
+      "name": "Meduse al neon",
+      "description": "Meduse luminose pulsano nel buio degli abissi e la più grande segue il mouse. Un clic fa scattare una scossa elettrica dai tentacoli proprio lì.",
+      "labels": {
+        "color": "Colore",
+        "count": "Meduse",
+        "size": "Dimensione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "ozean": "Oceano",
+          "violett": "Viola",
+          "glut": "Fuoco",
+          "gift": "Verde"
+        }
+      }
+    },
+    "pt": {
+      "name": "Águas-vivas neon",
+      "description": "Águas-vivas luminosas pulsam nas profundezas escuras, e a maior segue o mouse. Um clique dispara uma descarga elétrica dos tentáculos até ali.",
+      "labels": {
+        "color": "Cor",
+        "count": "Águas-vivas",
+        "size": "Tamanho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "ozean": "Oceano",
+          "violett": "Violeta",
+          "glut": "Fogo",
+          "gift": "Verde"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonkwallen",
+      "description": "Gloeiende kwallen pompen door de donkere diepte en de grootste volgt je muis. Een klik stuurt een stroomstoot uit de tentakels precies daarheen.",
+      "labels": {
+        "color": "Kleur",
+        "count": "Kwallen",
+        "size": "Grootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "ozean": "Oceaan",
+          "violett": "Violet",
+          "glut": "Vuur",
+          "gift": "Groen"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowe meduzy",
+      "description": "Świecące meduzy pulsują w ciemnej głębinie, a największa podąża za myszą. Kliknięcie wysyła z macek wyładowanie elektryczne dokładnie w to miejsce.",
+      "labels": {
+        "color": "Kolor",
+        "count": "Meduzy",
+        "size": "Rozmiar",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "ozean": "Ocean",
+          "violett": "Fioletowy",
+          "glut": "Ogień",
+          "gift": "Zielony"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновые медузы",
+      "description": "Светящиеся медузы пульсируют в тёмной глубине, самая большая следует за мышью. Щелчок посылает туда электрический разряд из щупалец.",
+      "labels": {
+        "color": "Цвет",
+        "count": "Медузы",
+        "size": "Размер",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "ozean": "Океан",
+          "violett": "Фиолетовый",
+          "glut": "Огонь",
+          "gift": "Зелёный"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンクラゲ",
+      "description": "光るクラゲが暗い深海をふわふわと進み、一番大きなクラゲがマウスを追います。クリックすると触手からその場所へ電撃が走ります。",
+      "labels": {
+        "color": "色",
+        "count": "クラゲ",
+        "size": "サイズ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "ozean": "海",
+          "violett": "バイオレット",
+          "glut": "炎",
+          "gift": "緑"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 해파리",
+      "description": "빛나는 해파리들이 어두운 심해를 유영하고 가장 큰 해파리가 마우스를 따라옵니다. 클릭하면 촉수에서 그곳으로 전기가 튑니다.",
+      "labels": {
+        "color": "색",
+        "count": "해파리",
+        "size": "크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "ozean": "바다",
+          "violett": "보라색",
+          "glut": "불",
+          "gift": "녹색"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹水母",
+      "description": "发光的水母在幽暗深海中一张一合地游动，最大的一只会跟随鼠标。点击时，触手会向该处放出电击。",
+      "labels": {
+        "color": "颜色",
+        "count": "水母",
+        "size": "大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "ozean": "海洋",
+          "violett": "紫罗兰",
+          "glut": "火",
+          "gift": "绿色"
+        }
+      }
+    }
+  }
+}

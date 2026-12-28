@@ -3476,6 +3476,7 @@
 };
   const CATEGORIES = {
  "de": {
+  "Spiele": "Spiele",
   "Zeichnungen": "Zeichnungen",
   "Community": "Community",
   "Terminal": "Terminal",
@@ -3494,6 +3495,7 @@
   "Maus-Interaktiv": "Maus-Interaktiv"
  },
  "en": {
+  "Spiele": "Games",
   "Zeichnungen": "Drawings",
   "Community": "Community",
   "Terminal": "Terminal",
@@ -3512,6 +3514,7 @@
   "Maus-Interaktiv": "Mouse-interactive"
  },
  "tr": {
+  "Spiele": "Oyunlar",
   "Zeichnungen": "Çizimler",
   "Community": "Topluluk",
   "Terminal": "Terminal",
@@ -3530,6 +3533,7 @@
   "Maus-Interaktiv": "Fare ile etkileşimli"
  },
  "es": {
+  "Spiele": "Juegos",
   "Zeichnungen": "Dibujos",
   "Community": "Comunidad",
   "Terminal": "Terminal",
@@ -3548,6 +3552,7 @@
   "Maus-Interaktiv": "Interactivo con ratón"
  },
  "fr": {
+  "Spiele": "Jeux",
   "Zeichnungen": "Dessins",
   "Community": "Communauté",
   "Terminal": "Terminal",
@@ -3566,6 +3571,7 @@
   "Maus-Interaktiv": "Interactif à la souris"
  },
  "it": {
+  "Spiele": "Giochi",
   "Zeichnungen": "Disegni",
   "Community": "Community",
   "Terminal": "Terminale",
@@ -3584,6 +3590,7 @@
   "Maus-Interaktiv": "Interattivi col mouse"
  },
  "pt": {
+  "Spiele": "Jogos",
   "Zeichnungen": "Desenhos",
   "Community": "Comunidade",
   "Terminal": "Terminal",
@@ -3602,6 +3609,7 @@
   "Maus-Interaktiv": "Interativos com o mouse"
  },
  "nl": {
+  "Spiele": "Spellen",
   "Zeichnungen": "Tekeningen",
   "Community": "Community",
   "Terminal": "Terminal",
@@ -3620,6 +3628,7 @@
   "Maus-Interaktiv": "Interactief met muis"
  },
  "pl": {
+  "Spiele": "Gry",
   "Zeichnungen": "Rysunki",
   "Community": "Społeczność",
   "Terminal": "Terminal",
@@ -3638,6 +3647,7 @@
   "Maus-Interaktiv": "Reagujące na mysz"
  },
  "ru": {
+  "Spiele": "Игры",
   "Zeichnungen": "Рисунки",
   "Community": "Сообщество",
   "Terminal": "Терминал",
@@ -3656,6 +3666,7 @@
   "Maus-Interaktiv": "Реагируют на мышь"
  },
  "ja": {
+  "Spiele": "ゲーム",
   "Zeichnungen": "お絵描き",
   "Community": "コミュニティ",
   "Terminal": "ターミナル",
@@ -3674,6 +3685,7 @@
   "Maus-Interaktiv": "マウス連動"
  },
  "ko": {
+  "Spiele": "게임",
   "Zeichnungen": "그림",
   "Community": "커뮤니티",
   "Terminal": "터미널",
@@ -3692,6 +3704,7 @@
   "Maus-Interaktiv": "마우스 반응"
  },
  "zh": {
+  "Spiele": "游戏",
   "Zeichnungen": "绘画",
   "Community": "社区",
   "Terminal": "终端",

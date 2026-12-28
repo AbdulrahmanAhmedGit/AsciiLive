@@ -1,0 +1,362 @@
+{
+  "name": "Neon-Galaxie",
+  "description": "Tausende Sterne kreisen um einen hellen Kern, und deine Maus zieht sie an wie ein schwarzes Loch. Ein Klick zündet eine Supernova, die durch die Spiralarme fegt.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "galaxie",
+    "sterne",
+    "weltall",
+    "supernova",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "andromeda",
+      "options": [
+        {
+          "value": "andromeda",
+          "label": "Galaxie"
+        },
+        {
+          "value": "feuer",
+          "label": "Feuer"
+        },
+        {
+          "value": "smaragd",
+          "label": "Smaragd"
+        },
+        {
+          "value": "rose",
+          "label": "Rosé"
+        }
+      ]
+    },
+    "stars": {
+      "type": "slider",
+      "label": "Sterne",
+      "min": 0.3,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 1
+    },
+    "gravity": {
+      "type": "slider",
+      "label": "Anziehung",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon Galaxy",
+      "description": "Thousands of stars circle a bright core, and your mouse pulls them in like a black hole. A click sets off a supernova that sweeps through the spiral arms.",
+      "labels": {
+        "color": "Color",
+        "stars": "Stars",
+        "gravity": "Attraction",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "andromeda": "Galaxy",
+          "feuer": "Fire",
+          "smaragd": "Emerald",
+          "rose": "Rosé"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Galaksi",
+      "description": "Binlerce yıldız parlak bir çekirdeğin etrafında döner, faren onları bir kara delik gibi çeker. Tıklama, sarmal kolları süpüren bir süpernova patlatır.",
+      "labels": {
+        "color": "Renk",
+        "stars": "Yıldızlar",
+        "gravity": "Çekim",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "andromeda": "Galaksi",
+          "feuer": "Ateş",
+          "smaragd": "Zümrüt",
+          "rose": "Gül"
+        }
+      }
+    },
+    "es": {
+      "name": "Galaxia de neón",
+      "description": "Miles de estrellas giran alrededor de un núcleo brillante y tu ratón las atrae como un agujero negro. Un clic desata una supernova que barre los brazos.",
+      "labels": {
+        "color": "Color",
+        "stars": "Estrellas",
+        "gravity": "Atracción",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "andromeda": "Galaxia",
+          "feuer": "Fuego",
+          "smaragd": "Esmeralda",
+          "rose": "Rosado"
+        }
+      }
+    },
+    "fr": {
+      "name": "Galaxie néon",
+      "description": "Des milliers d'étoiles tournent autour d'un noyau brillant et votre souris les attire comme un trou noir. Un clic déclenche une supernova dans les bras.",
+      "labels": {
+        "color": "Couleur",
+        "stars": "Étoiles",
+        "gravity": "Attraction",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "andromeda": "Galaxie",
+          "feuer": "Feu",
+          "smaragd": "Émeraude",
+          "rose": "Rosé"
+        }
+      }
+    },
+    "it": {
+      "name": "Galassia al neon",
+      "description": "Migliaia di stelle ruotano attorno a un nucleo luminoso e il mouse le attira come un buco nero. Un clic innesca una supernova che spazza i bracci.",
+      "labels": {
+        "color": "Colore",
+        "stars": "Stelle",
+        "gravity": "Attrazione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "andromeda": "Galassia",
+          "feuer": "Fuoco",
+          "smaragd": "Smeraldo",
+          "rose": "Rosa antico"
+        }
+      }
+    },
+    "pt": {
+      "name": "Galáxia neon",
+      "description": "Milhares de estrelas giram em torno de um núcleo brilhante, e o mouse as atrai como um buraco negro. Um clique dispara uma supernova nos braços.",
+      "labels": {
+        "color": "Cor",
+        "stars": "Estrelas",
+        "gravity": "Atração",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "andromeda": "Galáxia",
+          "feuer": "Fogo",
+          "smaragd": "Esmeralda",
+          "rose": "Rosé"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonsterrenstelsel",
+      "description": "Duizenden sterren draaien om een heldere kern en je muis trekt ze aan als een zwart gat. Een klik ontketent een supernova die door de spiraalarmen raast.",
+      "labels": {
+        "color": "Kleur",
+        "stars": "Sterren",
+        "gravity": "Aantrekking",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "andromeda": "Sterrenstelsel",
+          "feuer": "Vuur",
+          "smaragd": "Smaragd",
+          "rose": "Rosé"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowa galaktyka",
+      "description": "Tysiące gwiazd krąży wokół jasnego jądra, a mysz przyciąga je jak czarna dziura. Kliknięcie wywołuje supernową, która przetacza się przez ramiona.",
+      "labels": {
+        "color": "Kolor",
+        "stars": "Gwiazdy",
+        "gravity": "Przyciąganie",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "andromeda": "Galaktyka",
+          "feuer": "Ogień",
+          "smaragd": "Szmaragd",
+          "rose": "Różany"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновая галактика",
+      "description": "Тысячи звёзд кружат вокруг яркого ядра, а мышь притягивает их, как чёрная дыра. Щелчок зажигает сверхновую, что проносится по рукавам.",
+      "labels": {
+        "color": "Цвет",
+        "stars": "Звёзды",
+        "gravity": "Притяжение",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "andromeda": "Галактика",
+          "feuer": "Огонь",
+          "smaragd": "Изумруд",
+          "rose": "Розовый песок"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオン銀河",
+      "description": "無数の星が明るい中心を巡り、マウスがブラックホールのように星を引き寄せます。クリックすると超新星が渦状腕を吹き抜けます。",
+      "labels": {
+        "color": "色",
+        "stars": "星",
+        "gravity": "引力",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "andromeda": "銀河",
+          "feuer": "炎",
+          "smaragd": "エメラルド",
+          "rose": "ロゼ"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 은하",
+      "description": "수천 개의 별이 밝은 핵을 돌고, 마우스는 블랙홀처럼 별을 끌어당깁니다. 클릭하면 초신성이 나선팔을 휩쓸고 지나갑니다.",
+      "labels": {
+        "color": "색",
+        "stars": "별",
+        "gravity": "끌어당김",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "andromeda": "은하",
+          "feuer": "불",
+          "smaragd": "에메랄드",
+          "rose": "로제"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹星系",
+      "description": "数千颗恒星环绕明亮的核心旋转，鼠标如黑洞般将它们吸引。点击会引爆超新星，横扫旋臂。",
+      "labels": {
+        "color": "颜色",
+        "stars": "星星",
+        "gravity": "吸引",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "andromeda": "星系",
+          "feuer": "火",
+          "smaragd": "祖母绿",
+          "rose": "玫瑰色"
+        }
+      }
+    }
+  }
+}

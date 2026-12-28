@@ -195,6 +195,7 @@ T = {
 
 # Glyphe, Titel en/de, Text en/de
 FEATURES = [
+ ('[>]', 'Games on your desktop', 'Spiele auf dem Desktop', 'Five 3D games you play with the mouse, right behind your icons. When you are not playing, they play themselves.', 'Fünf 3D-Spiele, die du mit der Maus direkt hinter deinen Symbolen spielst. Spielst du nicht, spielen sie von allein.'),
  ('=^.^=', 'Pets', 'Haustiere', 'An ASCII cat or goldfish lives on your desktop, follows the mouse and sleeps at night.', 'Eine ASCII-Katze oder ein Goldfisch lebt auf deinem Desktop, folgt der Maus und schläft nachts.'),
  ('_/~', 'Drawn before your eyes', 'Vor deinen Augen gezeichnet', 'A rose, a flower field or a peacock appear stroke by stroke. Or your own name, made of fire, rain or stars.', 'Eine Rose, ein Blumenfeld oder ein Pfau entstehen Strich für Strich. Oder dein Name aus Feuer, Regen oder Sternen.'),
  ('(o)', 'Save clips', 'Clips speichern', 'Save any wallpaper as a video or GIF with one click – landscape, portrait or square.', 'Speichere jedes Wallpaper mit einem Klick als Video oder GIF – quer, hoch oder quadratisch.'),
@@ -212,7 +213,6 @@ FEATURES = [
  ('~1.5ms', 'Light on resources', 'Sparsam', 'Drawn on the GPU, pauses in fullscreen or when covered, FPS limit, live usage in the settings.', 'Auf der GPU gezeichnet, pausiert bei Vollbild oder verdeckt, FPS-Limit, Live-Auslastung in den Einstellungen.'),
  ('{ }', 'Share layouts', 'Layouts teilen', 'Save your desktop as a small file, send it to friends, or load layouts and wallpapers by others from the community gallery.', 'Speichere deinen Desktop als kleine Datei, schick ihn Freunden oder lade Layouts und Wallpaper von anderen aus der Community-Galerie.'),
  ('<3', 'Community', 'Community', 'Browse wallpapers and layouts by others right in the app – with a clear warning before you download code.', 'Stöbere direkt in der App in Wallpapern und Layouts von anderen – mit klarem Hinweis, bevor du Code lädst.'),
- ('v++', 'One-click updates', 'Updates per Klick', 'New versions are downloaded, checked and installed for you.', 'Neue Versionen werden für dich geladen, geprüft und installiert.'),
  ('a//', 'Your own photos', 'Eigene Fotos', 'Turn any picture into an animated ASCII wallpaper – or write your own in HTML and JavaScript.', 'Verwandle jedes Bild in ein animiertes ASCII-Wallpaper – oder schreib dein eigenes in HTML und JavaScript.'),
  ('13x', '13 languages', '13 Sprachen', 'English, German, Turkish, Spanish, French, Italian, Portuguese, Dutch, Polish, Russian, Japanese, Korean and Chinese.', 'Deutsch, Englisch, Türkisch, Spanisch, Französisch, Italienisch, Portugiesisch, Niederländisch, Polnisch, Russisch, Japanisch, Koreanisch und Chinesisch.'),
 ]
@@ -254,6 +254,7 @@ FAQ = [
 # Kategorien in der Reihenfolge der Seite
 CATS = {
  'Aufwendig (3D)': ('Showcase (3D)', 'Aufwendig (3D)'),
+ 'Spiele': ('Games', 'Spiele'),
  'Zeichnungen': ('Drawings', 'Zeichnungen'),
  'Landschaften': ('Landscapes', 'Landschaften'),
  'Gemütlich': ('Cozy', 'Gemütlich'),
@@ -268,8 +269,8 @@ CATS = {
 }
 
 # Auswahl für die Startseite (20 Stück, in dieser Reihenfolge); alle stehen in der Bibliothek
-FEATURED = ["kirschbluete", "zeichnung-rose", "heissluftballons", "blauer-planet", "regennacht", "bluetentraum", "lavalampe", "bergfenster", "neonstadt", "zeichnung-blumenfeld", "sonnenfinsternis",
-            "drache", "schwarzes-loch", "quallen", "tinte", "katze", "schriftzug", "synthwave", "zeichnung-pfau", "polarlicht"]
+FEATURED = ["kirschbluete", "zeichnung-rose", "heissluftballons", "blauer-planet", "regennacht", "leuchtbaum", "skorpion", "falter", "neonstadt", "zeichnung-blumenfeld", "sonnenfinsternis",
+            "neondrache", "neonwal", "phoenix", "spiel-sternenjaeger", "katze", "schriftzug", "neonkoi", "sturmleuchtturm", "bluetentraum"]
 
 # Schlagwort aus wallpaper.json -> weitere Suchwörter (Bibliothek), deutsch und englisch
 SYNONYMS = {

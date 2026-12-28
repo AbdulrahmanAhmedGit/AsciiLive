@@ -2,6 +2,10 @@
 LANGS = ["en", "tr", "es", "fr"]
 
 LABELS = {
+ 'Tautropfen': ('Dewdrops', 'Çiy damlaları', 'Gotas de rocío', 'Gouttes de rosée'),
+ 'Code im Hintergrund': ('Code in the background', 'Arka planda kod', 'Código en el fondo', 'Code en arrière-plan'),
+ 'Schwierigkeit': ('Difficulty', 'Zorluk', 'Dificultad', 'Difficulté'),
+ 'Ohne Maus umherstreifen': ('Roam without the mouse', 'Fare olmadan dolaş', 'Pasear sin el ratón', 'Se promener sans la souris'),
  'Maltempo': ('Drawing speed', 'Çizim hızı', 'Velocidad de dibujo', 'Vitesse de dessin'),
  'Fertiges Bild zeigen (s)': ('Show finished picture (s)', 'Bitmiş resmi göster (sn)', 'Mostrar el dibujo terminado (s)', 'Afficher le dessin terminé (s)'),
  'Himmel': ('Sky', 'Gökyüzü', 'Cielo', 'Ciel'),
@@ -202,6 +206,14 @@ LABELS = {
 }
 
 OPTIONS = {
+ 'Leicht': ('Easy', 'Kolay', 'Fácil', 'Facile'),
+ 'Normal': ('Normal', 'Normal', 'Normal', 'Normal'),
+ 'Schwer': ('Hard', 'Zor', 'Difícil', 'Difficile'),
+ 'Rubin': ('Ruby', 'Yakut', 'Rubí', 'Rubis'),
+ 'Perle': ('Pearl', 'İnci', 'Perla', 'Perle'),
+ 'Mondlicht': ('Moonlight', 'Ay ışığı', 'Luz de luna', 'Clair de lune'),
+ 'Rosé': ('Rosé', 'Gül', 'Rosado', 'Rosé'),
+ 'Galaxie': ('Galaxy', 'Galaksi', 'Galaxia', 'Galaxie'),
  'Rot': ('Red', 'Kırmızı', 'Rojo', 'Rouge'),
  'Rosa': ('Pink', 'Pembe', 'Rosa', 'Rose'),
  'Weiß': ('White', 'Beyaz', 'Blanco', 'Blanc'),
@@ -296,6 +308,7 @@ OPTIONS = {
 }
 
 CATEGORIES = {
+ 'Spiele': ('Games', 'Oyunlar', 'Juegos', 'Jeux'),
  'Zeichnungen': ('Drawings', 'Çizimler', 'Dibujos', 'Dessins'),
  'Community': ('Community', 'Topluluk', 'Comunidad', 'Communauté'),
  "Terminal": ("Terminal", "Terminal", "Terminal", "Terminal"),
@@ -316,6 +329,120 @@ CATEGORIES = {
 
 # slug: {lang: (name, description)}
 WALLPAPERS = {
+ 'neonqualle': {
+  'en': ('Neon Jellyfish', 'Glowing jellyfish pulse through the dark deep, and the largest follows your mouse. A click sends an electric shock from the tentacles to that very spot.'),
+  'tr': ('Neon Denizanaları', 'Parlayan denizanaları karanlık derinlikte süzülür, en büyüğü fareni takip eder. Tıkladığında dokunaçlardan tam oraya bir elektrik şoku sıçrar.'),
+  'es': ('Medusas de neón', 'Medusas luminosas laten en la oscuridad del mar y la más grande sigue tu ratón. Un clic lanza una descarga eléctrica desde los tentáculos justo ahí.'),
+  'fr': ('Méduses néon', 'Des méduses lumineuses palpitent dans les profondeurs, la plus grande suit votre souris. Un clic envoie une décharge électrique des tentacules à cet endroit.'),
+ },
+ 'neonspinne': {
+  'en': ('Neon Spider', 'A large glowing web that sways under your mouse. Click and prey struggles in that spot, and the spider runs over to wrap it up.'),
+  'tr': ('Neon Örümcek', 'Farenin altında sallanan büyük, parlak bir ağ. Tıkladığın yerde bir av çırpınır, örümcek koşup onu ipekle sarar.'),
+  'es': ('Araña de neón', 'Una gran telaraña luminosa que vibra bajo tu ratón. Haz clic y una presa se agita ahí, mientras la araña corre a envolverla.'),
+  'fr': ('Araignée néon', "Une grande toile lumineuse qui vibre sous votre souris. Cliquez : une proie s'y débat et l'araignée accourt pour l'emballer."),
+ },
+ 'phoenix': {
+  'en': ('Phoenix', 'A bird of fire with long tail feathers flies after your mouse and trails embers. Click and it dives there and bursts into a ring of flames.'),
+  'tr': ('Anka Kuşu', 'Uzun kuyruk tüylü bir ateş kuşu farenin peşinden uçar ve ardında közler bırakır. Tıkladığın yere dalar ve ateşten bir halkayla alevlenir.'),
+  'es': ('Fénix', 'Un ave de fuego de larga cola vuela tras tu ratón y deja un rastro de brasas. Haz clic y se lanza hasta ahí para estallar en un anillo de llamas.'),
+  'fr': ('Phénix', "Un oiseau de feu à longue queue suit votre souris en semant des braises. Cliquez : il plonge à cet endroit et s'embrase dans un anneau de flammes."),
+ },
+ 'neoneule': {
+  'en': ('Neon Owl', 'An owl sits on its branch in front of the moon and never takes its eyes off your mouse. When all is still, it gets sleepy. Click and it spreads its wings.'),
+  'tr': ('Neon Baykuş', 'Ayın önündeki dalında oturan bir baykuş gözünü farenden ayırmaz. Her şey durulunca uykusu gelir. Tıklayınca kanatlarını açar.'),
+  'es': ('Búho de neón', 'Un búho posado en su rama ante la luna no pierde de vista tu ratón. Si todo está quieto, le entra sueño. Con un clic despliega las alas.'),
+  'fr': ('Hibou néon', "Un hibou perché devant la lune ne quitte pas votre souris des yeux. Quand tout est calme, il s'assoupit. Un clic, et il déploie ses ailes."),
+ },
+ 'neonwal': {
+  'en': ('Neon Whale', 'A giant whale glides through the deep after your mouse while a school of fish avoids it. Click and it sings, and its song lights up the sea.'),
+  'tr': ('Neon Balina', 'Dev bir balina derinlikte farenin peşinden süzülür, bir balık sürüsü ise fareden kaçar. Tıklayınca şarkı söyler ve şarkısı denizi aydınlatır.'),
+  'es': ('Ballena de neón', 'Una ballena gigante se desliza tras tu ratón mientras un banco de peces lo esquiva. Con un clic canta, y su canto ilumina el mar.'),
+  'fr': ('Baleine néon', "Une baleine géante glisse derrière votre souris tandis qu'un banc de poissons l'évite. Un clic, et elle chante : son chant illumine la mer."),
+ },
+ 'sturmleuchtturm': {
+  'en': ('Lighthouse in the Storm', 'Rain, breaking waves and a lighthouse whose beam follows your mouse. A click brings down lightning at that very spot and lights up the clouds.'),
+  'tr': ('Fırtınada Deniz Feneri', 'Yağmur, kayalara çarpan dalgalar ve ışığı fareni izleyen bir deniz feneri. Tıkladığın yere yıldırım düşer ve bulutlar aydınlanır.'),
+  'es': ('Faro en la tormenta', 'Lluvia, oleaje y un faro cuyo haz de luz sigue tu ratón. Un clic hace caer un rayo justo ahí e ilumina las nubes.'),
+  'fr': ('Phare dans la tempête', 'La pluie, les vagues et un phare dont le faisceau suit votre souris. Un clic fait tomber la foudre à cet endroit et illumine les nuages.'),
+ },
+ 'neonfall': {
+  'en': ('Neon Waterfall', 'Glowing water plunges into an overgrown gorge and flows around your mouse. A click places a rock in the stream that splits it.'),
+  'tr': ('Neon Şelale', 'Parlayan su, bitkilerle kaplı bir vadiye dökülür ve farenin etrafından akar. Tıklayınca akıntıya onu ikiye bölen bir kaya yerleşir.'),
+  'es': ('Cascada de neón', 'Agua luminosa cae en una garganta llena de plantas y fluye alrededor de tu ratón. Un clic coloca una roca que divide la corriente.'),
+  'fr': ('Cascade néon', 'Une eau lumineuse plonge dans une gorge verdoyante et contourne votre souris. Un clic pose un rocher qui partage le courant.'),
+ },
+ 'neongalaxie': {
+  'en': ('Neon Galaxy', 'Thousands of stars circle a bright core, and your mouse pulls them in like a black hole. A click sets off a supernova that sweeps through the spiral arms.'),
+  'tr': ('Neon Galaksi', 'Binlerce yıldız parlak bir çekirdeğin etrafında döner, faren onları bir kara delik gibi çeker. Tıklama, sarmal kolları süpüren bir süpernova patlatır.'),
+  'es': ('Galaxia de neón', 'Miles de estrellas giran alrededor de un núcleo brillante y tu ratón las atrae como un agujero negro. Un clic desata una supernova que barre los brazos.'),
+  'fr': ('Galaxie néon', "Des milliers d'étoiles tournent autour d'un noyau brillant et votre souris les attire comme un trou noir. Un clic déclenche une supernova dans les bras."),
+ },
+ 'falter': {
+  'en': ('Butterfly of Light', 'A large butterfly made of glowing characters flies after your mouse and lands when it rests. A click grows a flower right there.'),
+  'tr': ('Işık Kelebeği', 'Parlayan karakterlerden oluşan büyük bir kelebek farenin peşinden uçar, fare durunca konar. Tıkladığın yerde bir çiçek büyür.'),
+  'es': ('Mariposa de luz', 'Una gran mariposa hecha de caracteres luminosos sigue tu ratón y se posa cuando este descansa. Un clic hace crecer una flor justo ahí.'),
+  'fr': ('Papillon de lumière', "Un grand papillon fait de caractères lumineux suit votre souris et se pose dès qu'elle s'arrête. Un clic fait pousser une fleur à cet endroit."),
+ },
+ 'neondrache': {
+  'en': ('Neon Dragon', 'A long dragon made of glowing characters winds its way after your mouse and circles it. Click anywhere and it breathes fire at that very spot.'),
+  'tr': ('Neon Ejderha', 'Parlayan karakterlerden oluşan uzun bir ejderha farenin peşinden kıvrılır ve etrafında döner. Bir yere tıkla, tam oraya ateş püskürtsün.'),
+  'es': ('Dragón de neón', 'Un largo dragón de caracteres luminosos serpentea tras tu ratón y gira a su alrededor. Haz clic donde quieras y escupirá fuego justo ahí.'),
+  'fr': ('Dragon néon', "Un long dragon de caractères lumineux ondule derrière votre souris et tourne autour d'elle. Cliquez quelque part et il y crache du feu."),
+ },
+ 'leuchtbaum': {
+  'en': ('Glowing Blossom Tree', 'A glowing tree by a mountain lake at night, mirrored in the water. The mouse is the wind, and a click shakes blossoms loose or sends rings across the lake.'),
+  'tr': ('Işıldayan Çiçek Ağacı', 'Gece dağ gölünün kıyısında, suya yansıyan parlak bir ağaç. Fare rüzgârdır, tıklayınca çiçekler dökülür ya da gölde halkalar yayılır.'),
+  'es': ('Árbol en flor luminoso', 'Un árbol resplandeciente junto a un lago de montaña, reflejado en el agua de noche. El ratón es el viento y un clic suelta pétalos o dibuja ondas en el lago.'),
+  'fr': ('Arbre en fleurs lumineux', "Un arbre étincelant au bord d'un lac de montagne, la nuit, reflété dans l'eau. La souris est le vent, un clic fait tomber des fleurs ou des ronds sur le lac."),
+ },
+ 'neonkoi': {
+  'en': ('Neon Koi', 'Glowing koi in a dark pond, seen from above. They circle your resting mouse and dart away from quick moves. A click drops food into the water.'),
+  'tr': ('Neon Koi', 'Karanlık bir gölette yukarıdan görülen parlak koi balıkları. Duran farenin etrafında döner, hızlı hareketlerde kaçışırlar. Tıklayınca suya yem düşer.'),
+  'es': ('Koi de neón', 'Koi luminosos en un estanque oscuro, vistos desde arriba. Rodean tu ratón en reposo y huyen de los gestos rápidos. Un clic echa comida al agua.'),
+  'fr': ('Koïs néon', "Des koïs lumineux dans un étang sombre, vus d'en haut. Ils tournent autour de la souris immobile et filent au moindre geste vif. Un clic jette de la nourriture."),
+ },
+ 'skorpion': {
+  'en': ('Scorpion', 'It stalks your cursor with snapping claws. Click anywhere and its stinger strikes that very spot, tearing a glowing crack into the ground.'),
+  'tr': ('Akrep', 'Kıskaçlarını açıp kapatarak imlecini takip eder. Bir yere tıkla, iğnesi tam oraya saplanır ve yerde kızıl bir çatlak açar.'),
+  'es': ('Escorpión', 'Persigue el cursor chasqueando las pinzas. Haz clic donde quieras: su aguijón golpea justo ahí y abre una grieta ardiente en el suelo.'),
+  'fr': ('Scorpion', 'Il traque votre curseur en claquant des pinces. Cliquez quelque part : son dard frappe exactement là et ouvre une fissure incandescente.'),
+ },
+ 'pusteblume': {
+  'en': ('Dandelions', 'The mouse is the wind: it plucks single seeds, and a click blows them all away. Then new ones grow back.'),
+  'tr': ('Karahindibalar', 'Fare rüzgâr olur: tek tek tohumları koparır, bir tıklama hepsini uçurur. Sonra yenileri büyür.'),
+  'es': ('Dientes de león', 'El ratón es el viento: arranca semillas sueltas y un clic se las lleva todas. Después crecen otras nuevas.'),
+  'fr': ('Pissenlits', 'La souris devient le vent : elle détache quelques graines, un clic les souffle toutes. Puis de nouvelles repoussent.'),
+ },
+ 'spiel-sternenjaeger': {
+  'en': ('Game: Star Hunter', 'A space battle in 3D. Your ship follows the mouse and fires by itself, a click launches homing missiles. Dodge the rocks and collect crystals.'),
+  'tr': ('Oyun: Yıldız Avcısı', '3D uzay savaşı. Gemin fareyi takip eder ve kendiliğinden ateş eder, tıklayınca güdümlü füzeler fırlar. Kayalardan kaç, kristalleri topla.'),
+  'es': ('Juego: Cazador de estrellas', 'Batalla espacial en 3D. Tu nave sigue al ratón y dispara sola; un clic lanza misiles teledirigidos. Esquiva las rocas y recoge cristales.'),
+  'fr': ("Jeu : Chasseur d'étoiles", 'Bataille spatiale en 3D. Votre vaisseau suit la souris et tire tout seul, un clic lance des missiles guidés. Évitez les rochers et ramassez les cristaux.'),
+ },
+ 'spiel-bloecke': {
+  'en': ('Game: Neon Bricks', 'Clear the glowing wall with the ball. The paddle follows the mouse, a click launches the ball. Falling capsules bring extras.'),
+  'tr': ('Oyun: Neon Tuğlalar', 'Topla parlayan duvarı temizle. Raket fareyi takip eder, tıklayınca top fırlar. Düşen kapsüller ekstra verir.'),
+  'es': ('Juego: Bloques de neón', 'Despeja el muro luminoso con la bola. La pala sigue al ratón y un clic lanza la bola. Las cápsulas que caen dan extras.'),
+  'fr': ('Jeu : Briques néon', 'Détruisez le mur lumineux avec la balle. La raquette suit la souris, un clic lance la balle. Les capsules qui tombent donnent des bonus.'),
+ },
+ 'spiel-turm': {
+  'en': ('Game: Tower', 'Slab by slab into the sky. A click drops the slab, and whatever sticks out breaks off. How high can you go?'),
+  'tr': ('Oyun: Kule', 'Gökyüzüne doğru kat kat. Tıklayınca plaka düşer, taşan kısım kırılır. Ne kadar yükselebilirsin?'),
+  'es': ('Juego: La torre', 'Losa a losa hacia el cielo. Un clic suelta la losa y lo que sobresale se rompe. ¿Hasta dónde llegas?'),
+  'fr': ('Jeu : La tour', "Dalle après dalle vers le ciel. Un clic lâche la dalle, ce qui dépasse se casse. Jusqu'où irez-vous ?"),
+ },
+ 'spiel-labyrinth': {
+  'en': ('Game: Marble Maze', 'The glowing board tilts with your mouse. Roll the marble through the maze, collect all crystals and avoid the holes. Every round is new.'),
+  'tr': ('Oyun: Bilye Labirenti', 'Parlayan tabla fareyle birlikte eğilir. Bilyeyi yollardan geçir, tüm kristalleri topla ve deliklere düşme. Her tur yenidir.'),
+  'es': ('Juego: Laberinto de la canica', 'El tablero luminoso se inclina con el ratón. Lleva la canica por los pasillos, recoge los cristales y evita los agujeros. Cada ronda es nueva.'),
+  'fr': ('Jeu : Labyrinthe à bille', "Le plateau lumineux s'incline avec la souris. Guidez la bille, ramassez tous les cristaux et évitez les trous. Chaque manche est nouvelle."),
+ },
+ 'spiel-schlange': {
+  'en': ('Game: Light Snake', "It glides after your mouse, eats glowing fruit and keeps growing. Don't bite your own tail. A click gives a burst of speed."),
+  'tr': ('Oyun: Işık Yılanı', 'Farenin peşinden süzülür, parlayan meyveleri yer ve uzar. Kendi kuyruğunu ısırma. Tıklayınca hızlanır.'),
+  'es': ('Juego: Serpiente de luz', 'Se desliza tras el ratón, come frutas brillantes y no deja de crecer. No te muerdas la cola. Un clic da velocidad.'),
+  'fr': ('Jeu : Serpent de lumière', "Il glisse derrière votre souris, mange des fruits lumineux et s'allonge sans cesse. Ne vous mordez pas la queue. Un clic donne un coup d'accélérateur."),
+ },
  'zeichnung-rose': {
   'en': ('Rose, stroke by stroke', 'A rose appears before your eyes: first the pencil sketch, then petal by petal the color, and finally the dew.'),
   'tr': ('Çizgi çizgi gül', 'Gözlerinin önünde bir gül beliriyor: önce kalem taslağı, sonra yaprak yaprak renk, en son çiy taneleri.'),

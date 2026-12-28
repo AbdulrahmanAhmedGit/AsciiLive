@@ -1,0 +1,361 @@
+{
+  "name": "Neon-Eule",
+  "description": "Eine Eule sitzt vor dem Mond auf ihrem Ast und lässt deine Maus nicht aus den Augen. Ruht alles, wird sie müde. Bei einem Klick breitet sie die Flügel aus.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "eule",
+    "vogel",
+    "mond",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "mond",
+      "options": [
+        {
+          "value": "mond",
+          "label": "Mondlicht"
+        },
+        {
+          "value": "bernstein",
+          "label": "Bernstein"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "wald",
+          "label": "Wald"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.3,
+      "step": 0.1,
+      "default": 1
+    },
+    "flies": {
+      "type": "slider",
+      "label": "Glühwürmchen",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "default": 26
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon Owl",
+      "description": "An owl sits on its branch in front of the moon and never takes its eyes off your mouse. When all is still, it gets sleepy. Click and it spreads its wings.",
+      "labels": {
+        "color": "Color",
+        "size": "Size",
+        "flies": "Fireflies",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Moonlight",
+          "bernstein": "Amber",
+          "violett": "Violet",
+          "wald": "Forest"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Baykuş",
+      "description": "Ayın önündeki dalında oturan bir baykuş gözünü farenden ayırmaz. Her şey durulunca uykusu gelir. Tıklayınca kanatlarını açar.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "flies": "Ateş böcekleri",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Ay ışığı",
+          "bernstein": "Kehribar",
+          "violett": "Mor",
+          "wald": "Orman"
+        }
+      }
+    },
+    "es": {
+      "name": "Búho de neón",
+      "description": "Un búho posado en su rama ante la luna no pierde de vista tu ratón. Si todo está quieto, le entra sueño. Con un clic despliega las alas.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "flies": "Luciérnagas",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "mond": "Luz de luna",
+          "bernstein": "Ámbar",
+          "violett": "Violeta",
+          "wald": "Bosque"
+        }
+      }
+    },
+    "fr": {
+      "name": "Hibou néon",
+      "description": "Un hibou perché devant la lune ne quitte pas votre souris des yeux. Quand tout est calme, il s'assoupit. Un clic, et il déploie ses ailes.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "flies": "Lucioles",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "mond": "Clair de lune",
+          "bernstein": "Ambre",
+          "violett": "Violet",
+          "wald": "Forêt"
+        }
+      }
+    },
+    "it": {
+      "name": "Gufo al neon",
+      "description": "Un gufo posato sul ramo davanti alla luna non perde mai di vista il mouse. Se tutto è fermo, gli viene sonno. Con un clic apre le ali.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "flies": "Lucciole",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "mond": "Chiaro di luna",
+          "bernstein": "Ambra",
+          "violett": "Viola",
+          "wald": "Foresta"
+        }
+      }
+    },
+    "pt": {
+      "name": "Coruja neon",
+      "description": "Uma coruja pousada no galho diante da lua não tira os olhos do mouse. Quando tudo fica quieto, ela sente sono. Com um clique, abre as asas.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "flies": "Vaga-lumes",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "mond": "Luar",
+          "bernstein": "Âmbar",
+          "violett": "Violeta",
+          "wald": "Floresta"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonuil",
+      "description": "Een uil zit op zijn tak voor de maan en houdt je muis voortdurend in de gaten. Is alles stil, dan wordt hij slaperig. Klik en hij spreidt zijn vleugels.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "flies": "Vuurvliegjes",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Maanlicht",
+          "bernstein": "Barnsteen",
+          "violett": "Violet",
+          "wald": "Bos"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowa sowa",
+      "description": "Sowa siedzi na gałęzi na tle księżyca i nie spuszcza myszy z oczu. Gdy wszystko cichnie, robi się senna. Kliknij, a rozłoży skrzydła.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "flies": "Świetliki",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Światło księżyca",
+          "bernstein": "Bursztyn",
+          "violett": "Fioletowy",
+          "wald": "Las"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновая сова",
+      "description": "Сова сидит на ветке на фоне луны и не сводит глаз с мыши. Когда всё замирает, её клонит в сон. По щелчку она расправляет крылья.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "flies": "Светлячки",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "Лунный свет",
+          "bernstein": "Янтарь",
+          "violett": "Фиолетовый",
+          "wald": "Лес"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンフクロウ",
+      "description": "月を背に枝にとまるフクロウが、マウスから目を離しません。静かになると眠たげに。クリックすると翼を大きく広げます。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "flies": "ホタル",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "月明かり",
+          "bernstein": "アンバー",
+          "violett": "バイオレット",
+          "wald": "森"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 올빼미",
+      "description": "달을 등지고 가지에 앉은 올빼미가 마우스에서 눈을 떼지 않습니다. 고요해지면 졸기 시작하고, 클릭하면 날개를 활짝 펼칩니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "flies": "반딧불이",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "달빛",
+          "bernstein": "호박색",
+          "violett": "보라색",
+          "wald": "숲"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹猫头鹰",
+      "description": "猫头鹰栖在月前的枝头，目光始终紧盯鼠标。四周安静时它会犯困，点击则会展开双翼。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "flies": "萤火虫",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "mond": "月光",
+          "bernstein": "琥珀",
+          "violett": "紫罗兰",
+          "wald": "森林"
+        }
+      }
+    }
+  }
+}

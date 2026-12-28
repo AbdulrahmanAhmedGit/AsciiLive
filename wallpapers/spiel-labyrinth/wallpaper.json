@@ -1,0 +1,271 @@
+{
+  "name": "Spiel: Kugellabyrinth",
+  "description": "Das leuchtende Brett kippt mit deiner Maus. Roll die Kugel durch die Gänge, sammle alle Kristalle ein und fall in kein Loch. Jede Runde ist neu.",
+  "category": "Spiele",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "spiel",
+    "labyrinth",
+    "kugel",
+    "holz",
+    "geschick",
+    "3d"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "game": true,
+  "properties": {
+    "level": {
+      "type": "select",
+      "label": "Schwierigkeit",
+      "default": "normal",
+      "options": [
+        {
+          "value": "leicht",
+          "label": "Leicht"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "schwer",
+          "label": "Schwer"
+        }
+      ]
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Game: Marble Maze",
+      "description": "The glowing board tilts with your mouse. Roll the marble through the maze, collect all crystals and avoid the holes. Every round is new.",
+      "labels": {
+        "level": "Difficulty",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Easy",
+          "normal": "Normal",
+          "schwer": "Hard"
+        }
+      }
+    },
+    "tr": {
+      "name": "Oyun: Bilye Labirenti",
+      "description": "Parlayan tabla fareyle birlikte eğilir. Bilyeyi yollardan geçir, tüm kristalleri topla ve deliklere düşme. Her tur yenidir.",
+      "labels": {
+        "level": "Zorluk",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Kolay",
+          "normal": "Normal",
+          "schwer": "Zor"
+        }
+      }
+    },
+    "es": {
+      "name": "Juego: Laberinto de la canica",
+      "description": "El tablero luminoso se inclina con el ratón. Lleva la canica por los pasillos, recoge los cristales y evita los agujeros. Cada ronda es nueva.",
+      "labels": {
+        "level": "Dificultad",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "fr": {
+      "name": "Jeu : Labyrinthe à bille",
+      "description": "Le plateau lumineux s'incline avec la souris. Guidez la bille, ramassez tous les cristaux et évitez les trous. Chaque manche est nouvelle.",
+      "labels": {
+        "level": "Difficulté",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normal",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "it": {
+      "name": "Gioco: Labirinto della biglia",
+      "description": "La tavola luminosa si inclina con il mouse. Guida la biglia, raccogli tutti i cristalli ed evita i buchi. Ogni partita è nuova.",
+      "labels": {
+        "level": "Difficoltà",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normale",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "pt": {
+      "name": "Jogo: Labirinto da bolinha",
+      "description": "O tabuleiro luminoso inclina com o mouse. Role a bolinha pelos corredores, colete os cristais e evite os buracos. Cada rodada é nova.",
+      "labels": {
+        "level": "Dificuldade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "nl": {
+      "name": "Spel: Knikkerdoolhof",
+      "description": "Het gloeiende bord kantelt met je muis. Rol de knikker door de gangen, verzamel alle kristallen en ontwijk de gaten. Elke ronde is nieuw.",
+      "labels": {
+        "level": "Moeilijkheid",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Makkelijk",
+          "normal": "Normaal",
+          "schwer": "Moeilijk"
+        }
+      }
+    },
+    "pl": {
+      "name": "Gra: Labirynt z kulką",
+      "description": "Świecąca plansza przechyla się wraz z myszą. Przetocz kulkę korytarzami, zbierz kryształy i omijaj dziury. Każda runda jest nowa.",
+      "labels": {
+        "level": "Poziom trudności",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Łatwy",
+          "normal": "Normalny",
+          "schwer": "Trudny"
+        }
+      }
+    },
+    "ru": {
+      "name": "Игра: Лабиринт с шариком",
+      "description": "Светящаяся доска наклоняется вслед за мышью. Проведите шарик по коридорам, соберите кристаллы и не упадите в дыры. Каждый раунд новый.",
+      "labels": {
+        "level": "Сложность",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Легко",
+          "normal": "Обычный",
+          "schwer": "Сложно"
+        }
+      }
+    },
+    "ja": {
+      "name": "ゲーム:ビー玉迷路",
+      "description": "光る盤がマウスに合わせて傾きます。玉を転がしてクリスタルをすべて集め、穴を避けましょう。迷路は毎回変わります。",
+      "labels": {
+        "level": "難易度",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "やさしい",
+          "normal": "標準",
+          "schwer": "むずかしい"
+        }
+      }
+    },
+    "ko": {
+      "name": "게임: 구슬 미로",
+      "description": "빛나는 판이 마우스를 따라 기울어집니다. 구슬을 굴려 수정을 모두 모으고 구멍을 피하세요. 매번 새로운 미로입니다.",
+      "labels": {
+        "level": "난이도",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "쉬움",
+          "normal": "보통",
+          "schwer": "어려움"
+        }
+      }
+    },
+    "zh": {
+      "name": "游戏:滚珠迷宫",
+      "description": "发光面板随鼠标倾斜。让滚珠穿过通道,收集所有水晶,避开洞口。每一局都是新迷宫。",
+      "labels": {
+        "level": "难度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "简单",
+          "normal": "普通",
+          "schwer": "困难"
+        }
+      }
+    }
+  }
+}

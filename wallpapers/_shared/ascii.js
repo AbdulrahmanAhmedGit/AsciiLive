@@ -377,7 +377,7 @@ void main(){
     const fpsMax = parseFloat(query.get("fpsMax"));
     if (fpsMax > 0) props.fps = Math.min(+props.fps || 30, fpsMax); // Leistungsprofil der App
     if (PREVIEW) {
-      props.fontSize = window.AsciiCells ? Math.max(3, Math.round(props.fontSize * 0.36)) : Math.max(5, Math.round(props.fontSize * 0.45));
+      props.fontSize = window.AsciiCells || window.AsciiPlay ? Math.max(3, Math.round(props.fontSize * 0.36)) : Math.max(5, Math.round(props.fontSize * 0.45));
       props.fps = Math.min(props.fps, 12);
     }
 
@@ -789,7 +789,7 @@ void main(){
 
     function updateMouse(now, dt) {
       const m = s.mouse;
-      const px = M.useF ? M.fx * s.cols * s.cw : M.px, py = M.useF ? M.fy * s.rows * s.ch : M.py;
+      const px = M.useF ? M.fx * W : M.px, py = M.useF ? M.fy * H : M.py;
       const x = px / s.cw, y = py / s.ch;
       const k = Math.min(1, dt * 12);
       m.vx += ((x - m.x) / dt - m.vx) * k; m.vy += ((y - m.y) / dt - m.vy) * k;
@@ -843,17 +843,18 @@ void main(){
     if (query.get("pet") && !STILL && root) (window.AsciiCells ? Promise.resolve() : load("cells.js")).then(() => load("pet.js")).then(() => { AW.pet = window.AsciiPet(query.get("pet"), { floor: PREVIEW ? 0 : +query.get("petFloor") || 0, preview: PREVIEW }); }).catch(() => { /* ältere _shared-Kopie */ });
     if (query.get("clip") === "1" && root) load("clip.js");
     /** Zeichenflächen für die Aufnahme: glow liegt weichgezeichnet darüber (nur, wenn der Shader es nicht schon tut) */
-    AW._surface = () => ({ main, glow: glowCanvas.style.display === "none" ? null : glowCanvas, amount: AW.clamp(+props.glow || 0, 0, 1), blur: 6 * dpr });
+    AW._surface = () => AW._shot ? { main: AW._shot, glow: AW.pet ? main : null, amount: 1, blur: 0 } : ({ main, glow: glowCanvas.style.display === "none" ? null : glowCanvas, amount: AW.clamp(+props.glow || 0, 0, 1), blur: 6 * dpr });
     AW._ready = true;
     // Zum Testen/Aufnehmen: n Schritte simulieren und einmal zeichnen.
+    AW._sim = (sec) => { for (let i = 0, n = Math.round(sec * 30); i < n; i++) { simT += 1 / 30; updateMouse(performance.now(), 1 / 30); step(1 / 30); s.mouse.clicks = []; } render(); }; // Test: Zeit mit Maus vorspulen
     AW._step = (n, dt) => { for (let i = 0; i < n; i++) { simT += dt; step(dt); } render(); };
     /** Die Galerie fragt nach einem Bild der Vorschau: Zeichen und Leuchten zusammen als kleines WebP. */
     window.addEventListener("message", (e) => {
       if (!e.data || e.data.asciilive !== "shot" || !e.source || gl) return;
       try {
         const k = Math.min(2, 640 / main.width), c = document.createElement("canvas"); c.width = Math.round(main.width * k); c.height = Math.round(main.height * k);
-        const x = c.getContext("2d"); x.drawImage(main, 0, 0, c.width, c.height);
-        if (glowCanvas.style.display !== "none") { x.globalCompositeOperation = "screen"; x.globalAlpha = AW.clamp(+props.glow || 0, 0, 1); x.filter = "blur(" + 2 * k + "px) brightness(1.5)"; x.drawImage(glowCanvas, 0, 0, c.width, c.height); }
+        const x = c.getContext("2d"); x.drawImage(AW._shot || main, 0, 0, c.width, c.height);
+        if (!AW._shot && glowCanvas.style.display !== "none") { x.globalCompositeOperation = "screen"; x.globalAlpha = AW.clamp(+props.glow || 0, 0, 1); x.filter = "blur(" + 2 * k + "px) brightness(1.5)"; x.drawImage(glowCanvas, 0, 0, c.width, c.height); }
         e.source.postMessage({ asciilive: "shot", image: c.toDataURL("image/webp", 0.82) }, "*");
       } catch (err) { e.source.postMessage({ asciilive: "shot", image: null }, "*"); }
     });

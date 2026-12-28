@@ -11,7 +11,7 @@ and you can extend everything yourself.
 [![Platform](https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-2ea043?logo=windows&logoColor=white)](#quick-start)
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/10.0)
 <br>
-[![Wallpapers](https://img.shields.io/badge/Wallpapers-99-1f6feb)](#wallpapers)
+[![Wallpapers](https://img.shields.io/badge/Wallpapers-118-1f6feb)](#wallpapers)
 [![Renderer](https://img.shields.io/badge/Renderer-WebGL%20%2B%20WebView2-0e7490?logo=webgl&logoColor=white)](#performance)
 [![Languages](https://img.shields.io/badge/Languages-13-1f6feb)](#translations)
 [![License](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey)](LICENSE)
@@ -57,9 +57,9 @@ and you can extend everything yourself.
 
 ## Wallpapers
 
-![Some of the 99 wallpapers](docs/wallpapers.jpg)
+![Some of the 118 wallpapers](docs/wallpapers.jpg)
 
-99 built-in ASCII live wallpapers in twelve categories:
+118 built-in ASCII live wallpapers in thirteen categories:
 
 | Category | Wallpapers |
 |---|---|
@@ -70,10 +70,11 @@ and you can extend everything yourself.
 | **Nature** | Firefly meadow · Underwater · Misty autumn forest · Thunderstorm over the prairie · Constellations · Waterfall · Solar eclipse |
 | **Terminal** | Terminal · Network monitor · Benchmark · Firmware setup · System startup · Bug hunt · Code editor · Process monitor · Calculator (really works, click the keys) · Workspace (four windows at once) |
 | **Showcase (3D)** | Blossom dream · Butterflies · Cherry tree through the year · Coral reef · Crystal cave · Deep-sea jellyfish · Above the clouds · Galaxy · Neon city flight · Blue planet · Liquid metal (real 3D scenes drawn with characters, need more graphics power) |
+| **Games** | Star Hunter (space battle) · Neon Bricks · Tower · Marble Maze · Light Snake (play with the mouse right on the desktop, otherwise they play themselves) |
 | **Drawings** | Rose, stroke by stroke · Flower field, bloom by bloom · Cherry branch in the moonlight · Peacock fanning its tail · Mandala, ring by ring · Riverside skyline · Giant butterfly · Mountain lake, painted (each one is drawn piece by piece in front of you) |
 | **Festive** | Christmas village · Snow globe · New Year's Eve (counts down to midnight, then fireworks) |
 | **Live & interactive** | My desktop (build your own with the editor) · Your text (your name or gamertag made of fire, rain, stars, snow or neon) · Time-of-day landscape · Live weather · Seasons tree · Music visualizer · Clock |
-| **Mouse-interactive** | Pond at night · Firefly swarm · Magnetic field · Cave with a flashlight · Fireworks · Cat · Gravity |
+| **Mouse-interactive** | Pond at night · Firefly swarm · Magnetic field · Cave with a flashlight · Fireworks · Cat · Gravity · Scorpion (follows the cursor, click and its stinger cracks the screen) · Butterfly of Light · Neon Dragon (breathes fire where you click) · Glowing Blossom Tree · Neon Koi · Neon Jellyfish · Neon Spider (runs to where you click) · Phoenix · Neon Owl (never takes its eyes off your cursor) · Neon Whale · Lighthouse in the Storm (click for lightning) · Neon Waterfall · Neon Galaxy · Dandelions |
 | **Animations** | Digital rain · Hyperspace · Torus · Game of Life · Plasma · Your text · Clockwork · Kaleidoscope · Ink in water |
 
 ## Features
@@ -224,9 +225,9 @@ AsciiLive checks for a new version at startup and every 6 hours, with a single r
 <details>
 <summary>Publishing a new version</summary>
 
-After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.7.1`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
+After adding or changing a wallpaper, run `python tools/build_ui_thumbs.py` once to refresh the gallery previews in `ui/thumbs`. Raise `<Version>` in `src/AsciiLive/AsciiLive.csproj`, push, and create a release with the matching tag (e.g. `v1.8.0`). The GitHub Action builds `AsciiLive-win-x64.zip` and the installer `AsciiLive-Setup-win-x64.exe` and attaches both; the release text appears in the update window. Installed copies update themselves with the installer (`installer/Setup/Updater.cs`), portable copies download the ZIP. The updater looks for an asset named `AsciiLive-Setup….exe`, so keep that name.
 
-**winget:** after publishing, `python tools/make_winget.py 1.7.1 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
+**winget:** after publishing, `python tools/make_winget.py 1.8.0 <installer.exe>` writes the manifests for a pull request to [microsoft/winget-pkgs](https://github.com/microsoft/winget-pkgs). Use the installer file from the release itself, because the manifest contains its checksum.
 
 </details>
 
@@ -274,8 +275,8 @@ dotnet publish src/AsciiLive/AsciiLive.csproj -c Release -r win-x64 --self-conta
 
 ```powershell
 dotnet build installer/Setup/AsciiLiveSetup.csproj -c Release -o dist/setup-stub
-pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.7.1 -Out dist/AsciiLive-Setup-win-x64.exe
-# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.7.1 dist/AsciiLive-Setup-win-x64.exe
+pwsh tools/pack-installer.ps1 -Stub dist/setup-stub/AsciiLiveSetup.exe -Source dist/AsciiLive -Version 1.8.0 -Out dist/AsciiLive-Setup-win-x64.exe
+# or: python tools/pack_installer.py dist/setup-stub/AsciiLiveSetup.exe dist/AsciiLive 1.8.0 dist/AsciiLive-Setup-win-x64.exe
 ```
 
 It installs into `%LOCALAPPDATA%\Programs\AsciiLive` (no admin rights), adds a Start menu entry, optionally a desktop shortcut and autostart, registers itself under *Settings → Apps* and asks a running AsciiLive to close before updating. `/S` installs or uninstalls silently. `--preview <folder>` renders all pages as PNG files (also works with Mono on Linux).
@@ -318,6 +319,8 @@ AsciiLive/
 │  ├─ _shared/video.js       video/GIF → live ASCII
 │  ├─ _shared/cells.js       small pixel images → best matching characters
 │  ├─ _shared/sketch.js      scenes that are drawn piece by piece
+│  ├─ _shared/rig.js         glowing creatures made of freely placed characters (WebGL, bloom)
+│  ├─ _shared/play.js        building blocks for 3D games, built on rig.js
 │  ├─ _shared/pet.js         cat and goldfish
 │  ├─ _shared/clip.js        MP4 and GIF recording
 │  ├─ _vorlage/              template for your own wallpapers

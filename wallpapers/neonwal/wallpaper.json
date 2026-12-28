@@ -1,0 +1,361 @@
+{
+  "name": "Neon-Wal",
+  "description": "Ein riesiger Wal gleitet deiner Maus durch die Tiefe hinterher, während ein Fischschwarm ihr ausweicht. Bei einem Klick singt er, und sein Lied lässt das Meer aufleuchten.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "wal",
+    "meer",
+    "fische",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "tiefsee",
+      "options": [
+        {
+          "value": "tiefsee",
+          "label": "Ozean"
+        },
+        {
+          "value": "nacht",
+          "label": "Violett"
+        },
+        {
+          "value": "koralle",
+          "label": "Rosé"
+        },
+        {
+          "value": "gruen",
+          "label": "Smaragd"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1
+    },
+    "fish": {
+      "type": "slider",
+      "label": "Schwarmgröße",
+      "min": 0,
+      "max": 220,
+      "step": 10,
+      "default": 90
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon Whale",
+      "description": "A giant whale glides through the deep after your mouse while a school of fish avoids it. Click and it sings, and its song lights up the sea.",
+      "labels": {
+        "color": "Color",
+        "size": "Size",
+        "fish": "School size",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Ocean",
+          "nacht": "Violet",
+          "koralle": "Rosé",
+          "gruen": "Emerald"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Balina",
+      "description": "Dev bir balina derinlikte farenin peşinden süzülür, bir balık sürüsü ise fareden kaçar. Tıklayınca şarkı söyler ve şarkısı denizi aydınlatır.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "fish": "Sürü büyüklüğü",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Okyanus",
+          "nacht": "Mor",
+          "koralle": "Gül",
+          "gruen": "Zümrüt"
+        }
+      }
+    },
+    "es": {
+      "name": "Ballena de neón",
+      "description": "Una ballena gigante se desliza tras tu ratón mientras un banco de peces lo esquiva. Con un clic canta, y su canto ilumina el mar.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "fish": "Tamaño del banco",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Océano",
+          "nacht": "Violeta",
+          "koralle": "Rosado",
+          "gruen": "Esmeralda"
+        }
+      }
+    },
+    "fr": {
+      "name": "Baleine néon",
+      "description": "Une baleine géante glisse derrière votre souris tandis qu'un banc de poissons l'évite. Un clic, et elle chante : son chant illumine la mer.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "fish": "Taille du banc",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Océan",
+          "nacht": "Violet",
+          "koralle": "Rosé",
+          "gruen": "Émeraude"
+        }
+      }
+    },
+    "it": {
+      "name": "Balena al neon",
+      "description": "Una balena gigantesca scivola negli abissi dietro al mouse, mentre un banco di pesci lo evita. Con un clic canta, e il suo canto illumina il mare.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "fish": "Dimensione del banco",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Oceano",
+          "nacht": "Viola",
+          "koralle": "Rosa antico",
+          "gruen": "Smeraldo"
+        }
+      }
+    },
+    "pt": {
+      "name": "Baleia neon",
+      "description": "Uma baleia gigante desliza atrás do mouse enquanto um cardume foge dele. Com um clique ela canta, e seu canto ilumina o mar.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "fish": "Tamanho do cardume",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Oceano",
+          "nacht": "Violeta",
+          "koralle": "Rosé",
+          "gruen": "Esmeralda"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonwalvis",
+      "description": "Een reusachtige walvis glijdt door de diepte achter je muis aan, terwijl een school vissen hem ontwijkt. Klik en hij zingt, waarna de zee oplicht.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "fish": "Schoolgrootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Oceaan",
+          "nacht": "Violet",
+          "koralle": "Rosé",
+          "gruen": "Smaragd"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowy wieloryb",
+      "description": "Ogromny wieloryb sunie w głębinie za myszą, a ławica ryb przed nią ucieka. Kliknij, a zaśpiewa i jego pieśń rozświetli morze.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "fish": "Wielkość ławicy",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Ocean",
+          "nacht": "Fioletowy",
+          "koralle": "Różany",
+          "gruen": "Szmaragd"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновый кит",
+      "description": "Огромный кит скользит в глубине за мышью, а стая рыб её избегает. По щелчку он поёт, и его песня озаряет море.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "fish": "Размер косяка",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "Океан",
+          "nacht": "Фиолетовый",
+          "koralle": "Розовый песок",
+          "gruen": "Изумруд"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンクジラ",
+      "description": "巨大なクジラが深海をゆったりとマウスについて泳ぎ、魚の群れはマウスを避けます。クリックすると歌い、その歌声で海が光ります。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "fish": "群れの大きさ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "海",
+          "nacht": "バイオレット",
+          "koralle": "ロゼ",
+          "gruen": "エメラルド"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 고래",
+      "description": "거대한 고래가 심해에서 마우스를 따라 유영하고 물고기 떼는 마우스를 피합니다. 클릭하면 고래가 노래하고 바다가 빛납니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "fish": "무리 크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "바다",
+          "nacht": "보라색",
+          "koralle": "로제",
+          "gruen": "에메랄드"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹鲸",
+      "description": "巨鲸在深海中缓缓追随鼠标，鱼群则纷纷避开。点击时它会放声歌唱，歌声点亮整片海洋。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "fish": "鱼群大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "tiefsee": "海洋",
+          "nacht": "紫罗兰",
+          "koralle": "玫瑰色",
+          "gruen": "祖母绿"
+        }
+      }
+    }
+  }
+}

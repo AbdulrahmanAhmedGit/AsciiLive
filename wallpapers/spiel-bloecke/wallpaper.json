@@ -1,0 +1,271 @@
+{
+  "name": "Spiel: Neonblöcke",
+  "description": "Räum mit dem Ball die leuchtende Wand ab. Der Schläger folgt der Maus, ein Klick startet den Ball. Fallende Kapseln bringen Extras.",
+  "category": "Spiele",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "spiel",
+    "blöcke",
+    "ball",
+    "neon",
+    "arcade",
+    "3d"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "game": true,
+  "properties": {
+    "level": {
+      "type": "select",
+      "label": "Schwierigkeit",
+      "default": "normal",
+      "options": [
+        {
+          "value": "leicht",
+          "label": "Leicht"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "schwer",
+          "label": "Schwer"
+        }
+      ]
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Game: Neon Bricks",
+      "description": "Clear the glowing wall with the ball. The paddle follows the mouse, a click launches the ball. Falling capsules bring extras.",
+      "labels": {
+        "level": "Difficulty",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Easy",
+          "normal": "Normal",
+          "schwer": "Hard"
+        }
+      }
+    },
+    "tr": {
+      "name": "Oyun: Neon Tuğlalar",
+      "description": "Topla parlayan duvarı temizle. Raket fareyi takip eder, tıklayınca top fırlar. Düşen kapsüller ekstra verir.",
+      "labels": {
+        "level": "Zorluk",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Kolay",
+          "normal": "Normal",
+          "schwer": "Zor"
+        }
+      }
+    },
+    "es": {
+      "name": "Juego: Bloques de neón",
+      "description": "Despeja el muro luminoso con la bola. La pala sigue al ratón y un clic lanza la bola. Las cápsulas que caen dan extras.",
+      "labels": {
+        "level": "Dificultad",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "fr": {
+      "name": "Jeu : Briques néon",
+      "description": "Détruisez le mur lumineux avec la balle. La raquette suit la souris, un clic lance la balle. Les capsules qui tombent donnent des bonus.",
+      "labels": {
+        "level": "Difficulté",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normal",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "it": {
+      "name": "Gioco: Mattoni al neon",
+      "description": "Abbatti il muro luminoso con la pallina. La racchetta segue il mouse, un clic lancia la pallina. Le capsule che cadono danno bonus.",
+      "labels": {
+        "level": "Difficoltà",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normale",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "pt": {
+      "name": "Jogo: Blocos de neon",
+      "description": "Derrube a parede luminosa com a bola. A raquete segue o mouse e um clique lança a bola. As cápsulas que caem dão bônus.",
+      "labels": {
+        "level": "Dificuldade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "nl": {
+      "name": "Spel: Neonblokken",
+      "description": "Ruim de lichtgevende muur op met de bal. Het batje volgt de muis, een klik lanceert de bal. Vallende capsules geven extra's.",
+      "labels": {
+        "level": "Moeilijkheid",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Makkelijk",
+          "normal": "Normaal",
+          "schwer": "Moeilijk"
+        }
+      }
+    },
+    "pl": {
+      "name": "Gra: Neonowe klocki",
+      "description": "Rozbij piłką świecącą ścianę. Paletka podąża za myszą, a kliknięcie wystrzeliwuje piłkę. Spadające kapsułki dają bonusy.",
+      "labels": {
+        "level": "Poziom trudności",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Łatwy",
+          "normal": "Normalny",
+          "schwer": "Trudny"
+        }
+      }
+    },
+    "ru": {
+      "name": "Игра: Неоновые блоки",
+      "description": "Разбейте мячом светящуюся стену. Платформа следует за мышью, щелчок запускает мяч. Падающие капсулы дают бонусы.",
+      "labels": {
+        "level": "Сложность",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Легко",
+          "normal": "Обычный",
+          "schwer": "Сложно"
+        }
+      }
+    },
+    "ja": {
+      "name": "ゲーム:ネオンブロック",
+      "description": "ボールで光る壁を崩しましょう。パドルはマウスに追従し、クリックでボールを発射。落ちてくるカプセルで強化できます。",
+      "labels": {
+        "level": "難易度",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "やさしい",
+          "normal": "標準",
+          "schwer": "むずかしい"
+        }
+      }
+    },
+    "ko": {
+      "name": "게임: 네온 블록",
+      "description": "공으로 빛나는 벽을 모두 깨세요. 패들은 마우스를 따라가고, 클릭하면 공이 발사됩니다. 떨어지는 캡슐은 보너스를 줍니다.",
+      "labels": {
+        "level": "난이도",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "쉬움",
+          "normal": "보통",
+          "schwer": "어려움"
+        }
+      }
+    },
+    "zh": {
+      "name": "游戏:霓虹砖块",
+      "description": "用小球清除发光的砖墙。挡板跟随鼠标,点击发射小球。掉落的胶囊会带来奖励。",
+      "labels": {
+        "level": "难度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "简单",
+          "normal": "普通",
+          "schwer": "困难"
+        }
+      }
+    }
+  }
+}

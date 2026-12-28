@@ -545,6 +545,9 @@ public sealed class TrayApp : ApplicationContext
     {
         bool needed = !_exiting && Settings.EmbedMode != EmbedMode.Window &&
                       _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && NeedsMouse(h));
+        // Spiele fragen die Maus so oft ab, wie Bilder gezeichnet werden, sonst fühlt sich die Steuerung träge an
+        int interval = _hosts.Values.Any(h => !h.IsDisposed && !h.IsPaused && Library.Find(h.WallpaperId)?.IsGame == true) ? 15 : 33;
+        if (_mouseTimer.Interval != interval) _mouseTimer.Interval = interval;
         if (needed && !_mouseTimer.Enabled) { _lastMouse.Clear(); _mouseTimer.Start(); }
         else if (!needed && _mouseTimer.Enabled) _mouseTimer.Stop();
     }
@@ -560,11 +563,14 @@ public sealed class TrayApp : ApplicationContext
             if (h.IsDisposed || h.IsPaused || !NeedsMouse(h)) continue;
             var b = h.Area;
             bool inside = m.OverDesktop && b.Contains(m.X, m.Y);
+            // Ein sehr kurzer Klick lag ganz zwischen zwei Abfragen: nachreichen, damit er nicht verloren geht
+            if (inside && m.Tapped && !m.Down)
+                h.PostJson($"{{\"type\":\"mouse\",\"inside\":true,\"down\":true,\"x\":{m.X - b.X},\"y\":{m.Y - b.Y}}}");
             var json = inside
                 ? $"{{\"type\":\"mouse\",\"inside\":true,\"down\":{(m.Down ? "true" : "false")},\"x\":{m.X - b.X},\"y\":{m.Y - b.Y}}}"
                 : "{\"type\":\"mouse\",\"inside\":false,\"down\":false}";
             // nur bei Änderungen senden
-            if (_lastMouse.TryGetValue(id, out var last) && last == json) continue;
+            if (_lastMouse.TryGetValue(id, out var last) && last == json && !(inside && m.Tapped)) continue;
             _lastMouse[id] = json;
             h.PostJson(json);
         }
@@ -971,7 +977,7 @@ public sealed class TrayApp : ApplicationContext
 
     // ================================================================== Playlist
 
-    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene" };
+    private static readonly string[] CategoryOrder = { "Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene" };
 
     /// <summary>Gültige Einträge der Playlist (gelöschte Wallpaper fallen heraus).</summary>
     private List<string> PlaylistItems() =>

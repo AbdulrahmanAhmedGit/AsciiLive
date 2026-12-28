@@ -1,0 +1,361 @@
+{
+  "name": "Phönix",
+  "description": "Ein Feuervogel mit langen Schwanzfedern fliegt deiner Maus nach und zieht Glut hinter sich her. Klickst du, stürzt er dorthin und geht in einem Feuerring auf.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "phönix",
+    "vogel",
+    "feuer",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "feuer",
+      "options": [
+        {
+          "value": "feuer",
+          "label": "Feuer"
+        },
+        {
+          "value": "eis",
+          "label": "Eis"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "smaragd",
+          "label": "Smaragd"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    "embers": {
+      "type": "slider",
+      "label": "Funkenflug",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Phoenix",
+      "description": "A bird of fire with long tail feathers flies after your mouse and trails embers. Click and it dives there and bursts into a ring of flames.",
+      "labels": {
+        "color": "Color",
+        "size": "Size",
+        "embers": "Flying sparks",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "feuer": "Fire",
+          "eis": "Ice",
+          "violett": "Violet",
+          "smaragd": "Emerald"
+        }
+      }
+    },
+    "tr": {
+      "name": "Anka Kuşu",
+      "description": "Uzun kuyruk tüylü bir ateş kuşu farenin peşinden uçar ve ardında közler bırakır. Tıkladığın yere dalar ve ateşten bir halkayla alevlenir.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "embers": "Uçuşan kıvılcımlar",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "feuer": "Ateş",
+          "eis": "Buz",
+          "violett": "Mor",
+          "smaragd": "Zümrüt"
+        }
+      }
+    },
+    "es": {
+      "name": "Fénix",
+      "description": "Un ave de fuego de larga cola vuela tras tu ratón y deja un rastro de brasas. Haz clic y se lanza hasta ahí para estallar en un anillo de llamas.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "embers": "Chispas volando",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "feuer": "Fuego",
+          "eis": "Hielo",
+          "violett": "Violeta",
+          "smaragd": "Esmeralda"
+        }
+      }
+    },
+    "fr": {
+      "name": "Phénix",
+      "description": "Un oiseau de feu à longue queue suit votre souris en semant des braises. Cliquez : il plonge à cet endroit et s'embrase dans un anneau de flammes.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "embers": "Envol d'étincelles",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "feuer": "Feu",
+          "eis": "Glace",
+          "violett": "Violet",
+          "smaragd": "Émeraude"
+        }
+      }
+    },
+    "it": {
+      "name": "Fenice",
+      "description": "Un uccello di fuoco dalla lunga coda vola dietro al mouse lasciando braci. Fai clic e si tuffa lì, esplodendo in un anello di fiamme.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "embers": "Scintille volanti",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "feuer": "Fuoco",
+          "eis": "Ghiaccio",
+          "violett": "Viola",
+          "smaragd": "Smeraldo"
+        }
+      }
+    },
+    "pt": {
+      "name": "Fênix",
+      "description": "Uma ave de fogo de cauda longa voa atrás do mouse e deixa brasas pelo caminho. Clique e ela mergulha até ali e explode em um anel de chamas.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "embers": "Faíscas no ar",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "feuer": "Fogo",
+          "eis": "Gelo",
+          "violett": "Violeta",
+          "smaragd": "Esmeralda"
+        }
+      }
+    },
+    "nl": {
+      "name": "Feniks",
+      "description": "Een vuurvogel met lange staartveren vliegt achter je muis aan en laat gloeiende vonken achter. Klik en hij duikt erheen en vlamt op in een ring van vuur.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "embers": "Vliegende vonken",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "feuer": "Vuur",
+          "eis": "IJs",
+          "violett": "Violet",
+          "smaragd": "Smaragd"
+        }
+      }
+    },
+    "pl": {
+      "name": "Ognisty Feniks",
+      "description": "Ognisty ptak o długim ogonie leci za myszą i zostawia za sobą żar. Kliknij, a zanurkuje w to miejsce i rozbłyśnie pierścieniem płomieni.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "embers": "Lecące iskry",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "feuer": "Ogień",
+          "eis": "Lód",
+          "violett": "Fioletowy",
+          "smaragd": "Szmaragd"
+        }
+      }
+    },
+    "ru": {
+      "name": "Феникс",
+      "description": "Огненная птица с длинным хвостом летит за мышью, оставляя шлейф искр. Щёлкните, и она ринется туда и вспыхнет огненным кольцом.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "embers": "Летящие искры",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "feuer": "Огонь",
+          "eis": "Лёд",
+          "violett": "Фиолетовый",
+          "smaragd": "Изумруд"
+        }
+      }
+    },
+    "ja": {
+      "name": "フェニックス",
+      "description": "長い尾羽を持つ炎の鳥が火の粉を散らしながらマウスを追います。クリックするとそこへ急降下し、炎の輪となって燃え上がります。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "embers": "飛び散る火花",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "feuer": "炎",
+          "eis": "氷",
+          "violett": "バイオレット",
+          "smaragd": "エメラルド"
+        }
+      }
+    },
+    "ko": {
+      "name": "불사조",
+      "description": "긴 꼬리 깃털을 가진 불새가 불씨를 흩날리며 마우스를 따라 납니다. 클릭하면 그곳으로 돌진해 불의 고리로 타오릅니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "embers": "날리는 불티",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "feuer": "불",
+          "eis": "얼음",
+          "violett": "보라색",
+          "smaragd": "에메랄드"
+        }
+      }
+    },
+    "zh": {
+      "name": "凤凰",
+      "description": "拖着长长尾羽的火鸟追随鼠标飞翔，身后洒落点点火星。点击后，它会俯冲过去，燃起一圈烈焰。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "embers": "飞散的火星",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "feuer": "火",
+          "eis": "冰",
+          "violett": "紫罗兰",
+          "smaragd": "祖母绿"
+        }
+      }
+    }
+  }
+}

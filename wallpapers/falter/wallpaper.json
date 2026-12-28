@@ -1,0 +1,361 @@
+{
+  "name": "Lichtfalter",
+  "description": "Ein großer Schmetterling aus leuchtenden Zeichen fliegt deiner Maus nach und setzt sich, sobald sie ruht. Ein Klick lässt genau dort eine Blume wachsen.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "schmetterling",
+    "falter",
+    "neon",
+    "blumen"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "gold",
+      "options": [
+        {
+          "value": "gold",
+          "label": "Gold"
+        },
+        {
+          "value": "morpho",
+          "label": "Morphofalter"
+        },
+        {
+          "value": "rose",
+          "label": "Rosa"
+        },
+        {
+          "value": "smaragd",
+          "label": "Smaragd"
+        }
+      ]
+    },
+    "count": {
+      "type": "slider",
+      "label": "Schmetterlinge",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Butterfly of Light",
+      "description": "A large butterfly made of glowing characters flies after your mouse and lands when it rests. A click grows a flower right there.",
+      "labels": {
+        "color": "Color",
+        "count": "Butterflies",
+        "size": "Size",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "gold": "Gold",
+          "morpho": "Blue morpho",
+          "rose": "Pink",
+          "smaragd": "Emerald"
+        }
+      }
+    },
+    "tr": {
+      "name": "Işık Kelebeği",
+      "description": "Parlayan karakterlerden oluşan büyük bir kelebek farenin peşinden uçar, fare durunca konar. Tıkladığın yerde bir çiçek büyür.",
+      "labels": {
+        "color": "Renk",
+        "count": "Kelebekler",
+        "size": "Boyut",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "gold": "Altın",
+          "morpho": "Mavi morfo",
+          "rose": "Pembe",
+          "smaragd": "Zümrüt"
+        }
+      }
+    },
+    "es": {
+      "name": "Mariposa de luz",
+      "description": "Una gran mariposa hecha de caracteres luminosos sigue tu ratón y se posa cuando este descansa. Un clic hace crecer una flor justo ahí.",
+      "labels": {
+        "color": "Color",
+        "count": "Mariposas",
+        "size": "Tamaño",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "gold": "Dorado",
+          "morpho": "Morfo azul",
+          "rose": "Rosa",
+          "smaragd": "Esmeralda"
+        }
+      }
+    },
+    "fr": {
+      "name": "Papillon de lumière",
+      "description": "Un grand papillon fait de caractères lumineux suit votre souris et se pose dès qu'elle s'arrête. Un clic fait pousser une fleur à cet endroit.",
+      "labels": {
+        "color": "Couleur",
+        "count": "Papillons",
+        "size": "Taille",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "gold": "Or",
+          "morpho": "Morpho bleu",
+          "rose": "Rose",
+          "smaragd": "Émeraude"
+        }
+      }
+    },
+    "it": {
+      "name": "Farfalla di luce",
+      "description": "Una grande farfalla di caratteri luminosi segue il mouse e si posa quando è fermo. Un clic fa crescere un fiore proprio lì.",
+      "labels": {
+        "color": "Colore",
+        "count": "Farfalle",
+        "size": "Dimensione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "gold": "Oro",
+          "morpho": "Morfo blu",
+          "rose": "Rosa",
+          "smaragd": "Smeraldo"
+        }
+      }
+    },
+    "pt": {
+      "name": "Borboleta de luz",
+      "description": "Uma grande borboleta feita de caracteres luminosos segue o mouse e pousa quando ele para. Um clique faz crescer uma flor ali mesmo.",
+      "labels": {
+        "color": "Cor",
+        "count": "Borboletas",
+        "size": "Tamanho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "gold": "Dourado",
+          "morpho": "Morfo azul",
+          "rose": "Rosa",
+          "smaragd": "Esmeralda"
+        }
+      }
+    },
+    "nl": {
+      "name": "Lichtvlinder",
+      "description": "Een grote vlinder van gloeiende tekens vliegt achter je muis aan en landt zodra die stilstaat. Een klik laat precies daar een bloem groeien.",
+      "labels": {
+        "color": "Kleur",
+        "count": "Vlinders",
+        "size": "Grootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "gold": "Goud",
+          "morpho": "Blauwe morpho",
+          "rose": "Roze",
+          "smaragd": "Smaragd"
+        }
+      }
+    },
+    "pl": {
+      "name": "Motyl światła",
+      "description": "Duży motyl ze świecących znaków leci za myszą i siada, gdy ta się zatrzyma. Kliknięcie sprawia, że w tym miejscu wyrasta kwiat.",
+      "labels": {
+        "color": "Kolor",
+        "count": "Motyle",
+        "size": "Rozmiar",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "gold": "Złoty",
+          "morpho": "Morfo niebieski",
+          "rose": "Różowy",
+          "smaragd": "Szmaragd"
+        }
+      }
+    },
+    "ru": {
+      "name": "Бабочка из света",
+      "description": "Большая бабочка из светящихся символов летит за мышью и садится, когда та замирает. Щелчок выращивает цветок в этом месте.",
+      "labels": {
+        "color": "Цвет",
+        "count": "Бабочки",
+        "size": "Размер",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "gold": "Золотой",
+          "morpho": "Синий морфо",
+          "rose": "Розовый",
+          "smaragd": "Изумруд"
+        }
+      }
+    },
+    "ja": {
+      "name": "光の蝶",
+      "description": "光る文字でできた大きな蝶がマウスを追い、止まるとそこに舞い降ります。クリックした場所には花が咲きます。",
+      "labels": {
+        "color": "色",
+        "count": "蝶",
+        "size": "サイズ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "gold": "ゴールド",
+          "morpho": "モルフォ蝶",
+          "rose": "ピンク",
+          "smaragd": "エメラルド"
+        }
+      }
+    },
+    "ko": {
+      "name": "빛의 나비",
+      "description": "빛나는 글자로 이루어진 큰 나비가 마우스를 따라 날다가 멈추면 내려앉습니다. 클릭한 자리에는 꽃이 자랍니다.",
+      "labels": {
+        "color": "색",
+        "count": "나비",
+        "size": "크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "gold": "금색",
+          "morpho": "모르포나비",
+          "rose": "분홍",
+          "smaragd": "에메랄드"
+        }
+      }
+    },
+    "zh": {
+      "name": "光之蝶",
+      "description": "由发光字符组成的大蝴蝶追随鼠标飞舞，鼠标静止时便停落。点击之处会长出一朵花。",
+      "labels": {
+        "color": "颜色",
+        "count": "蝴蝶",
+        "size": "大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "gold": "金色",
+          "morpho": "蓝闪蝶",
+          "rose": "粉色",
+          "smaragd": "祖母绿"
+        }
+      }
+    }
+  }
+}

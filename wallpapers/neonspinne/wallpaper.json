@@ -1,0 +1,358 @@
+{
+  "name": "Neon-Spinne",
+  "description": "Ein großes leuchtendes Netz, das unter deiner Maus schwingt. Klickst du, zappelt dort eine Beute, und die Spinne läuft hin und wickelt sie ein.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "spinne",
+    "netz",
+    "tier",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "rubin",
+      "options": [
+        {
+          "value": "rubin",
+          "label": "Rubin"
+        },
+        {
+          "value": "gift",
+          "label": "Grün"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    "dew": {
+      "type": "bool",
+      "label": "Tautropfen",
+      "default": true
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon Spider",
+      "description": "A large glowing web that sways under your mouse. Click and prey struggles in that spot, and the spider runs over to wrap it up.",
+      "labels": {
+        "color": "Color",
+        "size": "Size",
+        "dew": "Dewdrops",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "rubin": "Ruby",
+          "gift": "Green",
+          "violett": "Violet",
+          "gold": "Gold"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Örümcek",
+      "description": "Farenin altında sallanan büyük, parlak bir ağ. Tıkladığın yerde bir av çırpınır, örümcek koşup onu ipekle sarar.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "dew": "Çiy damlaları",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "rubin": "Yakut",
+          "gift": "Yeşil",
+          "violett": "Mor",
+          "gold": "Altın"
+        }
+      }
+    },
+    "es": {
+      "name": "Araña de neón",
+      "description": "Una gran telaraña luminosa que vibra bajo tu ratón. Haz clic y una presa se agita ahí, mientras la araña corre a envolverla.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "dew": "Gotas de rocío",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "rubin": "Rubí",
+          "gift": "Verde",
+          "violett": "Violeta",
+          "gold": "Dorado"
+        }
+      }
+    },
+    "fr": {
+      "name": "Araignée néon",
+      "description": "Une grande toile lumineuse qui vibre sous votre souris. Cliquez : une proie s'y débat et l'araignée accourt pour l'emballer.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "dew": "Gouttes de rosée",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "rubin": "Rubis",
+          "gift": "Vert",
+          "violett": "Violet",
+          "gold": "Or"
+        }
+      }
+    },
+    "it": {
+      "name": "Ragno al neon",
+      "description": "Una grande ragnatela luminosa che vibra sotto il mouse. Fai clic e una preda si dibatte lì, mentre il ragno corre ad avvolgerla.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "dew": "Gocce di rugiada",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "rubin": "Rubino",
+          "gift": "Verde",
+          "violett": "Viola",
+          "gold": "Oro"
+        }
+      }
+    },
+    "pt": {
+      "name": "Aranha neon",
+      "description": "Uma grande teia luminosa que balança sob o mouse. Clique e uma presa se debate ali, enquanto a aranha corre para enrolá-la.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "dew": "Gotas de orvalho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "rubin": "Rubi",
+          "gift": "Verde",
+          "violett": "Violeta",
+          "gold": "Dourado"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonspin",
+      "description": "Een groot gloeiend web dat onder je muis trilt. Klik en daar spartelt een prooi, waarna de spin erheen rent en hem inwikkelt.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "dew": "Dauwdruppels",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "rubin": "Robijn",
+          "gift": "Groen",
+          "violett": "Violet",
+          "gold": "Goud"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowy pająk",
+      "description": "Duża świecąca sieć, która drga pod myszą. Kliknij, a w tym miejscu szamocze się zdobycz, do której biegnie pająk, by ją owinąć.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "dew": "Krople rosy",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "rubin": "Rubin",
+          "gift": "Zielony",
+          "violett": "Fioletowy",
+          "gold": "Złoty"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновый паук",
+      "description": "Большая светящаяся паутина колышется под мышью. Щёлкните, и там забьётся добыча, а паук подбежит и обмотает её.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "dew": "Капли росы",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "rubin": "Рубин",
+          "gift": "Зелёный",
+          "violett": "Фиолетовый",
+          "gold": "Золотой"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンスパイダー",
+      "description": "マウスの動きで揺れる大きな光るクモの巣。クリックするとそこに獲物がかかり、クモが駆け寄って糸で包みます。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "dew": "露のしずく",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "rubin": "ルビー",
+          "gift": "緑",
+          "violett": "バイオレット",
+          "gold": "ゴールド"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 거미",
+      "description": "마우스 아래에서 흔들리는 크고 빛나는 거미줄. 클릭하면 그 자리에 먹이가 걸리고, 거미가 달려가 거미줄로 감쌉니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "dew": "이슬방울",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "rubin": "루비",
+          "gift": "녹색",
+          "violett": "보라색",
+          "gold": "금색"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹蜘蛛",
+      "description": "一张发光的大蛛网会随鼠标晃动。点击后，那里会有猎物挣扎，蜘蛛便跑过去把它缠住。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "dew": "露珠",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "rubin": "红宝石",
+          "gift": "绿色",
+          "violett": "紫罗兰",
+          "gold": "金色"
+        }
+      }
+    }
+  }
+}

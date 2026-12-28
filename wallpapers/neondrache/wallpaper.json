@@ -1,0 +1,358 @@
+{
+  "name": "Neon-Drache",
+  "description": "Ein langer Drache aus leuchtenden Zeichen schlängelt sich deiner Maus hinterher und kreist um sie. Klickst du irgendwohin, speit er Feuer genau dorthin.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "drache",
+    "feuer",
+    "neon",
+    "tier"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "jade",
+      "options": [
+        {
+          "value": "jade",
+          "label": "Jade"
+        },
+        {
+          "value": "rubin",
+          "label": "Rubin"
+        },
+        {
+          "value": "azur",
+          "label": "Eisblau"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        }
+      ]
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 1
+    },
+    "auto": {
+      "type": "bool",
+      "label": "Ohne Maus umherstreifen",
+      "default": true
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Neon Dragon",
+      "description": "A long dragon made of glowing characters winds its way after your mouse and circles it. Click anywhere and it breathes fire at that very spot.",
+      "labels": {
+        "color": "Color",
+        "size": "Size",
+        "auto": "Roam without the mouse",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "jade": "Jade",
+          "rubin": "Ruby",
+          "azur": "Ice blue",
+          "gold": "Gold"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Ejderha",
+      "description": "Parlayan karakterlerden oluşan uzun bir ejderha farenin peşinden kıvrılır ve etrafında döner. Bir yere tıkla, tam oraya ateş püskürtsün.",
+      "labels": {
+        "color": "Renk",
+        "size": "Boyut",
+        "auto": "Fare olmadan dolaş",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "jade": "Yeşim",
+          "rubin": "Yakut",
+          "azur": "Buz mavisi",
+          "gold": "Altın"
+        }
+      }
+    },
+    "es": {
+      "name": "Dragón de neón",
+      "description": "Un largo dragón de caracteres luminosos serpentea tras tu ratón y gira a su alrededor. Haz clic donde quieras y escupirá fuego justo ahí.",
+      "labels": {
+        "color": "Color",
+        "size": "Tamaño",
+        "auto": "Pasear sin el ratón",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "jade": "Jade",
+          "rubin": "Rubí",
+          "azur": "Azul hielo",
+          "gold": "Dorado"
+        }
+      }
+    },
+    "fr": {
+      "name": "Dragon néon",
+      "description": "Un long dragon de caractères lumineux ondule derrière votre souris et tourne autour d'elle. Cliquez quelque part et il y crache du feu.",
+      "labels": {
+        "color": "Couleur",
+        "size": "Taille",
+        "auto": "Se promener sans la souris",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "jade": "Jade",
+          "rubin": "Rubis",
+          "azur": "Bleu glace",
+          "gold": "Or"
+        }
+      }
+    },
+    "it": {
+      "name": "Drago al neon",
+      "description": "Un lungo drago di caratteri luminosi serpeggia dietro al mouse e gli gira intorno. Clicca dove vuoi e sputerà fuoco proprio lì.",
+      "labels": {
+        "color": "Colore",
+        "size": "Dimensione",
+        "auto": "Gira anche senza mouse",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "jade": "Giada",
+          "rubin": "Rubino",
+          "azur": "Blu ghiaccio",
+          "gold": "Oro"
+        }
+      }
+    },
+    "pt": {
+      "name": "Dragão neon",
+      "description": "Um longo dragão de caracteres luminosos serpenteia atrás do mouse e dá voltas em torno dele. Clique em qualquer lugar e ele cospe fogo ali.",
+      "labels": {
+        "color": "Cor",
+        "size": "Tamanho",
+        "auto": "Passear sem o mouse",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "jade": "Jade",
+          "rubin": "Rubi",
+          "azur": "Azul gelo",
+          "gold": "Dourado"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neondraak",
+      "description": "Een lange draak van gloeiende tekens kronkelt achter je muis aan en cirkelt eromheen. Klik ergens en hij spuwt precies daar vuur.",
+      "labels": {
+        "color": "Kleur",
+        "size": "Grootte",
+        "auto": "Rondzwerven zonder muis",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "jade": "Jade",
+          "rubin": "Robijn",
+          "azur": "IJsblauw",
+          "gold": "Goud"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowy smok",
+      "description": "Długi smok ze świecących znaków wije się za myszą i krąży wokół niej. Kliknij gdziekolwiek, a zionie ogniem dokładnie w to miejsce.",
+      "labels": {
+        "color": "Kolor",
+        "size": "Rozmiar",
+        "auto": "Wędruj bez myszy",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "jade": "Jadeit",
+          "rubin": "Rubin",
+          "azur": "Lodowy błękit",
+          "gold": "Złoty"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновый дракон",
+      "description": "Длинный дракон из светящихся символов извивается вслед за мышью и кружит вокруг неё. Щёлкните где угодно, и он дохнёт туда огнём.",
+      "labels": {
+        "color": "Цвет",
+        "size": "Размер",
+        "auto": "Бродить без мыши",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "jade": "Нефрит",
+          "rubin": "Рубин",
+          "azur": "Ледяной синий",
+          "gold": "Золотой"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンドラゴン",
+      "description": "光る文字でできた長い龍が、うねりながらマウスを追って周りを回ります。クリックした場所めがけて炎を吐きます。",
+      "labels": {
+        "color": "色",
+        "size": "サイズ",
+        "auto": "マウスがなくても歩き回る",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "jade": "翡翠",
+          "rubin": "ルビー",
+          "azur": "アイスブルー",
+          "gold": "ゴールド"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 드래곤",
+      "description": "빛나는 글자로 이루어진 긴 용이 구불구불 마우스를 따라와 주위를 맴돕니다. 클릭하면 바로 그곳에 불을 뿜습니다.",
+      "labels": {
+        "color": "색",
+        "size": "크기",
+        "auto": "마우스 없이도 돌아다니기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "jade": "비취",
+          "rubin": "루비",
+          "azur": "얼음 파랑",
+          "gold": "금색"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹神龙",
+      "description": "由发光字符组成的长龙蜿蜒追随鼠标，并绕着它盘旋。点击任意位置，它就会朝那里喷火。",
+      "labels": {
+        "color": "颜色",
+        "size": "大小",
+        "auto": "无鼠标时四处走动",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "jade": "翡翠",
+          "rubin": "红宝石",
+          "azur": "冰蓝",
+          "gold": "金色"
+        }
+      }
+    }
+  }
+}

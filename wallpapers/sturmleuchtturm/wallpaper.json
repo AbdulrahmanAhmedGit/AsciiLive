@@ -1,0 +1,359 @@
+{
+  "name": "Leuchtturm im Sturm",
+  "description": "Regen, Brandung und ein Leuchtturm, dessen Lichtkegel deiner Maus folgt. Ein Klick lässt genau dort einen Blitz einschlagen, der die Wolken erhellt.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "leuchtturm",
+    "sturm",
+    "blitz",
+    "meer",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "sturm",
+      "options": [
+        {
+          "value": "sturm",
+          "label": "Gewitter"
+        },
+        {
+          "value": "glut",
+          "label": "Abendrot"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "gift",
+          "label": "Smaragd"
+        }
+      ]
+    },
+    "storm": {
+      "type": "slider",
+      "label": "Sturmstärke",
+      "min": 0,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "auto": {
+      "type": "bool",
+      "label": "Gelegentliche Blitze",
+      "default": true
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Lighthouse in the Storm",
+      "description": "Rain, breaking waves and a lighthouse whose beam follows your mouse. A click brings down lightning at that very spot and lights up the clouds.",
+      "labels": {
+        "color": "Color",
+        "storm": "Storm strength",
+        "auto": "Occasional lightning",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "sturm": "Thunderstorm",
+          "glut": "Sunset",
+          "violett": "Violet",
+          "gift": "Emerald"
+        }
+      }
+    },
+    "tr": {
+      "name": "Fırtınada Deniz Feneri",
+      "description": "Yağmur, kayalara çarpan dalgalar ve ışığı fareni izleyen bir deniz feneri. Tıkladığın yere yıldırım düşer ve bulutlar aydınlanır.",
+      "labels": {
+        "color": "Renk",
+        "storm": "Fırtına şiddeti",
+        "auto": "Ara sıra şimşek",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "sturm": "Fırtına",
+          "glut": "Gün batımı",
+          "violett": "Mor",
+          "gift": "Zümrüt"
+        }
+      }
+    },
+    "es": {
+      "name": "Faro en la tormenta",
+      "description": "Lluvia, oleaje y un faro cuyo haz de luz sigue tu ratón. Un clic hace caer un rayo justo ahí e ilumina las nubes.",
+      "labels": {
+        "color": "Color",
+        "storm": "Fuerza de la tormenta",
+        "auto": "Rayos ocasionales",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "sturm": "Tormenta",
+          "glut": "Atardecer",
+          "violett": "Violeta",
+          "gift": "Esmeralda"
+        }
+      }
+    },
+    "fr": {
+      "name": "Phare dans la tempête",
+      "description": "La pluie, les vagues et un phare dont le faisceau suit votre souris. Un clic fait tomber la foudre à cet endroit et illumine les nuages.",
+      "labels": {
+        "color": "Couleur",
+        "storm": "Force de la tempête",
+        "auto": "Éclairs occasionnels",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "sturm": "Orage",
+          "glut": "Crépuscule",
+          "violett": "Violet",
+          "gift": "Émeraude"
+        }
+      }
+    },
+    "it": {
+      "name": "Faro nella tempesta",
+      "description": "Pioggia, onde sugli scogli e un faro il cui fascio di luce segue il mouse. Un clic fa cadere un fulmine proprio lì e illumina le nuvole.",
+      "labels": {
+        "color": "Colore",
+        "storm": "Forza della tempesta",
+        "auto": "Fulmini occasionali",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "sturm": "Temporale",
+          "glut": "Tramonto",
+          "violett": "Viola",
+          "gift": "Smeraldo"
+        }
+      }
+    },
+    "pt": {
+      "name": "Farol na tempestade",
+      "description": "Chuva, ondas quebrando e um farol cujo feixe de luz segue o mouse. Um clique faz cair um raio ali mesmo e ilumina as nuvens.",
+      "labels": {
+        "color": "Cor",
+        "storm": "Força da tempestade",
+        "auto": "Raios ocasionais",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "sturm": "Tempestade",
+          "glut": "Pôr do sol",
+          "violett": "Violeta",
+          "gift": "Esmeralda"
+        }
+      }
+    },
+    "nl": {
+      "name": "Vuurtoren in de storm",
+      "description": "Regen, branding en een vuurtoren waarvan de lichtbundel je muis volgt. Een klik laat precies daar de bliksem inslaan en verlicht de wolken.",
+      "labels": {
+        "color": "Kleur",
+        "storm": "Stormkracht",
+        "auto": "Af en toe bliksem",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "sturm": "Onweer",
+          "glut": "Zonsondergang",
+          "violett": "Violet",
+          "gift": "Smaragd"
+        }
+      }
+    },
+    "pl": {
+      "name": "Latarnia w burzy",
+      "description": "Deszcz, wzburzone fale i latarnia, której snop światła podąża za myszą. Kliknięcie sprowadza w to miejsce piorun i rozświetla chmury.",
+      "labels": {
+        "color": "Kolor",
+        "storm": "Siła burzy",
+        "auto": "Sporadyczne błyskawice",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "sturm": "Burza",
+          "glut": "Zachód słońca",
+          "violett": "Fioletowy",
+          "gift": "Szmaragd"
+        }
+      }
+    },
+    "ru": {
+      "name": "Маяк в шторм",
+      "description": "Дождь, прибой и маяк, луч которого следует за мышью. Щелчок обрушивает молнию прямо туда и озаряет облака.",
+      "labels": {
+        "color": "Цвет",
+        "storm": "Сила бури",
+        "auto": "Редкие молнии",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "sturm": "Гроза",
+          "glut": "Закат",
+          "violett": "Фиолетовый",
+          "gift": "Изумруд"
+        }
+      }
+    },
+    "ja": {
+      "name": "嵐の灯台",
+      "description": "雨と砕ける波、そしてマウスを追って光を向ける灯台。クリックした場所に雷が落ち、雲を照らし出します。",
+      "labels": {
+        "color": "色",
+        "storm": "嵐の強さ",
+        "auto": "ときどき稲妻",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "sturm": "雷雨",
+          "glut": "夕焼け",
+          "violett": "バイオレット",
+          "gift": "エメラルド"
+        }
+      }
+    },
+    "ko": {
+      "name": "폭풍 속 등대",
+      "description": "비와 부서지는 파도, 그리고 마우스를 따라 빛을 비추는 등대. 클릭하면 바로 그곳에 번개가 내리쳐 구름을 밝힙니다.",
+      "labels": {
+        "color": "색",
+        "storm": "폭풍 세기",
+        "auto": "가끔 번개",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "sturm": "뇌우",
+          "glut": "노을",
+          "violett": "보라색",
+          "gift": "에메랄드"
+        }
+      }
+    },
+    "zh": {
+      "name": "暴风雨中的灯塔",
+      "description": "风雨交加，浪花拍岸，灯塔的光束追随鼠标。点击之处会落下闪电，照亮云层。",
+      "labels": {
+        "color": "颜色",
+        "storm": "风暴强度",
+        "auto": "偶尔闪电",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "sturm": "雷暴",
+          "glut": "晚霞",
+          "violett": "紫罗兰",
+          "gift": "祖母绿"
+        }
+      }
+    }
+  }
+}

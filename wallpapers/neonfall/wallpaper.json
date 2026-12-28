@@ -1,0 +1,341 @@
+{
+  "name": "Neon-Wasserfall",
+  "description": "Leuchtendes Wasser stürzt in eine bewachsene Schlucht und fließt um deine Maus herum. Ein Klick setzt einen Felsen in den Strom, der ihn teilt.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "wasserfall",
+    "natur",
+    "wasser",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "free": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "tuerkis",
+      "options": [
+        {
+          "value": "tuerkis",
+          "label": "Klar"
+        },
+        {
+          "value": "lava",
+          "label": "Lava"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "mond",
+          "label": "Mondlicht"
+        }
+      ]
+    },
+    "water": {
+      "type": "slider",
+      "label": "Wassermenge",
+      "min": 0.3,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "i18n": {
+    "en": {
+      "name": "Neon Waterfall",
+      "description": "Glowing water plunges into an overgrown gorge and flows around your mouse. A click places a rock in the stream that splits it.",
+      "labels": {
+        "color": "Color",
+        "water": "Water flow",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Clear",
+          "lava": "Lava",
+          "violett": "Violet",
+          "mond": "Moonlight"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Şelale",
+      "description": "Parlayan su, bitkilerle kaplı bir vadiye dökülür ve farenin etrafından akar. Tıklayınca akıntıya onu ikiye bölen bir kaya yerleşir.",
+      "labels": {
+        "color": "Renk",
+        "water": "Su miktarı",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Açık",
+          "lava": "Lav",
+          "violett": "Mor",
+          "mond": "Ay ışığı"
+        }
+      }
+    },
+    "es": {
+      "name": "Cascada de neón",
+      "description": "Agua luminosa cae en una garganta llena de plantas y fluye alrededor de tu ratón. Un clic coloca una roca que divide la corriente.",
+      "labels": {
+        "color": "Color",
+        "water": "Caudal",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Despejado",
+          "lava": "Lava",
+          "violett": "Violeta",
+          "mond": "Luz de luna"
+        }
+      }
+    },
+    "fr": {
+      "name": "Cascade néon",
+      "description": "Une eau lumineuse plonge dans une gorge verdoyante et contourne votre souris. Un clic pose un rocher qui partage le courant.",
+      "labels": {
+        "color": "Couleur",
+        "water": "Débit d'eau",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Dégagé",
+          "lava": "Lave",
+          "violett": "Violet",
+          "mond": "Clair de lune"
+        }
+      }
+    },
+    "it": {
+      "name": "Cascata al neon",
+      "description": "Acqua luminosa precipita in una gola ricca di piante e scorre intorno al mouse. Un clic posa una roccia che divide la corrente.",
+      "labels": {
+        "color": "Colore",
+        "water": "Flusso d'acqua",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Sereno",
+          "lava": "Lava",
+          "violett": "Viola",
+          "mond": "Chiaro di luna"
+        }
+      }
+    },
+    "pt": {
+      "name": "Cachoeira neon",
+      "description": "Água luminosa despenca em um desfiladeiro cheio de plantas e contorna o mouse. Um clique coloca uma pedra que divide a corrente.",
+      "labels": {
+        "color": "Cor",
+        "water": "Fluxo da água",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Limpo",
+          "lava": "Lava",
+          "violett": "Violeta",
+          "mond": "Luar"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonwaterval",
+      "description": "Gloeiend water stort in een begroeide kloof en stroomt om je muis heen. Een klik legt een rots in de stroom die het water splijt.",
+      "labels": {
+        "color": "Kleur",
+        "water": "Waterstroom",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Helder",
+          "lava": "Lava",
+          "violett": "Violet",
+          "mond": "Maanlicht"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowy wodospad",
+      "description": "Świecąca woda spada do zarośniętego wąwozu i opływa mysz. Kliknięcie stawia w nurcie skałę, która go rozdziela.",
+      "labels": {
+        "color": "Kolor",
+        "water": "Przepływ wody",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Bezchmurnie",
+          "lava": "Lawa",
+          "violett": "Fioletowy",
+          "mond": "Światło księżyca"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновый водопад",
+      "description": "Светящаяся вода низвергается в заросшее ущелье и обтекает мышь. Щелчок ставит в поток камень, который его разделяет.",
+      "labels": {
+        "color": "Цвет",
+        "water": "Поток воды",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "Ясно",
+          "lava": "Лава",
+          "violett": "Фиолетовый",
+          "mond": "Лунный свет"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオンの滝",
+      "description": "光る水が緑の茂る峡谷へ流れ落ち、マウスを避けて流れます。クリックすると岩が現れ、流れを二つに分けます。",
+      "labels": {
+        "color": "色",
+        "water": "水の流れ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "晴れ",
+          "lava": "溶岩",
+          "violett": "バイオレット",
+          "mond": "月明かり"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 폭포",
+      "description": "빛나는 물이 풀이 우거진 협곡으로 쏟아지며 마우스를 비켜 흐릅니다. 클릭하면 물줄기를 가르는 바위가 놓입니다.",
+      "labels": {
+        "color": "색",
+        "water": "물의 흐름",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "맑음",
+          "lava": "용암",
+          "violett": "보라색",
+          "mond": "달빛"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹瀑布",
+      "description": "发光的水流倾泻入草木繁茂的峡谷，并绕过鼠标流淌。点击可在水中放下一块岩石，将水流分开。",
+      "labels": {
+        "color": "颜色",
+        "water": "水流",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "tuerkis": "晴朗",
+          "lava": "熔岩",
+          "violett": "紫罗兰",
+          "mond": "月光"
+        }
+      }
+    }
+  }
+}

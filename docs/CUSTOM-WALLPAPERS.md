@@ -119,6 +119,29 @@ Good examples to learn from: `polarlicht`, `bergsee`, `torii`.
 
 Since version 1.7.1, the app serves wallpapers from your own folder with a strict Content-Security-Policy. They can load their own files, `../_shared/…`, `data:` and `blob:` addresses, but nothing from the internet and nothing from neighboring wallpaper folders. If your wallpaper needs live data, turn on **Settings → Advanced → Your own wallpapers: allow internet** (applies to all wallpapers in the folder, `https:` and `wss:` only). Frames, pop-ups, downloads, WebRTC and permission requests are always blocked.
 
+## Glowing creatures and games (`_shared/rig.js`, `_shared/play.js`)
+
+`AsciiRig` draws single characters that sit exactly on a shape instead of in a grid: they lie on a body part, turn with it and are lit by it. A strong glow and faded code in the background come for free. Your script only moves the body parts, the graphics card does the rest, so even large creatures need very little CPU.
+
+```js
+AW.run({
+  props: { fontSize: 16, glow: 0.6, speed: 1 },
+  init(s) { R = AsciiRig(s, { bg: "#040814", tint: "#2a5cff" }); },
+  frame(s, t, dt) {
+    if (!R.ok) return;                                   // no WebGL
+    s.clear(); R.begin(t);
+    const [x, y] = R.mouse();                            // units: picture height = 1000
+    R.cap([x, y], [x + 120, y], 30, 12, [0.4, 0.8, 1], { k: 0.8 });   // body part from A to B with two radii
+    R.free(x, y - 60, 14, t, "*", 1, 1, 1, 1);           // loose character: x, y, size, rotation, character, r, g, b, alpha
+    R.end();
+  },
+});
+```
+
+Always call `cap` and `patch` in the same order and number, frame by frame. More: `patch` (wings, fins), `still` (landscape), `line` (chains of characters that grow and fade), `mirror` (reflection in water), `cam` (3D points). The header of `rig.js` describes them all; `skorpion`, `falter` and `leuchtbaum` are good examples.
+
+`AsciiPlay` builds on it for 3D games: round bodies, boxes and sparks in any number, a camera with `hit(mouseX, mouseY, height)` for the point under the cursor, large text, a stored best score and the usual flow of a game (demo, play, game over). Include `ascii.js`, `rig.js` and `play.js`, and look at `spiel-turm`. Set `"mouse": true` in `wallpaper.json`, and `"game": true` for games, so that the app reads the mouse more often.
+
 ## Sharing your wallpaper
 
 Put the folder into `community/wallpapers/<name>/` in a pull request, or [send it as a ZIP](https://github.com/samet04/AsciiLive/issues/new?template=wallpaper.yml). Accepted wallpapers appear on the website and on the **Community** page of the app. Rules:

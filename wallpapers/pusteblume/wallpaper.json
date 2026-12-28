@@ -1,0 +1,321 @@
+{
+  "name": "Pusteblumen",
+  "description": "Die Maus ist der Wind: Sie zupft einzelne Schirmchen ab, ein Klick pustet alles davon. Danach wachsen neue nach.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "pusteblume",
+    "löwenzahn",
+    "wind",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "silber",
+      "options": [
+        {
+          "value": "silber",
+          "label": "Mondlicht"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        },
+        {
+          "value": "violett",
+          "label": "Violett"
+        },
+        {
+          "value": "rose",
+          "label": "Rosé"
+        }
+      ]
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Dandelions",
+      "description": "The mouse is the wind: it plucks single seeds, and a click blows them all away. Then new ones grow back.",
+      "labels": {
+        "color": "Color",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "silber": "Moonlight",
+          "gold": "Gold",
+          "violett": "Violet",
+          "rose": "Rosé"
+        }
+      }
+    },
+    "tr": {
+      "name": "Karahindibalar",
+      "description": "Fare rüzgâr olur: tek tek tohumları koparır, bir tıklama hepsini uçurur. Sonra yenileri büyür.",
+      "labels": {
+        "color": "Renk",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "silber": "Ay ışığı",
+          "gold": "Altın",
+          "violett": "Mor",
+          "rose": "Gül"
+        }
+      }
+    },
+    "es": {
+      "name": "Dientes de león",
+      "description": "El ratón es el viento: arranca semillas sueltas y un clic se las lleva todas. Después crecen otras nuevas.",
+      "labels": {
+        "color": "Color",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "silber": "Luz de luna",
+          "gold": "Dorado",
+          "violett": "Violeta",
+          "rose": "Rosado"
+        }
+      }
+    },
+    "fr": {
+      "name": "Pissenlits",
+      "description": "La souris devient le vent : elle détache quelques graines, un clic les souffle toutes. Puis de nouvelles repoussent.",
+      "labels": {
+        "color": "Couleur",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "silber": "Clair de lune",
+          "gold": "Or",
+          "violett": "Violet",
+          "rose": "Rosé"
+        }
+      }
+    },
+    "it": {
+      "name": "Soffioni",
+      "description": "Il mouse è il vento: stacca i semi uno a uno, un clic li soffia via tutti. Poi ne ricrescono di nuovi.",
+      "labels": {
+        "color": "Colore",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "silber": "Chiaro di luna",
+          "gold": "Oro",
+          "violett": "Viola",
+          "rose": "Rosa antico"
+        }
+      }
+    },
+    "pt": {
+      "name": "Dentes-de-leão",
+      "description": "O mouse é o vento: solta algumas sementes e um clique sopra todas. Depois nascem outras novas.",
+      "labels": {
+        "color": "Cor",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "silber": "Luar",
+          "gold": "Dourado",
+          "violett": "Violeta",
+          "rose": "Rosé"
+        }
+      }
+    },
+    "nl": {
+      "name": "Paardenbloemen",
+      "description": "De muis is de wind: hij plukt losse pluisjes en een klik blaast alles weg. Daarna groeien er nieuwe.",
+      "labels": {
+        "color": "Kleur",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "silber": "Maanlicht",
+          "gold": "Goud",
+          "violett": "Violet",
+          "rose": "Rosé"
+        }
+      }
+    },
+    "pl": {
+      "name": "Dmuchawce",
+      "description": "Mysz jest wiatrem: zrywa pojedyncze nasiona, a kliknięcie zdmuchuje wszystkie. Potem wyrastają nowe.",
+      "labels": {
+        "color": "Kolor",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "silber": "Światło księżyca",
+          "gold": "Złoty",
+          "violett": "Fioletowy",
+          "rose": "Różany"
+        }
+      }
+    },
+    "ru": {
+      "name": "Одуванчики",
+      "description": "Мышь — это ветер: она срывает отдельные пушинки, а щелчок сдувает всё. Затем вырастают новые.",
+      "labels": {
+        "color": "Цвет",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "silber": "Лунный свет",
+          "gold": "Золотой",
+          "violett": "Фиолетовый",
+          "rose": "Розовый песок"
+        }
+      }
+    },
+    "ja": {
+      "name": "タンポポの綿毛",
+      "description": "マウスが風になります。綿毛をひとつずつ飛ばし、クリックすると一気に吹き飛びます。やがてまた生えてきます。",
+      "labels": {
+        "color": "色",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "silber": "月明かり",
+          "gold": "ゴールド",
+          "violett": "バイオレット",
+          "rose": "ロゼ"
+        }
+      }
+    },
+    "ko": {
+      "name": "민들레 홀씨",
+      "description": "마우스가 바람이 됩니다. 홀씨를 하나씩 떼어 내고, 클릭하면 모두 날아갑니다. 그 뒤 다시 자라납니다.",
+      "labels": {
+        "color": "색",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "silber": "달빛",
+          "gold": "금색",
+          "violett": "보라색",
+          "rose": "로제"
+        }
+      }
+    },
+    "zh": {
+      "name": "蒲公英",
+      "description": "鼠标就是风:它带走一颗颗种子,点击则把它们全部吹散,随后又会重新长出。",
+      "labels": {
+        "color": "颜色",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "silber": "月光",
+          "gold": "金色",
+          "violett": "紫罗兰",
+          "rose": "玫瑰色"
+        }
+      }
+    }
+  }
+}

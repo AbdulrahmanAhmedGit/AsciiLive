@@ -1,0 +1,62 @@
+// Leuchtender Blütenbaum am Bergsee – die Maus ist der Wind, ein Klick schüttelt Blüten los oder wirft Ringe aufs Wasser.
+(function () {
+  "use strict";
+  const AW = window.AsciiLive, { sin, cos, hypot, atan2, min, max, PI, abs, exp, floor, sqrt } = Math;
+  // Blüte dunkel, Blüte hell, Berg, Mond
+  const TONES = { kirsche: ["#ff5aa8", "#04050f", [1.0, 0.16, 0.48], [1.0, 0.74, 0.86], [0.16, 0.40, 1.0], [1.0, 0.86, 0.62]], herbst: ["#ff8a2a", "#070507", [1.0, 0.20, 0.03], [1.0, 0.76, 0.22], [0.42, 0.30, 0.95], [1.0, 0.72, 0.40]], jade: ["#28e0a0", "#02080c", [0.02, 0.72, 0.50], [0.76, 1.0, 0.62], [0.12, 0.52, 0.95], [0.86, 1.0, 0.90]], mond: ["#7a8cff", "#03040f", [0.42, 0.30, 1.0], [0.84, 0.92, 1.0], [0.10, 0.56, 0.85], [0.90, 0.95, 1.0]] };
+  const SHORE = 742; let R, S, T;
+  const lerp = (a, b, k) => a + (b - a) * k, mix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k], hash = (n) => { const x = sin(n * 127.1) * 43758.5; return x - floor(x); }, noise = (x) => { const i = floor(x), f = x - i; return lerp(hash(i), hash(i + 1), f * f * (3 - 2 * f)); };
+
+  function build() {
+    const r = R.rnd, W = R.W, occ = new Map(), Q = 11, key = (x, y) => floor(x / Q) * 4096 + floor(y / Q), mark = (x, y, n) => { const k = key(x, y); occ.set(k, (occ.get(k) || 0) + (n || 1)); }, free = (x, y) => !occ.get(key(x, y)); const out = [], put = (...a) => out.push(a);
+    const wide = W > 1250, bx = wide ? W * 0.735 : W * 0.60, base = SHORE - 34, sc = wide ? 1 : 0.86; S.tree = [bx, base]; S.tips = [];
+    // Baum: Äste aus Strichen in Wuchsrichtung, die Dicke läuft in Zweige aus
+    const branch = (x, y, a, len, w, depth) => {
+      const n = max(4, Math.round(len / 7)); let px = x, py = y; const bend = (r() - 0.5) * 0.9, kids = [];
+      for (let i = 0; i < n; i++) { const f = i / n; a += bend / n + (r() - 0.5) * 0.16 + (depth > 1 ? 0.012 : 0) * sin(a + PI / 2); px += cos(a) * 7; py += sin(a) * 7; const ww = lerp(w, w * 0.62, f), m = max(1, Math.round(ww / 6.2)); for (let j = 0; j < m; j++) { const v = m === 1 ? 0 : (j / (m - 1) * 2 - 1), X = px - sin(a) * v * ww / 2, Y = py + cos(a) * v * ww / 2, lit = max(0.12, 0.62 - v * 0.55 * (cos(a) >= 0 ? 1 : -1) * 0.6 - v * sin(a) * 0.5) * (0.75 + 0.5 * noise(i * 0.4 + j * 3.1)); mark(X, Y, 3); put(0, X, Y, 11.5, a, R.pick(ww > 16 ? "|/=#%8&H" : "=-~#"), ...mix([1.0, 0.24, 0.04], [1.0, 0.86, 0.42], min(1, lit)), 0.40 + lit * 0.75, max(0, (base - Y) / 700) * 2.2); } if (depth < 6 && i > n * 0.35 && r() < 0.030 + depth * 0.018) kids.push([px, py, a + (r() < 0.5 ? -1 : 1) * (0.5 + r() * 0.5), len * (0.45 + r() * 0.25), ww * 0.55]); }
+      const e = w * 0.62; if (depth < 6 && len > 26) { const s = 0.30 + r() * 0.32; branch(px, py, a - s, len * (0.70 + r() * 0.18), e * 0.80, depth + 1); branch(px, py, a + s * (0.8 + r() * 0.5), len * (0.66 + r() * 0.20), e * 0.74, depth + 1); if (depth === 1 || r() < 0.22) branch(px, py, a + (r() - 0.5) * 0.4, len * 0.72, e * 0.66, depth + 1); } else S.tips.push([px, py]); for (const k of kids) branch(k[0], k[1], k[2], k[3], k[4], depth + 1); if (depth >= 4) S.tips.push([px, py]);
+    };
+    branch(bx, base + 8, -PI / 2 - 0.16, 150 * sc, 62 * sc, 0); for (let i = -3; i <= 3; i++) { let x = bx + i * 9 * sc, y = base - 14, a = PI / 2 - i * 0.40; for (let j = 0; j < 8 + abs(i) * 4; j++) { x += cos(a) * 7; y += sin(a) * 4; a = lerp(a, i < 0 ? PI - 0.12 : 0.12, 0.14); mark(x, y, 3); put(0, x, y, 12 - j * 0.3, a, R.pick("=~#-"), 1.0, 0.52, 0.12, 0.9 - j * 0.03, 0); } }
+    // Blüten: dichte Wolken um die Zweigspitzen, oben hell, unten tief
+    const cl = S.tips; let made = 0; const want = 5600; while (made < want) { const c = cl[(r() * cl.length) | 0], a = r() * 6.283, q = sqrt(-2 * Math.log(1 - r() * 0.93)) * 21, X = c[0] + cos(a) * q * 1.25, Y = c[1] + sin(a) * q * 0.85; made++; const n = occ.get(key(X, Y)) || 0; if (n > 8) continue; mark(X, Y); const h = AW.clamp(0.52 - (Y - c[1]) / 62 + (r() - 0.5) * 0.65, 0, 1), col = mix(T[2], T[3], h); put(0, X, Y, 9 + r() * 6.5, (r() - 0.5) * 2, R.pick("*%&@8oxe*"), ...col, 0.24 + h * 0.60, 2.2 + r() * 2.2); }
+
+    // Ufer mit Gras: Hügel unter dem Baum, flach zur Seite
+    const hill = (x) => SHORE - 40 * exp(-(((x - bx) / 300) ** 2)) - 9 * noise(x * 0.012); for (let x = wide ? W * 0.40 : 0; x < W + 10; x += 5.4) { const y = hill(x), end = min(1, (x - (wide ? W * 0.40 : -200)) / 190); if (r() > end) continue; const n = 2 + r() * 5 * end; for (let i = 0; i < n; i++) { const u = i / n, lean = (noise(x * 0.05) - 0.5) * 26; put(0, x + lean * u * u, y - i * 7.6 + 6, 10.5, -PI / 2 + lean * u * 0.05, R.pick("|/|(;"), 0.02 + u * 0.4, 0.58 + u * 0.42, 0.62 - u * 0.1, 0.34 + u * 0.5, u * 2.4); mark(x, y - i * 7.6 + 6, 3); } for (let yy = y + 8; yy < SHORE; yy += 9) if (r() < 0.75) { mark(x, yy, 3); put(0, x, yy, 10, 0, R.pick("~=-.:"), 0.02, 0.48, 0.50, 0.38, 0); } }
+
+    // Mond hinter der Krone
+    const mx = wide ? bx - 330 : W * 0.24, my = wide ? 250 : 170, mr = wide ? 96 : 74; S.moon = [mx, my, mr]; let own = []; const seal = () => { for (const q of own) mark(q[0], q[1], 9); own = []; }; for (let y = -mr; y <= mr; y += 8.4) for (let x = -mr; x <= mr; x += 8.4) { const d = hypot(x, y); if (d > mr || !free(mx + x, my + y)) continue; const cr = 0.5 * noise(x * 0.045 + 9) + 0.5 * noise(y * 0.05 + x * 0.02 + 40), b = 0.42 + 0.7 * cr; own.push([mx + x, my + y]); put(0, mx + x, my + y, 11.5, 0, b > 0.85 ? R.pick("@#8") : b > 0.68 ? R.pick("%&*") : R.pick("=+x"), ...T[5], b * 0.95, 0); }
+    seal();
+    // Berge: drei Kämme aus Zeichen, die der Falllinie folgen
+    const ridge = (x, k) => [SHORE - 90 - 330 * exp(-(((x - W * 0.20) / 250) ** 2)) - 60 * noise(x * 0.012) - 26 * noise(x * 0.047), SHORE - 60 - 215 * exp(-(((x - W * 0.44) / 210) ** 2)) - 120 * exp(-(((x - W * 0.02) / 160) ** 2)) - 46 * noise(x * 0.016 + 7) - 18 * noise(x * 0.06), SHORE - 26 - 70 * noise(x * 0.008 + 31) - 20 * noise(x * 0.05 + 3)][k];
+    for (let k = 2; k >= 0; k--) for (let x = -5; x < W; x += 8.2) { const top = ridge(x, k), sl = atan2(ridge(x + 9, k) - ridge(x - 9, k), 18); for (let y = top, i = 0; y < SHORE - 4; y += 8.4, i++) { const X = x + (r() - 0.5) * 4, Y = y + (r() - 0.5) * 4; if (!free(X, Y)) continue; const h = (y - top) / (SHORE - top + 1), fold = noise(x * 0.030 + y * 0.018 + k * 9) * 0.65 + noise(x * 0.09 - y * 0.05) * 0.35, sun = AW.clamp(0.5 + sl * 0.55, 0, 1), snow = k === 0 && top < SHORE - 250 && h < 0.24 - fold * 0.12; if (i > 0 && r() > (k === 2 ? 0.75 : 0.92) - h * 0.45) continue; own.push([X, Y]); const b = i === 0 ? 1.0 : (0.14 + 1.05 * fold * fold * (0.35 + sun)) * (1 - h * 0.62); put(0, X, Y, 10.5, i === 0 ? sl : sl * 0.5 + (sl > 0 ? 0.9 : -0.9) * (0.4 + fold), i === 0 ? R.pick("^=#A") : R.pick(fold > 0.6 ? "/|#X%" : fold > 0.4 ? "=/+~" : ".:-"), ...(snow ? mix(T[4], [1, 1, 1], 0.75) : k === 2 ? mix(T[4], [0.05, 0.75, 0.75], 0.55) : k === 1 ? mix(T[4], [0.6, 0.3, 1], 0.25) : T[4]), snow ? b * 1.5 + 0.25 : b * [0.95, 0.85, 0.6][k], 0); } if (x + 8.2 >= W) seal(); }
+    // Sterne und Wasserlinien
+    S.stars = []; for (let i = 0; i < 240; i++) { const x = r() * W, y = r() * r() * 640; if (free(x, y) && free(x + 9, y) && free(x - 9, y)) { const b = r(); if (b > 0.75) S.stars.push([x, y, r() * 6]); else put(0, x, y, 8 + b * 8, 0, b > 0.6 ? "+" : ".", 0.72, 0.84, 1.0, 0.25 + b * 0.7, 0); } }
+    for (const a of out) R.still(...a.slice(1)); S.occ = free;
+  }
+
+  AW.run({
+    colorMode: "rgb", props: { fontSize: 16, glow: 0.6, speed: 1, color: "kirsche", petals: 1, code: true },
+    init(s) { const color = TONES[s.props.color] ? s.props.color : "kirsche"; T = TONES[color]; R = AsciiRig(s, { bg: T[1], tint: T[0], seed: 33, still: 26000, freeMax: 2600, codeAlpha: 0.55 }); if (!R.ok) return; S = { petals: [], rings: [], gust: 0, dir: -1, last: -99, next: 7, e: 0, shoot: null, ripples: [] }; build(); R.mirror = SHORE; for (let i = 0; i < 70; i++) drop(null, R.rnd() * 6); },
+    frame(s, t, dt) {
+      if (!R.ok) return; s.clear(); dt = min(dt, 0.08); const r = R.rnd, m = s.mouse, W = R.W; R.begin(t); const mp = R.mouse(); if (m.active || m.clicks.length) S.last = t; const user = t - S.last < 6, sp = m.active ? m.vx : 0;
+      S.gust = AW.clamp(S.gust * exp(-dt * 0.9) + sp * dt * 0.10, -4, 4); const w0 = -0.45 - 0.5 * noise(t * 0.17), wind = w0 + S.gust; R.wind[0] = 1 + abs(wind) * 0.9 + (S.shake || 0) * 3; R.wind[1] = wind; S.shake = (S.shake || 0) * exp(-dt * 2.2);
+      const amt = AW.clamp(s.props.petals == null ? 1 : +s.props.petals, 0, 3); S.e += dt * amt * (9 + abs(S.gust) * 40); while (S.e > 1) { S.e--; drop(); }
+      const click = (x, y) => { if (y > SHORE) S.rings.push([x, y, t, 1]); else { let n = 0; for (const q of S.tips) if (hypot(q[0] - x, q[1] - y) < 150) n++; const k = n ? 1 : 0; S.shake = max(S.shake, k ? 1 : 0.3); for (let i = 0; i < (k ? 190 : 60); i++) { const a = r() * 6.3, v = 40 + r() * 330; S.petals.push([x + (r() - 0.5) * 60, y + (r() - 0.5) * 60, cos(a) * v, sin(a) * v - 60, r() * 6, (r() - 0.5) * 6, r(), 9 + r() * 7]); } } };
+      if (user) { for (let i = 0; i < m.clicks.length; i++) click(mp[0], mp[1]); S.next = t + 8; } else if (t > S.next) { S.next = t + 9 + r() * 9; if (r() < 0.45) S.shoot = [W * (0.15 + r() * 0.5), 40 + r() * 150, t]; else { const q = S.tips[(r() * S.tips.length) | 0]; if (r() < 0.6) { S.gust = -1.6 - r(); S.shake = 0.6; } else S.rings.push([W * (0.1 + r() * 0.8), 800 + r() * 150, t, 1]); } }
+      if (user && mp[1] > SHORE && hypot(m.vx, m.vy) > 40 && t - (S.lr || 0) > 0.16) { S.lr = t; S.rings.push([mp[0], mp[1], t, 0.45]); }
+
+      if (S.petals.length > 1500) S.petals.splice(0, S.petals.length - 1500); S.petals = S.petals.filter((q) => {
+        if (q[8]) { q[8] -= dt; q[0] += wind * 5 * dt; const p = min(1, q[8] / 3); R.free(q[0], q[1], q[7] * 0.95, q[4], "~", ...mix(T[2], T[3], q[6]), 0.8 * p); return q[8] > 0 && q[0] > -20 && q[0] < W + 20; }
+        if (user && m.active) { const dx = q[0] - mp[0], dy = q[1] - mp[1], d = hypot(dx, dy); if (d < 170) { const f = (1 - d / 170) * dt * 7; q[2] += (m.vx * 1.1 - dy * 1.4) * f; q[3] += (m.vy * 1.1 + dx * 1.4) * f; } }
+        const e = exp(-dt * 1.5); q[2] = (q[2] - wind * 120) * e + wind * 120; q[3] = (q[3] - 52) * e + 52; q[4] += q[5] * dt; q[0] += (q[2] + sin(t * 1.8 + q[7] * 5) * 34) * dt; q[1] += (q[3] + cos(t * 2.3 + q[7] * 3) * 18) * dt; if (q[0] < -40 || q[0] > W + 60) return false;
+        const land = SHORE + 14 + ((q[7] * 7919) % 1) * 200; if (q[1] > land) { q[8] = 5 + r() * 5; if (r() < 0.12) S.rings.push([q[0], q[1], t, 0.3]); return true; } R.free(q[0], q[1], q[7], q[4], q[6] > 0.6 ? "@" : "o", ...mix(T[2], T[3], q[6]), 0.95); return true; });
+
+      S.rings = S.rings.filter((q) => t - q[2] < 3.4).slice(-14); for (const q of S.rings) { const age = t - q[2]; for (let j = 0; j < (q[3] > 0.8 ? 3 : 2); j++) { const rr = (age - j * 0.28) * 92 * (0.6 + q[3] * 0.5); if (rr < 4) continue; const n = min(60, Math.round(rr * 0.5) + 6), al = max(0, 1 - age / 3.4) * q[3] * (1 - j * 0.25); for (let i = 0; i < n; i++) { const a = i / n * 6.283 + j, y = q[1] + sin(a) * rr * 0.27; if (y > SHORE + 3) R.free(q[0] + cos(a) * rr, y, 11, atan2(cos(a) * 0.27, -sin(a)), "-", ...mix(T[4], [1, 1, 1], 0.5), al); } } }
+      for (let i = 0; i < 90; i++) { const y = SHORE + 5 + (i / 90) ** 1.6 * 252, u = hash(i * 3.7), x = ((u * W + t * (6 + 22 * hash(i)) * (i & 1 ? 1 : -1)) % (W + 60) + W + 60) % (W + 60) - 30, g = exp(-(((x - S.moon[0]) / (60 + (y - SHORE) * 0.35)) ** 2)), a = 0.10 + 0.22 * sin(t * 1.1 + i) ** 2 + g * 0.8; R.free(x, y, 9 + (y - SHORE) * 0.03, 0, i % 3 ? "~" : "-", ...(g > 0.25 ? T[5] : mix(T[4], [0.4, 0.9, 1], 0.4)), a); }
+      for (const q of S.stars) R.free(q[0], q[1], 14, 0, "+", 0.85, 0.92, 1, 0.25 + 0.75 * (0.5 + 0.5 * sin(t * 1.6 + q[2])) ** 3);
+      if (S.shoot) { const a = (t - S.shoot[2]) / 0.9; if (a > 1.3) S.shoot = null; else for (let i = 0; i < 26; i++) { const u = a - i * 0.012; if (u > 0) R.free(S.shoot[0] - u * 420, S.shoot[1] + u * 190, 13 - i * 0.3, -0.42, "=", 1, 1, 1, (1 - i / 26) * max(0, 1.3 - a)); } }
+      R.spots = [[S.moon[0], S.moon[1], 190, 0.8], [S.tree[0], S.tree[1] - 330, 330, 0.8], [user ? mp[0] : -999, mp[1], 120, 0.7]]; R.end();
+    },
+  });
+  function drop(p, ahead) { const r = R.rnd, q = p || S.tips[(r() * S.tips.length) | 0], a = ahead || 0; S.petals.push([q[0] + (r() - 0.5) * 50 - a * 46, q[1] + (r() - 0.5) * 40 + a * 40, -20, 10, r() * 6, (r() - 0.5) * 4, r(), 9 + r() * 6]); }
+})();

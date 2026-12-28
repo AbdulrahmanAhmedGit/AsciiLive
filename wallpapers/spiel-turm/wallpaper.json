@@ -1,0 +1,270 @@
+{
+  "name": "Spiel: Turmbau",
+  "description": "Platte auf Platte in den Himmel. Ein Klick lässt sie fallen, was übersteht, bricht ab. Wie hoch kommst du?",
+  "category": "Spiele",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "spiel",
+    "turm",
+    "stapeln",
+    "geschick",
+    "3d"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "game": true,
+  "properties": {
+    "level": {
+      "type": "select",
+      "label": "Schwierigkeit",
+      "default": "normal",
+      "options": [
+        {
+          "value": "leicht",
+          "label": "Leicht"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "schwer",
+          "label": "Schwer"
+        }
+      ]
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Game: Tower",
+      "description": "Slab by slab into the sky. A click drops the slab, and whatever sticks out breaks off. How high can you go?",
+      "labels": {
+        "level": "Difficulty",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Easy",
+          "normal": "Normal",
+          "schwer": "Hard"
+        }
+      }
+    },
+    "tr": {
+      "name": "Oyun: Kule",
+      "description": "Gökyüzüne doğru kat kat. Tıklayınca plaka düşer, taşan kısım kırılır. Ne kadar yükselebilirsin?",
+      "labels": {
+        "level": "Zorluk",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Kolay",
+          "normal": "Normal",
+          "schwer": "Zor"
+        }
+      }
+    },
+    "es": {
+      "name": "Juego: La torre",
+      "description": "Losa a losa hacia el cielo. Un clic suelta la losa y lo que sobresale se rompe. ¿Hasta dónde llegas?",
+      "labels": {
+        "level": "Dificultad",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "fr": {
+      "name": "Jeu : La tour",
+      "description": "Dalle après dalle vers le ciel. Un clic lâche la dalle, ce qui dépasse se casse. Jusqu'où irez-vous ?",
+      "labels": {
+        "level": "Difficulté",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normal",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "it": {
+      "name": "Gioco: La torre",
+      "description": "Lastra su lastra verso il cielo. Un clic fa cadere la lastra e ciò che sporge si spezza. Quanto in alto arriverai?",
+      "labels": {
+        "level": "Difficoltà",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normale",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "pt": {
+      "name": "Jogo: A torre",
+      "description": "Placa sobre placa rumo ao céu. Um clique solta a placa e o que sobra se quebra. Até onde você chega?",
+      "labels": {
+        "level": "Dificuldade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "nl": {
+      "name": "Spel: Toren",
+      "description": "Plaat voor plaat de lucht in. Een klik laat de plaat vallen, wat uitsteekt breekt af. Hoe hoog kom jij?",
+      "labels": {
+        "level": "Moeilijkheid",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Makkelijk",
+          "normal": "Normaal",
+          "schwer": "Moeilijk"
+        }
+      }
+    },
+    "pl": {
+      "name": "Gra: Wieża",
+      "description": "Płyta po płycie do nieba. Kliknięcie upuszcza płytę, a to, co wystaje, odpada. Jak wysoko dojdziesz?",
+      "labels": {
+        "level": "Poziom trudności",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Łatwy",
+          "normal": "Normalny",
+          "schwer": "Trudny"
+        }
+      }
+    },
+    "ru": {
+      "name": "Игра: Башня",
+      "description": "Плита за плитой в небо. Щелчок роняет плиту, а всё лишнее отламывается. Как высоко вы доберётесь?",
+      "labels": {
+        "level": "Сложность",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Легко",
+          "normal": "Обычный",
+          "schwer": "Сложно"
+        }
+      }
+    },
+    "ja": {
+      "name": "ゲーム:タワー",
+      "description": "板を積み重ねて空へ。クリックで板を落とし、はみ出した部分は折れます。どこまで高く積めますか?",
+      "labels": {
+        "level": "難易度",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "やさしい",
+          "normal": "標準",
+          "schwer": "むずかしい"
+        }
+      }
+    },
+    "ko": {
+      "name": "게임: 탑 쌓기",
+      "description": "판을 하나씩 하늘로 쌓으세요. 클릭하면 판이 떨어지고 튀어나온 부분은 부러집니다. 얼마나 높이 쌓을 수 있나요?",
+      "labels": {
+        "level": "난이도",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "쉬움",
+          "normal": "보통",
+          "schwer": "어려움"
+        }
+      }
+    },
+    "zh": {
+      "name": "游戏:叠塔",
+      "description": "一块一块叠向天空。点击放下石板,超出的部分会断掉。你能叠多高?",
+      "labels": {
+        "level": "难度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "简单",
+          "normal": "普通",
+          "schwer": "困难"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "name": "Spiel: Sternenjäger",
+  "description": "Weltraumschlacht in 3D. Dein Schiff folgt der Maus und feuert von selbst, ein Klick startet Lenkraketen. Weich den Brocken aus und sammle Kristalle.",
+  "category": "Spiele",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "spiel",
+    "weltraum",
+    "raumschiff",
+    "arcade",
+    "3d"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "game": true,
+  "properties": {
+    "level": {
+      "type": "select",
+      "label": "Schwierigkeit",
+      "default": "normal",
+      "options": [
+        {
+          "value": "leicht",
+          "label": "Leicht"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "schwer",
+          "label": "Schwer"
+        }
+      ]
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Game: Star Hunter",
+      "description": "A space battle in 3D. Your ship follows the mouse and fires by itself, a click launches homing missiles. Dodge the rocks and collect crystals.",
+      "labels": {
+        "level": "Difficulty",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Easy",
+          "normal": "Normal",
+          "schwer": "Hard"
+        }
+      }
+    },
+    "tr": {
+      "name": "Oyun: Yıldız Avcısı",
+      "description": "3D uzay savaşı. Gemin fareyi takip eder ve kendiliğinden ateş eder, tıklayınca güdümlü füzeler fırlar. Kayalardan kaç, kristalleri topla.",
+      "labels": {
+        "level": "Zorluk",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Kolay",
+          "normal": "Normal",
+          "schwer": "Zor"
+        }
+      }
+    },
+    "es": {
+      "name": "Juego: Cazador de estrellas",
+      "description": "Batalla espacial en 3D. Tu nave sigue al ratón y dispara sola; un clic lanza misiles teledirigidos. Esquiva las rocas y recoge cristales.",
+      "labels": {
+        "level": "Dificultad",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "fr": {
+      "name": "Jeu : Chasseur d'étoiles",
+      "description": "Bataille spatiale en 3D. Votre vaisseau suit la souris et tire tout seul, un clic lance des missiles guidés. Évitez les rochers et ramassez les cristaux.",
+      "labels": {
+        "level": "Difficulté",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normal",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "it": {
+      "name": "Gioco: Cacciatore di stelle",
+      "description": "Battaglia spaziale in 3D. La nave segue il mouse e spara da sola, un clic lancia missili a ricerca. Evita le rocce e raccogli i cristalli.",
+      "labels": {
+        "level": "Difficoltà",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normale",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "pt": {
+      "name": "Jogo: Caçador de estrelas",
+      "description": "Batalha espacial em 3D. Sua nave segue o mouse e atira sozinha; um clique lança mísseis teleguiados. Desvie das rochas e colete cristais.",
+      "labels": {
+        "level": "Dificuldade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "nl": {
+      "name": "Spel: Sterrenjager",
+      "description": "Ruimtegevecht in 3D. Je schip volgt de muis en schiet vanzelf, een klik lanceert doelzoekende raketten. Ontwijk de rotsen en verzamel kristallen.",
+      "labels": {
+        "level": "Moeilijkheid",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Makkelijk",
+          "normal": "Normaal",
+          "schwer": "Moeilijk"
+        }
+      }
+    },
+    "pl": {
+      "name": "Gra: Gwiezdny łowca",
+      "description": "Kosmiczna bitwa w 3D. Statek podąża za myszą i strzela sam, a kliknięcie wystrzeliwuje rakiety samonaprowadzające. Omijaj skały i zbieraj kryształy.",
+      "labels": {
+        "level": "Poziom trudności",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Łatwy",
+          "normal": "Normalny",
+          "schwer": "Trudny"
+        }
+      }
+    },
+    "ru": {
+      "name": "Игра: Звёздный охотник",
+      "description": "Космический бой в 3D. Корабль следует за мышью и стреляет сам, щелчок запускает самонаводящиеся ракеты. Уклоняйтесь от камней и собирайте кристаллы.",
+      "labels": {
+        "level": "Сложность",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "Легко",
+          "normal": "Обычный",
+          "schwer": "Сложно"
+        }
+      }
+    },
+    "ja": {
+      "name": "ゲーム:スターハンター",
+      "description": "3Dの宇宙戦。機体はマウスに追従して自動で撃ち、クリックで誘導ミサイルを発射。岩をよけてクリスタルを集めましょう。",
+      "labels": {
+        "level": "難易度",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "やさしい",
+          "normal": "標準",
+          "schwer": "むずかしい"
+        }
+      }
+    },
+    "ko": {
+      "name": "게임: 별 사냥꾼",
+      "description": "3D 우주 전투. 우주선이 마우스를 따라가며 자동으로 발사하고, 클릭하면 유도 미사일이 나갑니다. 바위를 피하고 수정을 모으세요.",
+      "labels": {
+        "level": "난이도",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "쉬움",
+          "normal": "보통",
+          "schwer": "어려움"
+        }
+      }
+    },
+    "zh": {
+      "name": "游戏:星际猎手",
+      "description": "3D 太空大战。飞船跟随鼠标并自动开火,点击发射追踪导弹。躲开岩石,收集水晶。",
+      "labels": {
+        "level": "难度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "level": {
+          "leicht": "简单",
+          "normal": "普通",
+          "schwer": "困难"
+        }
+      }
+    }
+  }
+}

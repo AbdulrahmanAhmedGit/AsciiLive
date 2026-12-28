@@ -18,7 +18,9 @@ internal static class MouseTracker
     private const uint GA_ROOT = 2;
     private const int VK_LBUTTON = 0x01;
 
-    public readonly record struct State(int X, int Y, bool OverDesktop, bool Down);
+    public readonly record struct State(int X, int Y, bool OverDesktop, bool Down, bool Tapped);
+
+    private static bool _wasDown;
 
     public static State Read()
     {
@@ -31,7 +33,10 @@ internal static class MouseTracker
             var cls = NativeMethods.GetClassName(root == IntPtr.Zero ? hwnd : root);
             desktop = cls == "Progman" || cls == "WorkerW";
         }
-        bool down = desktop && (GetAsyncKeyState(VK_LBUTTON) & 0x8000) != 0;
-        return new State(p.X, p.Y, desktop, down);
+        // Bit 15: gerade gedrückt. Bit 0: seit der letzten Abfrage gedrückt worden, auch wenn die Taste schon wieder oben ist
+        short key = GetAsyncKeyState(VK_LBUTTON);
+        bool down = desktop && (key & 0x8000) != 0, tapped = desktop && !down && !_wasDown && (key & 1) != 0;
+        _wasDown = down;
+        return new State(p.X, p.Y, desktop, down, tapped);
     }
 }

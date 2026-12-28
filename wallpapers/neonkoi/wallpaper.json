@@ -1,0 +1,361 @@
+{
+  "name": "Neon-Koi",
+  "description": "Leuchtende Koi im dunklen Teich, von oben gesehen. Sie umkreisen deine ruhige Maus und schießen bei schnellen Bewegungen davon. Ein Klick wirft Futter ins Wasser.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "koi",
+    "fische",
+    "teich",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "koi",
+      "options": [
+        {
+          "value": "koi",
+          "label": "Naturfarben"
+        },
+        {
+          "value": "neon",
+          "label": "Neon"
+        },
+        {
+          "value": "perl",
+          "label": "Perle"
+        },
+        {
+          "value": "glut",
+          "label": "Feuer"
+        }
+      ]
+    },
+    "count": {
+      "type": "slider",
+      "label": "Anzahl Koi",
+      "min": 1,
+      "max": 9,
+      "step": 1,
+      "default": 5
+    },
+    "size": {
+      "type": "slider",
+      "label": "Größe",
+      "min": 0.6,
+      "max": 1.6,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Neon Koi",
+      "description": "Glowing koi in a dark pond, seen from above. They circle your resting mouse and dart away from quick moves. A click drops food into the water.",
+      "labels": {
+        "color": "Color",
+        "count": "Number of koi",
+        "size": "Size",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "koi": "Natural",
+          "neon": "Neon",
+          "perl": "Pearl",
+          "glut": "Fire"
+        }
+      }
+    },
+    "tr": {
+      "name": "Neon Koi",
+      "description": "Karanlık bir gölette yukarıdan görülen parlak koi balıkları. Duran farenin etrafında döner, hızlı hareketlerde kaçışırlar. Tıklayınca suya yem düşer.",
+      "labels": {
+        "color": "Renk",
+        "count": "Koi sayısı",
+        "size": "Boyut",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "koi": "Doğal",
+          "neon": "Neon",
+          "perl": "İnci",
+          "glut": "Ateş"
+        }
+      }
+    },
+    "es": {
+      "name": "Koi de neón",
+      "description": "Koi luminosos en un estanque oscuro, vistos desde arriba. Rodean tu ratón en reposo y huyen de los gestos rápidos. Un clic echa comida al agua.",
+      "labels": {
+        "color": "Color",
+        "count": "Número de kois",
+        "size": "Tamaño",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "koi": "Natural",
+          "neon": "Neón",
+          "perl": "Perla",
+          "glut": "Fuego"
+        }
+      }
+    },
+    "fr": {
+      "name": "Koïs néon",
+      "description": "Des koïs lumineux dans un étang sombre, vus d'en haut. Ils tournent autour de la souris immobile et filent au moindre geste vif. Un clic jette de la nourriture.",
+      "labels": {
+        "color": "Couleur",
+        "count": "Nombre de koïs",
+        "size": "Taille",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "koi": "Naturel",
+          "neon": "Néon",
+          "perl": "Perle",
+          "glut": "Feu"
+        }
+      }
+    },
+    "it": {
+      "name": "Koi al neon",
+      "description": "Koi luminosi in uno stagno scuro, visti dall'alto. Girano intorno al mouse fermo e scappano ai movimenti rapidi. Un clic getta cibo nell'acqua.",
+      "labels": {
+        "color": "Colore",
+        "count": "Numero di koi",
+        "size": "Dimensione",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "koi": "Naturale",
+          "neon": "Neon",
+          "perl": "Perla",
+          "glut": "Fuoco"
+        }
+      }
+    },
+    "pt": {
+      "name": "Koi neon",
+      "description": "Carpas koi luminosas num lago escuro, vistas de cima. Elas rodeiam o mouse parado e fogem de movimentos rápidos. Um clique joga comida na água.",
+      "labels": {
+        "color": "Cor",
+        "count": "Número de carpas",
+        "size": "Tamanho",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "koi": "Natural",
+          "neon": "Neon",
+          "perl": "Pérola",
+          "glut": "Fogo"
+        }
+      }
+    },
+    "nl": {
+      "name": "Neonkoi",
+      "description": "Gloeiende koi in een donkere vijver, van boven gezien. Ze cirkelen om je stille muis en schieten weg bij snelle bewegingen. Een klik gooit voer in het water.",
+      "labels": {
+        "color": "Kleur",
+        "count": "Aantal koi",
+        "size": "Grootte",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "koi": "Natuurlijk",
+          "neon": "Neon",
+          "perl": "Parel",
+          "glut": "Vuur"
+        }
+      }
+    },
+    "pl": {
+      "name": "Neonowe koi",
+      "description": "Świecące karpie koi w ciemnym stawie, widziane z góry. Krążą wokół nieruchomej myszy i uciekają przed szybkim ruchem. Kliknięcie wrzuca pokarm do wody.",
+      "labels": {
+        "color": "Kolor",
+        "count": "Liczba karpi koi",
+        "size": "Rozmiar",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "koi": "Naturalny",
+          "neon": "Neon",
+          "perl": "Perła",
+          "glut": "Ogień"
+        }
+      }
+    },
+    "ru": {
+      "name": "Неоновые карпы кои",
+      "description": "Светящиеся карпы кои в тёмном пруду, вид сверху. Они кружат вокруг неподвижной мыши и бросаются прочь от резких движений. Щелчок бросает корм в воду.",
+      "labels": {
+        "color": "Цвет",
+        "count": "Количество карпов",
+        "size": "Размер",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "koi": "Естественный",
+          "neon": "Неон",
+          "perl": "Жемчуг",
+          "glut": "Огонь"
+        }
+      }
+    },
+    "ja": {
+      "name": "ネオン錦鯉",
+      "description": "暗い池を泳ぐ光る錦鯉を真上から眺めます。止まったマウスの周りを回り、素早い動きには逃げ出します。クリックで餌が落ちます。",
+      "labels": {
+        "color": "色",
+        "count": "鯉の数",
+        "size": "サイズ",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "koi": "ナチュラル",
+          "neon": "ネオン",
+          "perl": "パール",
+          "glut": "炎"
+        }
+      }
+    },
+    "ko": {
+      "name": "네온 비단잉어",
+      "description": "어두운 연못 속 빛나는 비단잉어를 위에서 내려다봅니다. 멈춘 마우스 주위를 맴돌고 빠른 움직임에는 달아납니다. 클릭하면 먹이가 떨어집니다.",
+      "labels": {
+        "color": "색",
+        "count": "잉어 수",
+        "size": "크기",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "koi": "자연스럽게",
+          "neon": "네온",
+          "perl": "진주",
+          "glut": "불"
+        }
+      }
+    },
+    "zh": {
+      "name": "霓虹锦鲤",
+      "description": "俯瞰幽暗池塘中发光的锦鲤。它们绕着静止的鼠标游动，遇到快速移动便四散游开。点击即可投下鱼食。",
+      "labels": {
+        "color": "颜色",
+        "count": "锦鲤数量",
+        "size": "大小",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "koi": "自然",
+          "neon": "霓虹",
+          "perl": "珍珠",
+          "glut": "火"
+        }
+      }
+    }
+  }
+}

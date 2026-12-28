@@ -20,6 +20,8 @@ public sealed class WallpaperInfo
 
     /// <summary>Braucht das Wallpaper die Audio-Bänder des Systemtons?</summary>
     /// <summary>Reagiert das Wallpaper auf die Maus? Dann reicht die App die Mausposition weiter.</summary>
+    /// <summary>Spiel ("game": true): Die Maus wird häufiger abgefragt.</summary>
+    public bool IsGame => Manifest["game"] is JsonValue g && g.TryGetValue<bool>(out var gb) && gb;
     public bool UsesMouse => Manifest["mouse"] is JsonValue m && m.TryGetValue<bool>(out var mb) && mb;
 
     /// <summary>

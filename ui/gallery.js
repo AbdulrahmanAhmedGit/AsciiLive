@@ -9,7 +9,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (...a) => I18N.t(...a);
 
-  const CATEGORY_ORDER = ["Aufwendig (3D)", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
+  const CATEGORY_ORDER = ["Aufwendig (3D)", "Spiele", "Zeichnungen", "Landschaften", "Gemütlich", "Japan", "Stadt & Sci-Fi", "Natur", "Terminal", "Festlich", "Live & Interaktiv", "Maus-Interaktiv", "Animationen", "Community", "Eigene Videos", "Eigene Fotos", "Eigene"];
 
   const state = {
     wallpapers: [],
@@ -63,8 +63,8 @@
       I18N.set(state.lang);
       for (const w of state.wallpapers) if (w.manifest) { // Bildeffekte der Engine: Regler für jedes Wallpaper
         const p = w.manifest.properties || (w.manifest.properties = {});
-        // Zeichen-Look; Videos und Fotos haben einen eigenen Zeichensatz, Uhr, Kacheln und Zitate müssen lesbar bleiben
-        if (!p.charset && !p.look && !NO_LOOK.includes(w.id.split("/").pop())) p.look = { type: "select", default: "original", options: LOOKS.map((v) => ({ value: v })), fx: true, tr: "lk" };
+        // Zeichen-Look; Videos, Fotos und Szenen aus frei gesetzten Zeichen ("free") haben einen eigenen Zeichensatz, Uhr, Kacheln und Zitate müssen lesbar bleiben
+        if (!p.charset && !p.look && !w.manifest.free && !NO_LOOK.includes(w.id.split("/").pop())) p.look = { type: "select", default: "original", options: LOOKS.map((v) => ({ value: v })), fx: true, tr: "lk" };
         for (const k of EFFECTS) if (!p[k]) p[k] = { type: "slider", min: 0, max: 1, step: 0.05, default: 0, fx: true };
       }
       for (const w of state.wallpapers) state.values[w.id] = Object.assign({}, w.values || {});

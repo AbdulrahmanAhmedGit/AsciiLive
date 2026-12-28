@@ -1,0 +1,377 @@
+{
+  "name": "Spiel: Lichtschlange",
+  "description": "Sie gleitet deiner Maus hinterher, frisst leuchtende Früchte und wird immer länger. Beiß dir nicht in den eigenen Schwanz. Ein Klick gibt Tempo.",
+  "category": "Spiele",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "spiel",
+    "schlange",
+    "neon",
+    "arcade",
+    "3d"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "game": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "neon",
+      "options": [
+        {
+          "value": "neon",
+          "label": "Neon"
+        },
+        {
+          "value": "feuer",
+          "label": "Feuer"
+        },
+        {
+          "value": "galaxie",
+          "label": "Galaxie"
+        },
+        {
+          "value": "gold",
+          "label": "Gold"
+        }
+      ]
+    },
+    "level": {
+      "type": "select",
+      "label": "Schwierigkeit",
+      "default": "normal",
+      "options": [
+        {
+          "value": "leicht",
+          "label": "Leicht"
+        },
+        {
+          "value": "normal",
+          "label": "Normal"
+        },
+        {
+          "value": "schwer",
+          "label": "Schwer"
+        }
+      ]
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Game: Light Snake",
+      "description": "It glides after your mouse, eats glowing fruit and keeps growing. Don't bite your own tail. A click gives a burst of speed.",
+      "labels": {
+        "color": "Color",
+        "level": "Difficulty",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "neon": "Neon",
+          "feuer": "Fire",
+          "galaxie": "Galaxy",
+          "gold": "Gold"
+        },
+        "level": {
+          "leicht": "Easy",
+          "normal": "Normal",
+          "schwer": "Hard"
+        }
+      }
+    },
+    "tr": {
+      "name": "Oyun: Işık Yılanı",
+      "description": "Farenin peşinden süzülür, parlayan meyveleri yer ve uzar. Kendi kuyruğunu ısırma. Tıklayınca hızlanır.",
+      "labels": {
+        "color": "Renk",
+        "level": "Zorluk",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "neon": "Neon",
+          "feuer": "Ateş",
+          "galaxie": "Galaksi",
+          "gold": "Altın"
+        },
+        "level": {
+          "leicht": "Kolay",
+          "normal": "Normal",
+          "schwer": "Zor"
+        }
+      }
+    },
+    "es": {
+      "name": "Juego: Serpiente de luz",
+      "description": "Se desliza tras el ratón, come frutas brillantes y no deja de crecer. No te muerdas la cola. Un clic da velocidad.",
+      "labels": {
+        "color": "Color",
+        "level": "Dificultad",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "neon": "Neón",
+          "feuer": "Fuego",
+          "galaxie": "Galaxia",
+          "gold": "Dorado"
+        },
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "fr": {
+      "name": "Jeu : Serpent de lumière",
+      "description": "Il glisse derrière votre souris, mange des fruits lumineux et s'allonge sans cesse. Ne vous mordez pas la queue. Un clic donne un coup d'accélérateur.",
+      "labels": {
+        "color": "Couleur",
+        "level": "Difficulté",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "neon": "Néon",
+          "feuer": "Feu",
+          "galaxie": "Galaxie",
+          "gold": "Or"
+        },
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normal",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "it": {
+      "name": "Gioco: Serpente di luce",
+      "description": "Scivola dietro al mouse, mangia frutti luminosi e si allunga sempre più. Non morderti la coda. Un clic dà velocità.",
+      "labels": {
+        "color": "Colore",
+        "level": "Difficoltà",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "neon": "Neon",
+          "feuer": "Fuoco",
+          "galaxie": "Galassia",
+          "gold": "Oro"
+        },
+        "level": {
+          "leicht": "Facile",
+          "normal": "Normale",
+          "schwer": "Difficile"
+        }
+      }
+    },
+    "pt": {
+      "name": "Jogo: Cobra de luz",
+      "description": "Ela desliza atrás do mouse, come frutas brilhantes e cresce sem parar. Não morda a própria cauda. Um clique dá velocidade.",
+      "labels": {
+        "color": "Cor",
+        "level": "Dificuldade",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "neon": "Neon",
+          "feuer": "Fogo",
+          "galaxie": "Galáxia",
+          "gold": "Dourado"
+        },
+        "level": {
+          "leicht": "Fácil",
+          "normal": "Normal",
+          "schwer": "Difícil"
+        }
+      }
+    },
+    "nl": {
+      "name": "Spel: Lichtslang",
+      "description": "Hij glijdt achter je muis aan, eet lichtgevend fruit en wordt steeds langer. Bijt niet in je eigen staart. Een klik geeft vaart.",
+      "labels": {
+        "color": "Kleur",
+        "level": "Moeilijkheid",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "neon": "Neon",
+          "feuer": "Vuur",
+          "galaxie": "Sterrenstelsel",
+          "gold": "Goud"
+        },
+        "level": {
+          "leicht": "Makkelijk",
+          "normal": "Normaal",
+          "schwer": "Moeilijk"
+        }
+      }
+    },
+    "pl": {
+      "name": "Gra: Świetlny wąż",
+      "description": "Sunie za myszą, zjada świecące owoce i ciągle rośnie. Nie ugryź własnego ogona. Kliknięcie dodaje prędkości.",
+      "labels": {
+        "color": "Kolor",
+        "level": "Poziom trudności",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "neon": "Neon",
+          "feuer": "Ogień",
+          "galaxie": "Galaktyka",
+          "gold": "Złoty"
+        },
+        "level": {
+          "leicht": "Łatwy",
+          "normal": "Normalny",
+          "schwer": "Trudny"
+        }
+      }
+    },
+    "ru": {
+      "name": "Игра: Световая змея",
+      "description": "Скользит за мышью, ест светящиеся фрукты и всё растёт. Не укусите собственный хвост. Щелчок даёт ускорение.",
+      "labels": {
+        "color": "Цвет",
+        "level": "Сложность",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "neon": "Неон",
+          "feuer": "Огонь",
+          "galaxie": "Галактика",
+          "gold": "Золотой"
+        },
+        "level": {
+          "leicht": "Легко",
+          "normal": "Обычный",
+          "schwer": "Сложно"
+        }
+      }
+    },
+    "ja": {
+      "name": "ゲーム:光のヘビ",
+      "description": "マウスを追って滑り、光る果物を食べてどんどん長くなります。自分のしっぽに注意。クリックで加速します。",
+      "labels": {
+        "color": "色",
+        "level": "難易度",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "neon": "ネオン",
+          "feuer": "炎",
+          "galaxie": "銀河",
+          "gold": "ゴールド"
+        },
+        "level": {
+          "leicht": "やさしい",
+          "normal": "標準",
+          "schwer": "むずかしい"
+        }
+      }
+    },
+    "ko": {
+      "name": "게임: 빛의 뱀",
+      "description": "마우스를 따라 미끄러지며 빛나는 과일을 먹고 점점 길어집니다. 자기 꼬리를 물지 마세요. 클릭하면 빨라집니다.",
+      "labels": {
+        "color": "색",
+        "level": "난이도",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "neon": "네온",
+          "feuer": "불",
+          "galaxie": "은하",
+          "gold": "금색"
+        },
+        "level": {
+          "leicht": "쉬움",
+          "normal": "보통",
+          "schwer": "어려움"
+        }
+      }
+    },
+    "zh": {
+      "name": "游戏:光之蛇",
+      "description": "它跟着鼠标滑行,吃下发光的水果,越来越长。别咬到自己的尾巴。点击可加速。",
+      "labels": {
+        "color": "颜色",
+        "level": "难度",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "neon": "霓虹",
+          "feuer": "火",
+          "galaxie": "星系",
+          "gold": "金色"
+        },
+        "level": {
+          "leicht": "简单",
+          "normal": "普通",
+          "schwer": "困难"
+        }
+      }
+    }
+  }
+}

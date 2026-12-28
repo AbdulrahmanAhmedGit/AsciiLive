@@ -1,0 +1,343 @@
+{
+  "name": "Leuchtender Blütenbaum",
+  "description": "Ein glühender Baum am nächtlichen Bergsee, der sich im Wasser spiegelt. Die Maus ist der Wind, ein Klick schüttelt Blüten los oder zieht Ringe auf dem See.",
+  "category": "Maus-Interaktiv",
+  "author": "AsciiLive",
+  "version": "1.0.0",
+  "tags": [
+    "baum",
+    "blüten",
+    "berg",
+    "see",
+    "mond",
+    "neon"
+  ],
+  "entry": "index.html",
+  "heavy": true,
+  "mouse": true,
+  "properties": {
+    "color": {
+      "type": "select",
+      "label": "Farbe",
+      "default": "kirsche",
+      "options": [
+        {
+          "value": "kirsche",
+          "label": "Rosa"
+        },
+        {
+          "value": "herbst",
+          "label": "Herbst"
+        },
+        {
+          "value": "jade",
+          "label": "Jade"
+        },
+        {
+          "value": "mond",
+          "label": "Mondlicht"
+        }
+      ]
+    },
+    "petals": {
+      "type": "slider",
+      "label": "Fallende Blüten",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 1
+    },
+    "code": {
+      "type": "bool",
+      "label": "Code im Hintergrund",
+      "default": true
+    },
+    "fontSize": {
+      "type": "slider",
+      "label": "Zeichengröße (px)",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16
+    },
+    "glow": {
+      "type": "slider",
+      "label": "Leuchten",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.6
+    },
+    "speed": {
+      "type": "slider",
+      "label": "Geschwindigkeit",
+      "min": 0.3,
+      "max": 2,
+      "step": 0.1,
+      "default": 1
+    },
+    "fps": {
+      "type": "slider",
+      "label": "Max. FPS",
+      "min": 10,
+      "max": 60,
+      "step": 5,
+      "default": 40
+    }
+  },
+  "free": true,
+  "i18n": {
+    "en": {
+      "name": "Glowing Blossom Tree",
+      "description": "A glowing tree by a mountain lake at night, mirrored in the water. The mouse is the wind, and a click shakes blossoms loose or sends rings across the lake.",
+      "labels": {
+        "color": "Color",
+        "petals": "Falling blossoms",
+        "code": "Code in the background",
+        "fontSize": "Character size (px)",
+        "glow": "Glow",
+        "speed": "Speed",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "kirsche": "Pink",
+          "herbst": "Autumn",
+          "jade": "Jade",
+          "mond": "Moonlight"
+        }
+      }
+    },
+    "tr": {
+      "name": "Işıldayan Çiçek Ağacı",
+      "description": "Gece dağ gölünün kıyısında, suya yansıyan parlak bir ağaç. Fare rüzgârdır, tıklayınca çiçekler dökülür ya da gölde halkalar yayılır.",
+      "labels": {
+        "color": "Renk",
+        "petals": "Düşen çiçekler",
+        "code": "Arka planda kod",
+        "fontSize": "Karakter boyutu (px)",
+        "glow": "Parıltı",
+        "speed": "Hız",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "kirsche": "Pembe",
+          "herbst": "Sonbahar",
+          "jade": "Yeşim",
+          "mond": "Ay ışığı"
+        }
+      }
+    },
+    "es": {
+      "name": "Árbol en flor luminoso",
+      "description": "Un árbol resplandeciente junto a un lago de montaña, reflejado en el agua de noche. El ratón es el viento y un clic suelta pétalos o dibuja ondas en el lago.",
+      "labels": {
+        "color": "Color",
+        "petals": "Pétalos cayendo",
+        "code": "Código en el fondo",
+        "fontSize": "Tamaño de carácter (px)",
+        "glow": "Resplandor",
+        "speed": "Velocidad",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "kirsche": "Rosa",
+          "herbst": "Otoño",
+          "jade": "Jade",
+          "mond": "Luz de luna"
+        }
+      }
+    },
+    "fr": {
+      "name": "Arbre en fleurs lumineux",
+      "description": "Un arbre étincelant au bord d'un lac de montagne, la nuit, reflété dans l'eau. La souris est le vent, un clic fait tomber des fleurs ou des ronds sur le lac.",
+      "labels": {
+        "color": "Couleur",
+        "petals": "Pétales qui tombent",
+        "code": "Code en arrière-plan",
+        "fontSize": "Taille des caractères (px)",
+        "glow": "Lueur",
+        "speed": "Vitesse",
+        "fps": "IPS max."
+      },
+      "options": {
+        "color": {
+          "kirsche": "Rose",
+          "herbst": "Automne",
+          "jade": "Jade",
+          "mond": "Clair de lune"
+        }
+      }
+    },
+    "it": {
+      "name": "Albero fiorito luminoso",
+      "description": "Un albero splendente sulla riva di un lago di montagna, di notte, riflesso nell'acqua. Il mouse è il vento, un clic scuote i fiori o crea cerchi sul lago.",
+      "labels": {
+        "color": "Colore",
+        "petals": "Petali che cadono",
+        "code": "Codice sullo sfondo",
+        "fontSize": "Dimensione caratteri (px)",
+        "glow": "Bagliore",
+        "speed": "Velocità",
+        "fps": "FPS max"
+      },
+      "options": {
+        "color": {
+          "kirsche": "Rosa",
+          "herbst": "Autunno",
+          "jade": "Giada",
+          "mond": "Chiaro di luna"
+        }
+      }
+    },
+    "pt": {
+      "name": "Árvore em flor luminosa",
+      "description": "Uma árvore brilhante à beira de um lago de montanha à noite, refletida na água. O mouse é o vento, e um clique solta flores ou cria ondas no lago.",
+      "labels": {
+        "color": "Cor",
+        "petals": "Pétalas caindo",
+        "code": "Código ao fundo",
+        "fontSize": "Tamanho dos caracteres (px)",
+        "glow": "Luminosidade",
+        "speed": "Velocidade",
+        "fps": "FPS máx."
+      },
+      "options": {
+        "color": {
+          "kirsche": "Rosa",
+          "herbst": "Outono",
+          "jade": "Jade",
+          "mond": "Luar"
+        }
+      }
+    },
+    "nl": {
+      "name": "Gloeiende bloesemboom",
+      "description": "Een stralende boom aan een bergmeer in de nacht, weerspiegeld in het water. De muis is de wind, een klik schudt bloesem los of maakt kringen op het meer.",
+      "labels": {
+        "color": "Kleur",
+        "petals": "Vallende bloesem",
+        "code": "Code op de achtergrond",
+        "fontSize": "Tekengrootte (px)",
+        "glow": "Gloed",
+        "speed": "Snelheid",
+        "fps": "Max. FPS"
+      },
+      "options": {
+        "color": {
+          "kirsche": "Roze",
+          "herbst": "Herfst",
+          "jade": "Jade",
+          "mond": "Maanlicht"
+        }
+      }
+    },
+    "pl": {
+      "name": "Świecące kwitnące drzewo",
+      "description": "Jaśniejące drzewo nad nocnym górskim jeziorem, odbite w wodzie. Mysz jest wiatrem, a kliknięcie strząsa kwiaty albo tworzy kręgi na wodzie.",
+      "labels": {
+        "color": "Kolor",
+        "petals": "Opadające płatki",
+        "code": "Kod w tle",
+        "fontSize": "Rozmiar znaków (px)",
+        "glow": "Poświata",
+        "speed": "Prędkość",
+        "fps": "Maks. FPS"
+      },
+      "options": {
+        "color": {
+          "kirsche": "Różowy",
+          "herbst": "Jesień",
+          "jade": "Jadeit",
+          "mond": "Światło księżyca"
+        }
+      }
+    },
+    "ru": {
+      "name": "Светящееся цветущее дерево",
+      "description": "Сияющее дерево у ночного горного озера, отражённое в воде. Мышь — это ветер, а щелчок стряхивает лепестки или пускает круги по озеру.",
+      "labels": {
+        "color": "Цвет",
+        "petals": "Падающие лепестки",
+        "code": "Код на фоне",
+        "fontSize": "Размер символов (px)",
+        "glow": "Свечение",
+        "speed": "Скорость",
+        "fps": "Макс. FPS"
+      },
+      "options": {
+        "color": {
+          "kirsche": "Розовый",
+          "herbst": "Осень",
+          "jade": "Нефрит",
+          "mond": "Лунный свет"
+        }
+      }
+    },
+    "ja": {
+      "name": "光る花の木",
+      "description": "夜の山の湖畔で輝く木が水面に映ります。マウスは風になり、クリックすると花が散ったり、湖に波紋が広がったりします。",
+      "labels": {
+        "color": "色",
+        "petals": "舞い散る花びら",
+        "code": "背景のコード",
+        "fontSize": "文字サイズ(px)",
+        "glow": "発光",
+        "speed": "速度",
+        "fps": "最大FPS"
+      },
+      "options": {
+        "color": {
+          "kirsche": "ピンク",
+          "herbst": "秋",
+          "jade": "翡翠",
+          "mond": "月明かり"
+        }
+      }
+    },
+    "ko": {
+      "name": "빛나는 꽃나무",
+      "description": "밤의 산속 호숫가에서 빛나는 나무가 물에 비칩니다. 마우스는 바람이 되고, 클릭하면 꽃잎이 떨어지거나 호수에 물결이 번집니다.",
+      "labels": {
+        "color": "색",
+        "petals": "떨어지는 꽃잎",
+        "code": "배경 코드",
+        "fontSize": "문자 크기 (px)",
+        "glow": "빛 번짐",
+        "speed": "속도",
+        "fps": "최대 FPS"
+      },
+      "options": {
+        "color": {
+          "kirsche": "분홍",
+          "herbst": "가을",
+          "jade": "비취",
+          "mond": "달빛"
+        }
+      }
+    },
+    "zh": {
+      "name": "发光花树",
+      "description": "夜晚山间湖畔，一棵发光的树倒映水中。鼠标就是风，点击会摇落花瓣，或在湖面荡起涟漪。",
+      "labels": {
+        "color": "颜色",
+        "petals": "飘落的花瓣",
+        "code": "背景代码",
+        "fontSize": "字符大小(px)",
+        "glow": "发光",
+        "speed": "速度",
+        "fps": "最大 FPS"
+      },
+      "options": {
+        "color": {
+          "kirsche": "粉色",
+          "herbst": "秋",
+          "jade": "翡翠",
+          "mond": "月光"
+        }
+      }
+    }
+  }
+}
