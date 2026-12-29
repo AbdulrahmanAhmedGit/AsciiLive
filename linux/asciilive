@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+cd "$(dirname "$(readlink -f "$0")")"
+local_lib="$HOME/.local/share/asciilive-deps/usr/lib/$(uname -m)-linux-gnu"
+if [ -d "$local_lib" ]; then
+    export GI_TYPELIB_PATH="$local_lib/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+    export LD_LIBRARY_PATH="$local_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+fi
+export GDK_BACKEND=wayland GSK_RENDERER=cairo WEBKIT_DISABLE_DMABUF_RENDERER=1
+exec /usr/bin/python3 -B host.py "$@"
