@@ -17,17 +17,17 @@ To try a single scene in the foreground, run `./linux/asciilive --play koi --fps
 
 ## Implementation and limits
 
-- The launcher selects GTK's Cairo renderer. WebKit uses ephemeral storage with GPU acceleration and WebGL disabled. The host loads the upstream scripts in their original order and supplies the local JSON defaults in memory. It overrides FPS and restricts the page's network access with a content security policy.
+- On systems with an accessible Intel render node at 0000:00:02.0 the launcher requests Mesa acceleration and WebGL at 30 FPS by default. Other systems use a software fallback at 15 FPS without the expensive CSS glow. To force this path, close the gallery and run `ASCIILIVE_RENDERER=software ./linux/asciilive`. The gallery pauses its preview when inactive. WebKit uses ephemeral storage. The host loads the upstream scripts in their original order and supplies the local JSON defaults in memory. It overrides FPS and restricts the page's network access with a content security policy.
 - Only the first monitor and first advertised output are targeted. The optional cursor-only Wayland session uses ext-image-copy-capture-v1 position events. It requests no screen frames, clicks, or keystrokes. Mouse reaction depends on the individual wallpaper. Koi Pond follows motion. Click-only interactions remain unavailable behind the desktop. On unsupported compositors the animation continues without tracking.
-- The catalog omits WebGL scenes, interactive games, and several scenes requiring additional host integrations. No audio capture, video import, Windows widgets, or online weather services are provided.
+- The catalog omits the additional WebGL-only collections, interactive games, and several scenes requiring additional host integrations. No audio capture, video import, Windows widgets, or online weather services are provided.
 - The managed wallpaper runs as `asciilive-wallpaper.service` with limits of 768 MiB RAM and 32 MiB swap. Software rendering can use significant CPU. Close the preview and reduce FPS if needed. The gallery and direct foreground runs are outside this service.
 - An optional local launcher can pass space-separated systemd user unit names in `ASCIILIVE_ALTERNATIVES` and a trusted executable path in `ASCIILIVE_RESTORE` to resume a previous wallpaper on stop. The helper receives the previously active unit name as its sole argument.
 
 ## Checks
 
-Run `./linux/asciilive --test` for the catalog or `./linux/asciilive --test --desktop koi torii` for a temporary full-size check. Each test samples the scene's own canvas twice, checks contrast and JavaScript errors, and injects a pointer message. A changing image shows that animation runs. It does not prove every scene reacts to motion.
+Run `./linux/asciilive --test` for the catalog or `./linux/asciilive --test --desktop koi torii` for a temporary full-size check. The test advances the scene simulation to exercise covered windows. Each test samples the scene's own canvas twice, checks contrast and JavaScript errors, and injects a pointer message. A changing image shows that animation runs. It does not prove every scene reacts to motion.
 
-On a 1920 × 1080 COSMIC Wayland laptop, all 71 included scenes produced nonblank changing frames in the preview test. Koi Pond and Torii also passed the full-size test. A 25-second managed Koi Pond run at 15 FPS peaked at 186 MiB and used about 1.1 CPU cores. It received a live cursor event and the previous video was restored. Longer runs, suspend and multiple monitors remain untested.
+On a 1920 × 1080 Intel HD 630 COSMIC Wayland laptop, all 71 scenes produced nonblank previews. Separate timed samples of the original scene update loop measured 29.8–30 FPS for Cave, Fireplace, Magnetic Field and Koi Pond at a 30 FPS target. These are engine timings, not display presentation measurements. The accelerated Cave renderer used about 358–364 MiB after warmup during a two-minute test. The discrete GPU was not needed. Resource use varies by machine and wallpaper. Longer runs, suspend and multiple monitors still need testing.
 
 ## Attribution
 

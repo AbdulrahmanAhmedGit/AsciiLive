@@ -1,6 +1,8 @@
 import ctypes
 import os
+import socket
 import sys
+import threading
 from pathlib import Path
 
 import gi
@@ -25,6 +27,8 @@ from gi.repository import Gdk, Gio, GLib, GLibUnix, Gtk, WebKit
 from gi.repository import Gtk4LayerShell as Layer
 from pointer import Pointer
 
+ACCEL = os.getenv("ASCIILIVE_RENDERER") == "intel"
+DEFAULT_FPS = 30 if ACCEL else 15
 ROOT = Path(__file__).resolve().parents[1] / "wallpapers"
 EXCLUDED = {"benchmark", "musik", "live-wetter", "kacheln", "prozesse", "systemstart"}
 
@@ -54,6 +58,8 @@ def document(key, fps):
     # Keep the upstream files intact. Supply the manifest in memory, without a server.
     props = meta.setdefault("properties", {})
     props.setdefault("fps", {})["default"] = fps
+    if not ACCEL:
+        props.setdefault("glow", {})["default"] = 0
     page = """<!doctype html><html><head><meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:">
     </head><body style="background:black"><script>
@@ -83,8 +89,12 @@ def document(key, fps):
 def webview():
     view = WebKit.WebView(network_session=WebKit.NetworkSession.new_ephemeral())
     settings = view.get_settings()
-    settings.set_hardware_acceleration_policy(WebKit.HardwareAccelerationPolicy.NEVER)
-    settings.set_enable_webgl(False)
+    settings.set_hardware_acceleration_policy(
+        WebKit.HardwareAccelerationPolicy.ALWAYS
+        if ACCEL
+        else WebKit.HardwareAccelerationPolicy.NEVER
+    )
+    settings.set_enable_webgl(ACCEL)
     view.set_is_muted(True)
     view.set_hexpand(True)
     view.set_vexpand(True)
@@ -114,7 +124,12 @@ def motion(view, xy):
         "inside": xy is not None,
         "down": False,
     }
-    js(view, "window.postMessage(" + json.dumps(message) + ', "*")')
+    js(
+        view,
+        "window.dispatchEvent(new MessageEvent('message',{data:"
+        + json.dumps(message)
+        + "})) ; void 0",
+    )
 
 
 def layer(win):
@@ -134,6 +149,9 @@ def layer(win):
 CHECK = """(()=>{
  const c=document.querySelector('canvas');
  if(!c || !window.AsciiLive) return 'missing '+window.sceneErrors;
+ // WebKit can throttle a covered test window. Advance the original
+ // engine and read its WebGL buffer synchronously before presentation.
+ if (AsciiLive._sim) AsciiLive._sim(0.25);
  const probe=document.createElement('canvas');probe.width=96;probe.height=54;
  const ctx=probe.getContext('2d');ctx.drawImage(c,0,0,96,54);
  const a=ctx.getImageData(0,0,96,54).data;
@@ -174,10 +192,12 @@ def test(keys, full=False):
             motion(v, (120, 120))
             delay = (
                 4200
-                if waiting[0] in {"fehlersuche", "firmware", "taschenrechner"}
+                if waiting[0]
+                in {"fehlersuche", "firmware", "taschenrechner", "terminal"}
                 else 420
             )
-            GLib.timeout_add(delay, lambda: js(v, CHECK, received))
+            probe = CHECK.replace("_sim(0.25)", "_sim(5)") if delay > 1000 else CHECK
+            GLib.timeout_add(delay, lambda: js(v, probe, received))
             return
         key = waiting.pop(0)
         try:
@@ -199,7 +219,7 @@ def test(keys, full=False):
 
     def loaded(view, event):
         if event == WebKit.LoadEvent.FINISHED:
-            GLib.timeout_add(650, lambda: js(v, CHECK, received))
+            GLib.timeout_add(450, lambda: js(v, CHECK, received))
 
     v.connect("load-changed", loaded)
     step()
@@ -234,13 +254,16 @@ def play(key, fps, reactive, battery):
     }
 
     def update(pos):
-        state.update(dirty=True, point=pos)
+        state["point"] = pos
+        if not state["dirty"] and state["ready"] and not state["paused"]:
+            state["dirty"] = True
+            GLib.timeout_add(8, send)
 
     def send():
-        if state["dirty"] and state["ready"] and not state["paused"]:
-            state["dirty"] = False
+        state["dirty"] = False
+        if state["ready"] and not state["paused"]:
             motion(view, state["point"])
-        return True
+        return False
 
     def power(*args):
         flag = proxy.get_cached_property("OnBattery") if proxy else None
@@ -263,10 +286,22 @@ def play(key, fps, reactive, battery):
         if event == WebKit.LoadEvent.FINISHED:
             state["ready"] = True
             power()
-            GLib.timeout_add(
-                1700,
-                lambda: js(v, CHECK, lambda s: print("Canvas check", s, flush=True)),
-            )
+            address = os.getenv("NOTIFY_SOCKET")
+            if address:
+                # Only acknowledge a managed start after the original engine
+                # has initialized. A failed page cannot silently displace the old wallpaper.
+                def notify(result):
+                    if result not in ("webgl", "canvas", "2d"):
+                        print("Scene initialization failed:", result, file=sys.stderr)
+                        loop.quit()
+                        return
+                    with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as sock:
+                        target = (
+                            "\0" + address[1:] if address.startswith("@") else address
+                        )
+                        sock.sendto(b"READY=1", target)
+
+                js(v, "window.AsciiLive?.renderer || 'missing'", notify)
 
     proxy = None
     if battery:
@@ -287,7 +322,7 @@ def play(key, fps, reactive, battery):
     view.connect("web-process-terminated", lambda *_: loop.quit())
     win.present()
     view.load_html(document(key, fps), None)
-    GLib.timeout_add(40, send)
+
     GLibUnix.signal_add(GLib.PRIORITY_DEFAULT, signal.SIGTERM, loop.quit)
     loop.run()
     if state["pointer"]:
@@ -343,9 +378,12 @@ def start(key, fps, reactive, battery):
         "--property=MemoryMax=768M",
         "--property=MemorySwapMax=32M",
         "--property=Nice=5",
+        "--property=Type=notify",
+        "--property=TimeoutStartSec=12",
     ]
     for unit in alternatives():
         cmd.extend(["--property=Conflicts=" + unit, "--property=After=" + unit])
+    cmd.append("--setenv=ASCIILIVE_RENDERER=" + ("intel" if ACCEL else "software"))
     cmd.extend([str(LAUNCHER), "--play", key, "--fps", str(fps)])
     if not reactive:
         cmd.append("--ambient")
@@ -363,6 +401,15 @@ class Gallery(Gtk.ApplicationWindow):
             default_height=590,
         )
         self.view = webview()
+        self.busy = False
+        self.connect("close-request", lambda *_: self.busy)
+        self.connect("notify::is-active", self.preview_activity)
+        self.view.connect(
+            "load-changed",
+            lambda _, event: (
+                self.preview_activity() if event == WebKit.LoadEvent.FINISHED else None
+            ),
+        )
         self.key = None
         outer = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=18)
         self.set_child(outer)
@@ -415,8 +462,8 @@ class Gallery(Gtk.ApplicationWindow):
         options = Gtk.Box(spacing=15)
         self.react = Gtk.CheckButton(label="Mouse reaction", active=True)
         self.battery = Gtk.CheckButton(label="Pause on battery", active=True)
-        self.fps = Gtk.SpinButton.new_with_range(5, 30, 1)
-        self.fps.set_value(15)
+        self.fps = Gtk.SpinButton.new_with_range(5, 60 if ACCEL else 30, 1)
+        self.fps.set_value(DEFAULT_FPS)
         for w in [self.react, self.battery, Gtk.Label(label="FPS"), self.fps]:
             options.append(w)
         right.append(options)
@@ -447,45 +494,68 @@ class Gallery(Gtk.ApplicationWindow):
             .get("en", {})
             .get("description", meta.get("description", ""))
         )
-        self.view.load_html(document(self.key, 12), None)
+        self.view.load_html(document(self.key, 24 if ACCEL else 12), None)
+
+    def preview_activity(self, *_):
+        pause = self.busy or not self.is_active()
+        js(self.view, "window.AsciiLive?.setPaused(" + json.dumps(pause) + ")")
+
+    def change(self, action, *args):
+        if self.busy:
+            return
+        self.busy = True
+        self.go.set_sensitive(False)
+        self.stop.set_sensitive(False)
+        self.status.set_text("Starting…" if action is start else "Stopping…")
+        self.preview_activity()
+
+        def finish(success, active):
+            self.busy = False
+            self.status.set_text(
+                ("Wallpaper active" if active else "Stopped")
+                if success
+                else "Change failed"
+            )
+            self.stop.set_sensitive(active)
+            self.go.set_sensitive(True)
+            self.preview_activity()
+            return False
+
+        def worker():
+            success = False
+            try:
+                action(*args)
+                success = True
+            except (OSError, subprocess.SubprocessError) as exc:
+                print(exc, file=sys.stderr)
+                if action is start and not running(UNIT):
+                    try:
+                        stop()
+                    except (OSError, subprocess.SubprocessError) as restore_error:
+                        print(restore_error, file=sys.stderr)
+            finally:
+                GLib.idle_add(finish, success, running(UNIT))
+
+        threading.Thread(target=worker, daemon=True).start()
 
     def apply(self, *_):
-        try:
-            start(
-                self.key,
-                self.fps.get_value_as_int(),
-                self.react.get_active(),
-                self.battery.get_active(),
-            )
-            self.status.set_text("Starting…")
-            self.go.set_sensitive(False)
-            self.stop.set_sensitive(False)
-            GLib.timeout_add(2200, self.check)
-        except subprocess.CalledProcessError as ex:
-            stop()
-            self.status.set_text("Start failed")
-            print(ex.stderr, file=sys.stderr)
-
-    def check(self):
-        active = running(UNIT)
-        if not active:
-            stop()
-        self.status.set_text("Wallpaper active" if active else "Start failed")
-        self.stop.set_sensitive(active)
-        self.go.set_sensitive(True)
-        return False
+        self.change(
+            start,
+            self.key,
+            self.fps.get_value_as_int(),
+            self.react.get_active(),
+            self.battery.get_active(),
+        )
 
     def undo(self, *_):
-        stop()
-        self.stop.set_sensitive(False)
-        self.status.set_text("Stopped")
+        self.change(stop)
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--stop", action="store_true")
     parser.add_argument("--play", choices=sorted(CATALOG))
-    parser.add_argument("--fps", type=int, choices=range(5, 31), default=15)
+    parser.add_argument("--fps", type=int, choices=range(5, 61), default=DEFAULT_FPS)
     parser.add_argument("--ambient", action="store_true")
     parser.add_argument("--on-battery", action="store_true")
     args = parser.parse_args()
